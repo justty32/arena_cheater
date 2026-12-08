@@ -1,0 +1,277 @@
+{
+"contract": "wf-table/1",
+"source": "raw/t6-biglists.txt",
+"extracted": "2026-12-08",
+"columns": [
+"bytes",
+"file",
+"range",
+"kind",
+"rows",
+"links",
+"linked",
+"last_commit"
+],
+"rows": [
+{
+"bytes": "4522",
+"file": "wf/workflows/decisions.md",
+"range": "16-27",
+"kind": "table",
+"rows": "12",
+"links": "4",
+"linked": "some",
+"last_commit": "2026-11-25"
+},
+{
+"bytes": "3391",
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"range": "21-29",
+"kind": "list",
+"rows": "9",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "2828",
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"range": "43-53",
+"kind": "list",
+"rows": "11",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "2558",
+"file": "wf/notes/investigations/aos-permissions.md",
+"range": "56-62",
+"kind": "list",
+"rows": "7",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "2172",
+"file": "wf/org/integration/README.md",
+"range": "9-21",
+"kind": "list",
+"rows": "13",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-24"
+},
+{
+"bytes": "2115",
+"file": "wf/org/README.md",
+"range": "56-64",
+"kind": "list",
+"rows": "9",
+"links": "1",
+"linked": "some",
+"last_commit": "2026-11-24"
+},
+{
+"bytes": "1813",
+"file": "wf/notes/investigations/org-retro-2/README.md",
+"range": "15-24",
+"kind": "list",
+"rows": "10",
+"links": "1",
+"linked": "some",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1653",
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"range": "59-79",
+"kind": "list",
+"rows": "21",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1511",
+"file": "wf/org/dev/README.md",
+"range": "9-20",
+"kind": "list",
+"rows": "12",
+"links": "5",
+"linked": "some",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1469",
+"file": "wf/org/qa/assets/v3-first-slice-2026-11-25/README.md",
+"range": "55-60",
+"kind": "list",
+"rows": "6",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-25"
+},
+{
+"bytes": "1427",
+"file": "wf/org/kb/README.md",
+"range": "11-24",
+"kind": "list",
+"rows": "14",
+"links": "1",
+"linked": "some",
+"last_commit": "2026-11-24"
+},
+{
+"bytes": "1388",
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/README.md",
+"range": "13-19",
+"kind": "list",
+"rows": "7",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-25"
+},
+{
+"bytes": "1360",
+"file": "wf/WORKFLOWS.md",
+"range": "15-25",
+"kind": "table",
+"rows": "11",
+"links": "9",
+"linked": "all",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1349",
+"file": "wf/org/design/assets/README.md",
+"range": "62-73",
+"kind": "table",
+"rows": "12",
+"links": "1",
+"linked": "some",
+"last_commit": "2026-12-08"
+},
+{
+"bytes": "1336",
+"file": "wf/notes/investigations/org-retro-1/dev.md",
+"range": "15-20",
+"kind": "list",
+"rows": "6",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1255",
+"file": "wf/notes/investigations/aos-permissions.md",
+"range": "9-17",
+"kind": "list",
+"rows": "9",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1224",
+"file": "wf/aos/README.md",
+"range": "7-18",
+"kind": "table",
+"rows": "12",
+"links": "8",
+"linked": "some",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1223",
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"range": "33-40",
+"kind": "list",
+"rows": "8",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1220",
+"file": "wf/SESSION-LOG.md",
+"range": "18-24",
+"kind": "list",
+"rows": "7",
+"links": "5",
+"linked": "some",
+"last_commit": "2026-12-08"
+},
+{
+"bytes": "1179",
+"file": "wf/org/README.md",
+"range": "40-48",
+"kind": "list",
+"rows": "9",
+"links": "2",
+"linked": "some",
+"last_commit": "2026-11-24"
+},
+{
+"bytes": "1179",
+"file": "wf/aos/tools/arena_e2e/README.md",
+"range": "31-38",
+"kind": "list",
+"rows": "8",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1144",
+"file": "wf/workflows/common/user.md",
+"range": "14-24",
+"kind": "table",
+"rows": "11",
+"links": "3",
+"linked": "some",
+"last_commit": "2026-12-08"
+},
+{
+"bytes": "1125",
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"range": "11-15",
+"kind": "list",
+"rows": "5",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1069",
+"file": "wf/notes/investigations/org-retro-1/qa.md",
+"range": "17-21",
+"kind": "list",
+"rows": "5",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1062",
+"file": "wf/notes/investigations/org-retro-1/README.md",
+"range": "14-18",
+"kind": "list",
+"rows": "5",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-11-23"
+},
+{
+"bytes": "1056",
+"file": "wf/org/qa/assets/opponent-evaluation.md",
+"range": "13-16",
+"kind": "list",
+"rows": "4",
+"links": "0",
+"linked": "none",
+"last_commit": "2026-12-08"
+}
+]
+}

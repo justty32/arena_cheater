@@ -1,0 +1,1004 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "from",
+  "to",
+  "kind",
+  "line",
+  "alias",
+  "group",
+  "note"
+ ],
+ "rows": [
+  {
+   "from": "src/Core/arena_combat.gd",
+   "to": "src/Core/arena_damage.gd",
+   "kind": "extends",
+   "line": "1",
+   "alias": "",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_damage.gd",
+   "to": "src/Core/arena_shared.gd",
+   "kind": "extends",
+   "line": "1",
+   "alias": "",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_engine.gd",
+   "to": "src/Core/arena_opponents.gd",
+   "kind": "extends",
+   "line": "1",
+   "alias": "",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_items.gd",
+   "to": "src/Core/arena_combat.gd",
+   "kind": "extends",
+   "line": "1",
+   "alias": "",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_opponent_policy.gd",
+   "to": "src/Core/arena_opponent_resources.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Resources",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_opponent_policy.gd",
+   "to": "src/Core/arena_opponent_geometry.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "Geometry",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_opponent_policy.gd",
+   "to": "src/Core/arena_opponent_tactics.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "Tactics",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_opponents.gd",
+   "to": "src/Core/arena_throws.gd",
+   "kind": "extends",
+   "line": "1",
+   "alias": "",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_opponents.gd",
+   "to": "src/Core/arena_opponent_policy.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Policy",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_shared.gd",
+   "to": "src/Core/arena_catalog.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Catalog",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_throws.gd",
+   "to": "src/Core/arena_items.gd",
+   "kind": "extends",
+   "line": "1",
+   "alias": "",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_board.gd",
+   "to": "src/Classic/battle_engine.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "Rules",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_board.gd",
+   "to": "src/Godot/Classic/classic_display.gd",
+   "kind": "preload",
+   "line": "6",
+   "alias": "Display",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_board.gd",
+   "to": "src/Godot/Classic/classic_effects.gd",
+   "kind": "preload",
+   "line": "7",
+   "alias": "Effects",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_display.gd",
+   "to": "src/Classic/battle_engine.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "EngineScript",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_effects.gd",
+   "to": "src/Godot/Classic/classic_display.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Display",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_view.gd",
+   "to": "src/Classic/battle_engine.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "EngineScript",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_view.gd",
+   "to": "src/Godot/Classic/classic_board.gd",
+   "kind": "preload",
+   "line": "6",
+   "alias": "Board",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Classic/classic_view.gd",
+   "to": "src/Godot/Classic/classic_display.gd",
+   "kind": "preload",
+   "line": "7",
+   "alias": "Display",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_paint.gd",
+   "kind": "preload",
+   "line": "8",
+   "alias": "Paint",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_puppet.gd",
+   "kind": "preload",
+   "line": "9",
+   "alias": "Puppet",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_effects.gd",
+   "kind": "preload",
+   "line": "10",
+   "alias": "Effects",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_labels.gd",
+   "kind": "preload",
+   "line": "11",
+   "alias": "Labels",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_wizards.gd",
+   "kind": "preload",
+   "line": "12",
+   "alias": "_wizards",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_aim.gd",
+   "kind": "preload",
+   "line": "17",
+   "alias": "Aim",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Input/input_config.gd",
+   "kind": "preload",
+   "line": "18",
+   "alias": "_defaults",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Field/field_pointer.gd",
+   "kind": "preload",
+   "line": "36",
+   "alias": "_pointer",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_aim.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Text",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_effects.gd",
+   "to": "src/Godot/Field/field_paint.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Paint",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_effects.gd",
+   "to": "src/Godot/Field/field_equipment.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "Gear",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_equipment.gd",
+   "to": "src/Godot/Field/field_paint.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Paint",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_puppet.gd",
+   "to": "src/Godot/Field/field_paint.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Paint",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_puppet.gd",
+   "to": "src/Godot/Field/field_equipment.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "Gear",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Field/field_wizards.gd",
+   "to": "src/Godot/Field/field_paint.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "Paint",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Input/settings_panel.gd",
+   "to": "src/Godot/Input/input_config.gd",
+   "kind": "preload",
+   "line": "6",
+   "alias": "InputConfig",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Input/settings_panel.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "7",
+   "alias": "Widgets",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "8",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "src/Godot/Layout/layout_panel.gd",
+   "kind": "preload",
+   "line": "9",
+   "alias": "PanelView",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "src/Godot/Layout/layout_store.gd",
+   "kind": "preload",
+   "line": "10",
+   "alias": "Store",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "src/Godot/Layout/layout_geometry.gd",
+   "kind": "preload",
+   "line": "11",
+   "alias": "Geometry",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "src/Godot/Layout/layout_gesture.gd",
+   "kind": "preload",
+   "line": "12",
+   "alias": "Gesture",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/layout_geometry.gd",
+   "to": "src/Godot/Layout/layout_panel.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "PanelView",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/layout_geometry.gd",
+   "to": "src/Godot/Layout/layout_store.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "Store",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/layout_gesture.gd",
+   "to": "src/Godot/Layout/layout_panel.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "PanelView",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/layout_gesture.gd",
+   "to": "src/Godot/Layout/layout_store.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "Store",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Layout/layout_panel.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Pregame/arena_match_setup.gd",
+   "to": "src/Godot/Pregame/pregame_panel.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "PregamePanel",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Pregame/arena_match_setup.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "TEXT",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Pregame/opponent_panel.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "TEXT",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/Pregame/pregame_panel.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "6",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_controls.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_controls.gd",
+   "to": "src/Godot/Input/input_config.gd",
+   "kind": "preload",
+   "line": "12",
+   "alias": "(inline)",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_controls.gd",
+   "to": "src/Godot/Input/settings_panel.gd",
+   "kind": "preload",
+   "line": "16",
+   "alias": "(inline)",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Godot/hand_cards.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "HandCards",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Godot/hand_resources.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "HandResources",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "7",
+   "alias": "TEXT",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Godot/compact_panels.gd",
+   "kind": "preload",
+   "line": "40",
+   "alias": "panels",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "TEXT",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Core/arena_engine.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "EngineScript",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Field/arena_field.gd",
+   "kind": "preload",
+   "line": "6",
+   "alias": "Field",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/arena_hand.gd",
+   "kind": "preload",
+   "line": "7",
+   "alias": "Hand",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Pregame/arena_match_setup.gd",
+   "kind": "preload",
+   "line": "8",
+   "alias": "MatchSetup",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Pregame/pregame_panel.gd",
+   "kind": "preload",
+   "line": "9",
+   "alias": "PregamePanel",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Pregame/opponent_panel.gd",
+   "kind": "preload",
+   "line": "10",
+   "alias": "OpponentPanel",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/compact_panels.gd",
+   "kind": "preload",
+   "line": "16",
+   "alias": "panels",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/arena_controls.gd",
+   "kind": "preload",
+   "line": "74",
+   "alias": "(inline)",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/arena_controls.gd",
+   "kind": "preload",
+   "line": "111",
+   "alias": "(inline)",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Layout/arena_layout.gd",
+   "kind": "preload",
+   "line": "113",
+   "alias": "(inline)",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/compact_panels.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/hand_cards.gd",
+   "to": "src/Godot/card_button.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "CardButton",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/hand_cards.gd",
+   "to": "src/Godot/card_art.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "CardArt",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/hand_cards.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "Text",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/hand_cards.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "6",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/hand_resources.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/hand_resources.gd",
+   "to": "src/Godot/arena_text.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "Text",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/main.gd",
+   "to": "src/Godot/widgets.gd",
+   "kind": "preload",
+   "line": "3",
+   "alias": "UI",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/main.gd",
+   "to": "src/Godot/arena_view.gd",
+   "kind": "preload",
+   "line": "4",
+   "alias": "Arena",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/main.gd",
+   "to": "src/Godot/Classic/classic_view.gd",
+   "kind": "preload",
+   "line": "5",
+   "alias": "Classic",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Godot/widgets.gd",
+   "to": "assets/fonts/arena-sans-tc.ttf",
+   "kind": "preload",
+   "line": "38",
+   "alias": "(inline)",
+   "group": "static",
+   "note": ""
+  },
+  {
+   "from": "src/Core/arena_opponents.gd",
+   "to": "src/Core/arena_opponent_policy.gd",
+   "kind": "call",
+   "line": "70",
+   "alias": "",
+   "group": "dynamic",
+   "note": "static call Policy.plan(self,...) ; :86 Policy.choose_offer(self,...) — passes the arena_engine instance as `engine`"
+  },
+  {
+   "from": "src/Core/arena_opponent_policy.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call",
+   "line": "36",
+   "alias": "",
+   "group": "dynamic",
+   "note": "untyped param `engine`: cards, balance, throw_profiles, validate_card_play(:64), can_equip, area_spell_targets(:93), is_trap_target(:121), is_throwable_target(:125), attack_damage(:180) 等 — 反向依賴到 Core 繼承鏈"
+  },
+  {
+   "from": "src/Core/arena_opponent_tactics.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call",
+   "line": "6",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine.distance/balance/swept_circle_time/STEP(:61)/hundredths(:82)/has_buff/attack_damage/known_upcoming_cards"
+  },
+  {
+   "from": "src/Core/arena_opponent_geometry.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call-private",
+   "line": "12",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine._card_fighter(:12) 與 engine._position_at(:72,:73) 為 `_` 開頭函式（定義於 arena_items.gd:232 / arena_throws.gd:20）"
+  },
+  {
+   "from": "src/Core/arena_opponent_resources.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call",
+   "line": "21",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine.cards、known_upcoming_cards(:26)、COLORS(:60)"
+  },
+  {
+   "from": "src/Core/arena_shared.gd",
+   "to": "src/arena/data/arena-balance.json",
+   "kind": "data-file",
+   "line": "4",
+   "alias": "",
+   "group": "dynamic",
+   "note": "DEFAULT_PATH；_init 以 FileAccess 讀取（:20-23），JSON.parse_string(:24)"
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/arena/data/arena-balance.json",
+   "kind": "data-file",
+   "line": "11",
+   "alias": "",
+   "group": "dynamic",
+   "note": "BALANCE_PATH；:55 FileAccess.get_file_as_string 後以字串傳入 EngineScript.new（核心 _init 偵測以 { 開頭視為內容）"
+  },
+  {
+   "from": "src/Godot/widgets.gd",
+   "to": "assets/fonts/arena-sans-tc.ttf",
+   "kind": "preload",
+   "line": "38",
+   "alias": "",
+   "group": "dynamic",
+   "note": "default_font = preload(...)"
+  },
+  {
+   "from": "src/Godot/Input/input_config.gd",
+   "to": "user://arena-input.json",
+   "kind": "user-file",
+   "line": "7",
+   "alias": "",
+   "group": "dynamic",
+   "note": "SETTINGS_PATH（本機保存）"
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "user://arena-layout.json",
+   "kind": "user-file",
+   "line": "22",
+   "alias": "",
+   "group": "dynamic",
+   "note": "save_path（本機保存）"
+  },
+  {
+   "from": "scenes/main.tscn",
+   "to": "src/Godot/main.gd",
+   "kind": "ext_resource",
+   "line": "3",
+   "alias": "",
+   "group": "dynamic",
+   "note": "[ext_resource type=\"Script\" path=... id=\"1\"]，根節點 script = ExtResource(\"1\")（:15）"
+  },
+  {
+   "from": "project.godot",
+   "to": "scenes/main.tscn",
+   "kind": "setting",
+   "line": "14",
+   "alias": "",
+   "group": "dynamic",
+   "note": "application/run/main_scene"
+  },
+  {
+   "from": "project.godot",
+   "to": "addons/godot_mcp/runtime/mcp_runtime_probe.gd",
+   "kind": "autoload",
+   "line": "18",
+   "alias": "",
+   "group": "dynamic",
+   "note": "[autoload] MCPRuntimeProbe（匯出 include_filter 亦列入）"
+  },
+  {
+   "from": "src/Godot/main.gd",
+   "to": "src/Godot/arena_view.gd(instance)",
+   "kind": "duck-call",
+   "line": "33",
+   "alias": "",
+   "group": "dynamic",
+   "note": "view.name、:62-64 view.has_method(\"pause_on_focus_loss\")；根 view 變數 untyped"
+  },
+  {
+   "from": "src/Godot/main.gd",
+   "to": "src/Godot/Classic/classic_view.gd(instance)",
+   "kind": "duck-call",
+   "line": "55",
+   "alias": "",
+   "group": "dynamic",
+   "note": "view.configure(...)、:56 view.mode_requested.connect"
+  },
+  {
+   "from": "src/Godot/arena_controls.gd",
+   "to": "src/Godot/arena_view.gd(instance)",
+   "kind": "duck-field",
+   "line": "14",
+   "alias": "",
+   "group": "dynamic",
+   "note": "`view` 為 untyped：view.field/hand/state/feedback/layout_host/toggle_battle/set_speed/pregame_open/refresh/get_viewport（:14-121）；與 arena_view:74,111 的 preload 構成執行期雙向"
+  },
+  {
+   "from": "src/Godot/Pregame/arena_match_setup.gd",
+   "to": "src/Godot/arena_view.gd(instance)",
+   "kind": "duck-field",
+   "line": "29",
+   "alias": "",
+   "group": "dynamic",
+   "note": "`_view`：state(:29,38,39,93,94)、engine(:70,73,75)、round_number(:95 寫入)、install_round(:97)、begin_round(:99)、toggle/field/layout_host/refresh(:51-56)；與 arena_view:8 的 preload 構成執行期雙向"
+  },
+  {
+   "from": "src/Godot/Layout/arena_layout.gd",
+   "to": "src/Godot/arena_view.gd(instance)",
+   "kind": "duck-field",
+   "line": "48",
+   "alias": "",
+   "group": "dynamic",
+   "note": "view.get(\"field\"/\"hand\"/\"support_name\"/\"detail\"/\"feedback\"/\"recent\"/\"roster\"/\"support_hp\"/\"logs\"/\"opponent_panel\"/\"toggle\"/\"speed_box\"/\"clock_label\")(:48-107)、view.get_node_or_null(\"Page\")(:84)、_view.call(\"pregame_open\")(:272)"
+  },
+  {
+   "from": "src/Godot/Layout/layout_gesture.gd",
+   "to": "src/Godot/Layout/arena_layout.gd(instance)",
+   "kind": "duck-call-private",
+   "line": "113",
+   "alias": "",
+   "group": "dynamic",
+   "note": "_layout._reveal_in_dock.call_deferred(id)；:70 _layout.input_config.values.get(\"drag_threshold\")"
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Godot/Input/input_config.gd(instance)",
+   "kind": "signal-by-string",
+   "line": "30",
+   "alias": "",
+   "group": "dynamic",
+   "note": "input_config.connect(\"changed\", _refresh_bindings)；:27 disconnect；untyped var input_config（:24-31）由 arena_controls.gd:15 注入"
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Godot/Input/input_config.gd(instance)",
+   "kind": "field",
+   "line": "19",
+   "alias": "",
+   "group": "dynamic",
+   "note": "var input_config: Object，由 arena_controls.gd:14 注入；:18 另 preload 一份 _defaults"
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Layout/arena_layout.gd(instance)",
+   "kind": "field",
+   "line": "115",
+   "alias": "",
+   "group": "dynamic",
+   "note": "layout_host.input_config = controls.config；:116 layout_host.install(self)"
+  },
+  {
+   "from": "src/Godot/arena_view.gd",
+   "to": "src/Godot/Pregame/opponent_panel.gd",
+   "kind": "static-call",
+   "line": "322",
+   "alias": "",
+   "group": "dynamic",
+   "note": "OpponentPanel.result_summary(state)；:317 opponent_panel.present(state)"
+  },
+  {
+   "from": "src/Godot/Field/field_aim.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call",
+   "line": "53",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine.validate_card_play(:53)、area_spell_targets(:73)、preview_throw_contact(:77)、throw_profiles(:81)；唯讀"
+  },
+  {
+   "from": "src/Godot/Field/arena_field.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-field",
+   "line": "81",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine.balance(arenaRadius/throwInset/trapRadius/risingDuration)；field_effects.gd:46 engine.throw_origin"
+  },
+  {
+   "from": "src/Godot/arena_hand.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call",
+   "line": "130",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine.find_payment/can_use_cards/redraw_stones/validate_card_play/area_spell_targets/play_card/choose_deliberation/payment_status/is_resolving_arena/known_upcoming_cards/cards（:75,130-290）"
+  },
+  {
+   "from": "src/Godot/arena_text.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-field",
+   "line": "64",
+   "alias": "",
+   "group": "dynamic",
+   "note": "engine.cards[...]（:64,98）"
+  },
+  {
+   "from": "src/Godot/hand_cards.gd",
+   "to": "src/Core/arena_engine.gd(instance)",
+   "kind": "duck-call",
+   "line": "13",
+   "alias": "",
+   "group": "dynamic",
+   "note": "hand.engine.cards(:13)、hand.engine.find_payment(:34)"
+  }
+ ],
+ "meta": {
+  "static_edges": 81,
+  "dynamic_edges": 28,
+  "class_name_declarations": "0 (grep '^\\s*class_name' over src/**/*.gd)",
+  "load_calls": "0 (grep '[^_a-z]load(' over src)",
+  "cycles": "靜態 preload/extends 圖：未發現（DFS 偵測；另查任一對 A→B 與 B→A：0 對）。執行期（untyped 欄位／signal）雙向：arena_view<->arena_controls、arena_view<->arena_match_setup、arena_view<->arena_layout、arena_layout<->layout_gesture、arena_opponents<->arena_opponent_policy/tactics/geometry/resources(經 engine 參數)"
+ }
+}

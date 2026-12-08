@@ -1,0 +1,84 @@
+## seed
+ W: 
+ R: Core/arena_engine.gd:14 Core/arena_opponents.gd:27 Godot/Pregame/arena_match_setup.gd:29 Godot/arena_view.gd:159,167,228
+## time
+ W: Core/arena_engine.gd:63
+ R: Core/arena_combat.gd:10,20,36,67,68,69,73,77,92,93,95,96,116,118,120,121,123,130 Core/arena_damage.gd:9,28,30,31,40,47,51,53,73,84,86,88,92,100,116,119,140,165,169,176,182 Core/arena_engine.gd:62,73,82,86 Core/arena_items.gd:211,224,306,317,340,341,345,354,365,382,386,387,388,391,398,427 Core/arena_opponent_geometry.gd:11,65,66,72,73 Core/arena_opponent_policy.gd:145 Core/arena_opponent_resources.gd:81 Core/arena_opponent_tactics.gd:12,14,46,75,122,124,130,144,155 Core/arena_opponents.gd:54,61,95 Core/arena_shared.gd:116 Core/arena_throws.gd:60,61,78,85,128,131,153 Godot/Field/arena_field.gd:65,78 Godot/Field/field_wizards.gd:41 Godot/arena_hand.gd:229 Godot/arena_text.gd:58,61,62,63 Godot/arena_view.gd:287
+## accumulator
+ W: Core/arena_engine.gd:54,56,59
+ R: Core/arena_engine.gd:55
+## status
+ W: Core/arena_engine.gd:49,95 Core/arena_items.gd:185,201 Core/arena_opponent_policy.gd:13
+ R: Core/arena_engine.gd:48,52,55,58 Core/arena_items.gd:92,184,189,240,242 Core/arena_opponents.gd:14,51 Godot/Classic/classic_board.gd:115,153 Godot/Classic/classic_display.gd:103,105 Godot/Classic/classic_view.gd:161,167,192,221,224,225,228 Godot/Field/arena_field.gd:297 Godot/Pregame/arena_match_setup.gd:94 Godot/arena_hand.gd:121,194,238,248,255,288 Godot/arena_text.gd:84 Godot/arena_view.gd:77,175,186,188,194,199,211,227,260,262,275,283
+## speed
+ W: Godot/Classic/classic_view.gd:179,204 Godot/Pregame/arena_match_setup.gd:93 Godot/arena_view.gd:138,203
+ R: Core/arena_engine.gd:52,54 Godot/Classic/classic_view.gd:174,200,230 Godot/arena_view.gd:300
+## fighters
+ W: 
+ R: Core/arena_combat.gd:24,44,82,133 Core/arena_damage.gd:43,134 Core/arena_engine.gd:69,83 Core/arena_items.gd:233,279,312,367,394 Core/arena_opponent_geometry.gd:50 Core/arena_opponent_policy.gd:93,174 Core/arena_opponent_tactics.gd:27,52,91 Core/arena_opponents.gd:22,25 Core/arena_shared.gd:113,116 Core/arena_throws.gd:88,141 Godot/Field/arena_field.gd:79 Godot/Field/field_aim.gd:73,77 Godot/Pregame/arena_match_setup.gd:39 Godot/arena_hand.gd:185 Godot/arena_text.gd:34 Godot/arena_view.gd:151,172,282,287,302
+## items
+ W: Core/arena_items.gd:337 Core/arena_throws.gd:136
+ R: Core/arena_combat.gd:102 Core/arena_engine.gd:88 Core/arena_opponent_geometry.gd:62 Core/arena_opponent_policy.gd:154 Core/arena_opponent_tactics.gd:35 Core/arena_opponents.gd:89 Core/arena_throws.gd:115,133 Godot/Field/arena_field.gd:280
+## traps
+ W: Core/arena_engine.gd:85 Core/arena_items.gd:355,417
+ R: Core/arena_engine.gd:68,78,84 Core/arena_items.gd:364,385 Core/arena_opponent_policy.gd:119 Godot/Field/arena_field.gd:266
+## arrows
+ W: Core/arena_combat.gd:8,38
+ R: Core/arena_combat.gd:19 Core/arena_engine.gd:88 Core/arena_opponent_tactics.gd:43 Godot/Field/arena_field.gd:289
+## effects
+ W: Core/arena_damage.gd:9 Core/arena_engine.gd:82 Core/arena_items.gd:316 Core/arena_throws.gd:55
+ R: Godot/Field/arena_field.gd:269
+## logs
+ W: Core/arena_damage.gd:4,6
+ R: Core/arena_damage.gd:5 Godot/arena_view.gd:316,318
+## hand
+ W: Core/arena_items.gd:51,161 Core/arena_opponent_policy.gd:14,19
+ R: Core/arena_items.gd:154,155,249,293 Core/arena_opponent_policy.gd:35 Core/arena_opponent_resources.gd:21,81,83,84 Godot/Pregame/opponent_panel.gd:16 Godot/arena_hand.gd:73,99,105,106,123,238,247
+## stones
+ W: Core/arena_items.gd:165 Core/arena_shared.gd:77
+ R: Core/arena_items.gd:99,108,121,216 Core/arena_opponent_policy.gd:15,20 Core/arena_opponent_resources.gd:54,81,88,89 Godot/Pregame/opponent_panel.gd:16 Godot/arena_hand.gd:238,256
+## randomState
+ W: Core/arena_shared.gd:72
+ R: Core/arena_shared.gd:73
+## deck
+ W: Core/arena_items.gd:39,47,68,81,84
+ R: Core/arena_items.gd:38,41,43,62,67,69,75,85,256
+## discard
+ W: Core/arena_items.gd:40,64,170,183,198
+ R: Core/arena_items.gd:38,39,62,63,256
+## redrawAvailableAt
+ W: Core/arena_items.gd:224
+ R: Core/arena_items.gd:211 Core/arena_opponent_resources.gd:81 Godot/arena_hand.gd:229
+## knownUpcomingCount
+ W: Core/arena_items.gd:42,46,69
+ R: Core/arena_items.gd:45,73,75 Core/arena_opponent_policy.gd:78 Core/arena_opponent_resources.gd:25 Godot/arena_hand.gd:238,288
+## supportedId
+ W: Core/arena_opponents.gd:47 Godot/arena_view.gd:137
+ R: Core/arena_damage.gd:142,149 Core/arena_opponents.gd:10,58 Godot/Field/arena_field.gd:64 Godot/Field/field_aim.gd:85 Godot/Field/field_wizards.gd:73 Godot/Pregame/arena_match_setup.gd:38,81 Godot/Pregame/opponent_panel.gd:10,28,31 Godot/arena_hand.gd:192 Godot/arena_text.gd:51 Godot/arena_view.gd:144,290,303,313
+## supportKillRewardStones
+ W: Core/arena_damage.gd:145,153
+ R: Godot/arena_view.gd:292,293
+## nextId
+ W: Core/arena_combat.gd:11 Core/arena_damage.gd:10,150,152 Core/arena_items.gd:52,321,336,359 Core/arena_opponents.gd:44,93 Core/arena_shared.gd:78 Core/arena_throws.gd:57
+ R: Core/arena_combat.gd:8 Core/arena_damage.gd:9 Core/arena_items.gd:51,317,335,356 Core/arena_opponents.gd:31,41 Core/arena_shared.gd:77 Core/arena_throws.gd:55
+## pendingDeliberation
+ W: Core/arena_items.gd:184,199 Core/arena_opponent_policy.gd:12
+ R: Core/arena_engine.gd:48 Core/arena_items.gd:189,207 Core/arena_opponents.gd:85 Godot/arena_controls.gd:99 Godot/arena_hand.gd:109,121,136,177,202,231 Godot/arena_view.gd:184,209,210,240,275,298,326
+## opponents
+ W: Core/arena_opponents.gd:43
+ R: Core/arena_damage.gd:148 Core/arena_engine.gd:80 Core/arena_opponents.gd:10,53 Core/arena_throws.gd:35 Godot/Field/field_wizards.gd:36,68 Godot/Pregame/arena_match_setup.gd:80 Godot/Pregame/opponent_panel.gd:9,30
+## difficulty
+ W: Core/arena_opponents.gd:46
+ R: Core/arena_opponents.gd:11,61
+## opponentOpeningId
+ W: Core/arena_opponents.gd:45
+ R: Core/arena_opponents.gd:31
+## latestThrow
+ W: Core/arena_items.gd:344
+ R: Core/arena_throws.gd:39 Godot/arena_text.gd:78
+## winnerId
+ W: Core/arena_engine.gd:104,109
+ R: Godot/Pregame/opponent_panel.gd:24 Godot/arena_text.gd:43
+## resultReason
+ W: Core/arena_engine.gd:105,110
+ R: Godot/arena_text.gd:45

@@ -1,0 +1,922 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "category",
+  "test_file",
+  "line",
+  "depends_on",
+  "target",
+  "note"
+ ],
+ "rows": [
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/data.gd",
+   "line": "4",
+   "depends_on": "res://src/arena/data/arena-balance.json",
+   "target": "src/arena/data/arena-balance.json",
+   "note": "資料檔位置；移動會使 data/metadata/font/匯出 include_filter 同時失效"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/data.gd",
+   "line": "3",
+   "depends_on": "res://tests/GodotCore/Fixtures/",
+   "target": "tests/GodotCore/Fixtures/{balance,descriptions,entry,resource}.json",
+   "note": "snapshots.gd:3 同"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "4",
+   "depends_on": "VALUES_PATH res://src/arena/data/arena-balance.json",
+   "target": "src/arena/data/arena-balance.json",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "5",
+   "depends_on": "METADATA_PATH res://src/arena/data/arena-balance-meta.json",
+   "target": "src/arena/data/arena-balance-meta.json",
+   "note": "不在匯出 include_filter 內"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "6",
+   "depends_on": "TS_SCHEMA_PATH res://src/arena/shared/balance-schema.ts",
+   "target": "src/arena/shared/balance-schema.ts",
+   "note": "以 RegEx 抽 tuple（metadata.gd:50-57）；TS 檔格式 `key: ['a','b','number'],` 變動即失效"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "36",
+   "depends_on": "_runtime_sources(\"res://src\") 遞迴掃 .gd/.ts/.css/.html",
+   "target": "src/** 全部",
+   "note": "每個檔不得含 AUTHORING_MARKERS（metadata.gd:12：\"arena-balance-meta\",\"source_locator\",\"source_revision\",\"rationale\"）；新增檔若含這些字串即失敗"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "37",
+   "depends_on": "\"res://src/Core/arena_shared.gd\" in files",
+   "target": "src/Core/arena_shared.gd",
+   "note": "檔名寫死"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "38",
+   "depends_on": "\"res://src/arena/shared/balance.ts\" in files",
+   "target": "src/arena/shared/balance.ts",
+   "note": "舊 TS 檔名寫死"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "166",
+   "depends_on": "meta JSON 每列 source_path 須以 src/arena/ 或 wf/org/design/assets/specs/ 開頭且 res:// 下存在",
+   "target": "src/arena/data/arena-balance-meta.json 的 source_path（src/arena/items|shared|sim/*.ts、wf/org/design/assets/specs/v3-first-slice.md）",
+   "note": "移動／刪除舊 TS 或該 spec 會使 metadata 測試失敗"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/parity.gd",
+   "line": "3",
+   "depends_on": "FIXTURE res://tests/parity/fixtures.json",
+   "target": "tests/parity/fixtures.json",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/opponent_evaluation.gd",
+   "line": "13",
+   "depends_on": "OUTPUT res://.tools/opponent-evaluation",
+   "target": ".tools/（gitignore）",
+   "note": "本機輸出目錄"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/run.gd",
+   "line": "3",
+   "depends_on": "preload(\"res://src/Core/arena_engine.gd\")",
+   "target": "src/Core/arena_engine.gd",
+   "note": "Core 入口檔名；Core 內 extends 鏈亦以路徑字串連接（arena_*.gd:1）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "3",
+   "depends_on": "preload(\"res://src/Core/arena_engine.gd\")",
+   "target": "src/Core/arena_engine.gd",
+   "note": "Core 入口檔名；Core 內 extends 鏈亦以路徑字串連接（arena_*.gd:1）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/opponent_evaluation.gd",
+   "line": "4",
+   "depends_on": "preload(\"res://src/Core/arena_engine.gd\")",
+   "target": "src/Core/arena_engine.gd",
+   "note": "Core 入口檔名；Core 內 extends 鏈亦以路徑字串連接（arena_*.gd:1）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/opponent_strategy_cases.gd",
+   "line": "3",
+   "depends_on": "preload(\"res://src/Core/arena_engine.gd\")",
+   "target": "src/Core/arena_engine.gd",
+   "note": "Core 入口檔名；Core 內 extends 鏈亦以路徑字串連接（arena_*.gd:1）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "3",
+   "depends_on": "preload(\"res://src/Core/arena_engine.gd\")",
+   "target": "src/Core/arena_engine.gd",
+   "note": "Core 入口檔名；Core 內 extends 鏈亦以路徑字串連接（arena_*.gd:1）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "4",
+   "depends_on": "preload(\"res://src/Core/arena_engine.gd\")",
+   "target": "src/Core/arena_engine.gd",
+   "note": "Core 入口檔名；Core 內 extends 鏈亦以路徑字串連接（arena_*.gd:1）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/run.gd",
+   "line": "4",
+   "depends_on": "preload(\"res://src/Classic/battle_engine.gd\")",
+   "target": "src/Classic/battle_engine.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/copy.gd",
+   "line": "3",
+   "depends_on": "preload res://src/Godot/arena_hand.gd",
+   "target": "src/Godot/arena_hand.gd",
+   "note": "Core runner 依賴 UI 檔；介面檔搬移會使核心 runner 失敗"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/copy.gd",
+   "line": "4",
+   "depends_on": "preload res://src/Godot/arena_text.gd",
+   "target": "src/Godot/arena_text.gd",
+   "note": "同上"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/geometry.gd",
+   "line": "3",
+   "depends_on": "preload res://src/Godot/Field/arena_field.gd",
+   "target": "src/Godot/Field/arena_field.gd",
+   "note": "同上"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/geometry.gd",
+   "line": "4",
+   "depends_on": "preload res://src/Godot/Field/field_labels.gd",
+   "target": "src/Godot/Field/field_labels.gd",
+   "note": "同上"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "3",
+   "depends_on": "preload res://src/Core/arena_catalog.gd",
+   "target": "src/Core/arena_catalog.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "4",
+   "depends_on": "preload Field / :5 Wizards",
+   "target": "src/Godot/Field/arena_field.gd; src/Godot/Field/field_wizards.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "5",
+   "depends_on": "preload arena_hand.gd / :6 input_config.gd",
+   "target": "src/Godot/arena_hand.gd; src/Godot/Input/input_config.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/input_config_cases.gd",
+   "line": "3",
+   "depends_on": "preload input_config.gd",
+   "target": "src/Godot/Input/input_config.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "4",
+   "depends_on": "preload arena_view.gd / :5 layout_store.gd / :6 input_config.gd",
+   "target": "src/Godot/arena_view.gd; src/Godot/Layout/layout_store.gd; src/Godot/Input/input_config.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "56",
+   "depends_on": "load(\"res://scenes/main.tscn\")",
+   "target": "scenes/main.tscn",
+   "note": "pregame_cases.gd:40、packed.gd:15 同；根節點需有 `mode`、`view`、`switch_button` 成員（main.gd:6-10）"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "256",
+   "depends_on": "preload(\"res://src/Godot/Classic/classic_view.gd\").new()",
+   "target": "src/Godot/Classic/classic_view.gd",
+   "note": ""
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/font.gd",
+   "line": "3",
+   "depends_on": "FONT_PATH res://assets/fonts/arena-sans-tc.ttf；:17 scan res://src 全部 .gd；:4 BALANCE_PATH",
+   "target": "assets/fonts/arena-sans-tc.ttf; src/**.gd; src/arena/data/arena-balance.json",
+   "note": "任何新 .gd 中的中文字須存在於字型子集；tools/subset-ui-font.py:18 只掃 src/Core、src/Classic、src/Godot"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/input_config_cases.gd",
+   "line": "69",
+   "depends_on": "user://input-config-test-*.json",
+   "target": "（寫入 user://）",
+   "note": "InputConfig._init(path)（input_config.gd:51）可注入路徑"
+  },
+  {
+   "category": "檔案路徑",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "35",
+   "depends_on": "user://layout-cases-*.json；:204 layout.save_path 賦值",
+   "target": "src/Godot/Layout/arena_layout.gd:22 save_path",
+   "note": ""
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/parity.gd",
+   "line": "23",
+   "depends_on": "deep_equal(state, initial) 與每步 expected：expected 沒有而 actual 非 null 的鍵即報 unexpected（run.gd:101-103）",
+   "target": "src/Core/arena_engine.gd:38-43 create_arena 的頂層鍵、fighter 鍵（:31-37）",
+   "note": "新增／改名 state 或 fighter 鍵、改 RNG 抽取次序、改 log 文案即失敗；fixture 頂層 21 鍵、fighter 27 鍵（tests/parity/fixtures.json 實測）；fixture 內 `logs` 含中文文案"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/parity.gd",
+   "line": "68",
+   "depends_on": "classic.create_battle 的 16 個頂層鍵與 unit 17 鍵",
+   "target": "src/Classic/battle_engine.gd:45-50,163-170",
+   "note": ""
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/data.gd",
+   "line": "16",
+   "depends_on": "deep_equal(engine.balance, Fixtures/balance.json)",
+   "target": "src/Core/arena_shared.gd:24 balance 字典；Catalog.SCHEMA(arena_catalog.gd:4)",
+   "note": "balance 鍵集必須與 fixture 完全相同"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/data.gd",
+   "line": "17",
+   "depends_on": "Fixtures/descriptions.json 逐卡 description 全文",
+   "target": "src/Core/arena_catalog.gd:208-228",
+   "note": "卡面文字／卡牌數量（18 張）寫死"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/snapshots.gd",
+   "line": "15",
+   "depends_on": "entry.json：fighters 的 x,y,facing,nextAttack；resource.json：種子 42/2026 的 checkpoint",
+   "target": "arena_engine.gd:18-37 入場 RNG 次序；arena_shared.gd:68-78 draw_stones/random",
+   "note": "RNG 抽取順序／常數 1664525、1013904223 變更即失敗"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/metadata.gd",
+   "line": "58",
+   "depends_on": "Catalog.SCHEMA 與 TS balance-schema.ts 逐項 deep_equal（:58,69,153,164）",
+   "target": "src/Core/arena_catalog.gd:4 SCHEMA",
+   "note": "常數名 SCHEMA、值格式 [key,unit,type]"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/copy.gd",
+   "line": "22",
+   "depends_on": "卡面數字取自 engine.balance 的鍵（cardLightningRainAreaRadius、throwStoneDamage…）",
+   "target": "arena_catalog.gd balance 鍵名",
+   "note": "balance 鍵名即測試語彙"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/arena.gd",
+   "line": "30",
+   "depends_on": "for key in [\"fighters\",\"randomState\",\"deck\",\"hand\",\"stones\"]",
+   "target": "arena_engine.gd:38-43",
+   "note": "state 鍵名"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotCore/*.gd (cards/effects/equipment/trap_lifecycle/…)",
+   "line": "多處",
+   "depends_on": "直接組裝 state：state.hand=[{id,cardId}]、state.stones、state.fighters[i].merge({x,y,speed,nextAttack,…})、item/trap 字典（equipment.gd:27-29 _flight）",
+   "target": "state / fighter / item 鍵名",
+   "note": "測試以字典鍵名耦合；git grep -c \"state\\.\" 可量"
+  },
+  {
+   "category": "狀態鍵／資料形狀",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "2",
+   "depends_on": "arena.state（約 120 處跨 GodotUI）",
+   "target": "見 state-shape.json",
+   "note": ""
+  },
+  {
+   "category": "資料形狀",
+   "test_file": "tests/GodotCore/classic.gd",
+   "line": "多處",
+   "depends_on": "classic state 鍵 / unit 鍵",
+   "target": "src/Classic/battle_engine.gd:45-50,163-170",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/geometry.gd",
+   "line": "40",
+   "depends_on": "field._update_projection()",
+   "target": "src/Godot/Field/arena_field.gd:93",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "89",
+   "depends_on": "engine._card_fighter(state, {\"fighterId\":…})",
+   "target": "src/Core/arena_items.gd:232",
+   "note": "同函式亦被 arena_opponents.gd:58、arena_opponent_geometry.gd:12 呼叫"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "117",
+   "depends_on": "engine._card_fighter(state, {\"fighterId\":…})",
+   "target": "src/Core/arena_items.gd:232",
+   "note": "同函式亦被 arena_opponents.gd:58、arena_opponent_geometry.gd:12 呼叫"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "180",
+   "depends_on": "engine._card_fighter(state, {\"fighterId\":…})",
+   "target": "src/Core/arena_items.gd:232",
+   "note": "同函式亦被 arena_opponents.gd:58、arena_opponent_geometry.gd:12 呼叫"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "249",
+   "depends_on": "engine._card_fighter(state, {\"fighterId\":…})",
+   "target": "src/Core/arena_items.gd:232",
+   "note": "同函式亦被 arena_opponents.gd:58、arena_opponent_geometry.gd:12 呼叫"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "276",
+   "depends_on": "engine._card_fighter(state, {\"fighterId\":…})",
+   "target": "src/Core/arena_items.gd:232",
+   "note": "同函式亦被 arena_opponents.gd:58、arena_opponent_geometry.gd:12 呼叫"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/opponent_cases.gd",
+   "line": "278",
+   "depends_on": "engine._card_fighter(state, {\"fighterId\":…})",
+   "target": "src/Core/arena_items.gd:232",
+   "note": "同函式亦被 arena_opponents.gd:58、arena_opponent_geometry.gd:12 呼叫"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "106",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "109",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "130",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "135",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "136",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "138",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "140",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/field_controls_cases.gd",
+   "line": "142",
+   "depends_on": "field._wizards（labels / reserved_rects / player_light / npc_lights / npc_pulses / seen_casts）",
+   "target": "src/Godot/Field/arena_field.gd:12; field_wizards.gd:7-11,66,134",
+   "note": "_wizards 欄位與其成員名"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "54",
+   "depends_on": "field._wizards.player_light",
+   "target": "src/Godot/Field/field_wizards.gd:7",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "66",
+   "depends_on": "field._wizards.player_light",
+   "target": "src/Godot/Field/field_wizards.gd:7",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "106",
+   "depends_on": "field._wizards.player_light",
+   "target": "src/Godot/Field/field_wizards.gd:7",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "109",
+   "depends_on": "field._wizards.player_light",
+   "target": "src/Godot/Field/field_wizards.gd:7",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "128",
+   "depends_on": "field._saved / field._saved_target",
+   "target": "src/Godot/Field/arena_field.gd:30,31",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "137",
+   "depends_on": "field._saved / field._saved_target",
+   "target": "src/Godot/Field/arena_field.gd:30,31",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "138",
+   "depends_on": "field._saved / field._saved_target",
+   "target": "src/Godot/Field/arena_field.gd:30,31",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "236",
+   "depends_on": "field._saved / field._saved_target",
+   "target": "src/Godot/Field/arena_field.gd:30,31",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "51-57,79,80,104,123,127,168,178,182,183,195,196,203",
+   "depends_on": "layout._panels / layout._items（鍵為 module id：bottom,side,cards,payment,inspector,opponents…）",
+   "target": "src/Godot/Layout/arena_layout.gd:25,26",
+   "note": "鍵集與 Store.DEFAULTS(layout_store.gd:8-20) 一致（layout_cases.gd:57 比 size）"
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "169,170,174,188",
+   "depends_on": "layout._choose_option(option, id)（選項編號 75,150,1…寫死）",
+   "target": "src/Godot/Layout/arena_layout.gd:156",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "185",
+   "depends_on": "layout._toggle_collapsed(\"inspector\")",
+   "target": "src/Godot/Layout/arena_layout.gd:251",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "168",
+   "depends_on": "layout._surface",
+   "target": "src/Godot/Layout/arena_layout.gd:24",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "101",
+   "depends_on": "card._get_drag_data / card.draggable",
+   "target": "src/Godot/card_button.gd:18,7",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "126",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "131",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "133",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "134",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "138",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "142",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "149",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/packed.gd",
+   "line": "45",
+   "depends_on": "classic._state / classic.view._state",
+   "target": "src/Godot/Classic/classic_view.gd:17",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "136",
+   "depends_on": "classic._board.get_node(str(ally.id)) 與 classic._selected / classic._board._motion_reduced(:260,263) / classic._body(:146)",
+   "target": "classic_view.gd:23,21,24; classic_board.gd:14（按鈕節點名=unit.id，classic_board.gd:48 附近）",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotUI/packed.gd",
+   "line": "43,46,47",
+   "depends_on": "classic._start.pressed / classic._engine.advance_battle / classic._refresh()",
+   "target": "classic_view.gd:34,16,220",
+   "note": ""
+  },
+  {
+   "category": "內部函式／成員",
+   "test_file": "tests/GodotCore/run.gd",
+   "line": "48",
+   "depends_on": "測試函式名經 test.get_method() 列印並對應 tests/GodotCore/coverage.json new_tests 欄",
+   "target": "tests/GodotCore/coverage.json（181 列）",
+   "note": "改名測試函式使對照表失效（無程式讀取該表）"
+  },
+  {
+   "category": "常數名",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "57,216,220,226",
+   "depends_on": "Store.DEFAULTS、Store.VERSION",
+   "target": "src/Godot/Layout/layout_store.gd:6,8",
+   "note": ""
+  },
+  {
+   "category": "常數名",
+   "test_file": "tests/GodotUI/input_config_cases.gd",
+   "line": "65,91,96",
+   "depends_on": "InputConfig.DEFAULT_VALUES",
+   "target": "src/Godot/Input/input_config.gd:28",
+   "note": ""
+  },
+  {
+   "category": "常數名",
+   "test_file": "tests/GodotCore/opponent_cases.gd; opponent_strategy_*.gd; opponent_evaluation.gd",
+   "line": "78,138,170 / 多處 / 94,157,165",
+   "depends_on": "engine.COLORS、engine.STEP、core.STEP",
+   "target": "src/Core/arena_shared.gd:5; arena_engine.gd:3",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "60",
+   "depends_on": "hand.pager.get_node(\"PageCount\")",
+   "target": "src/Godot/arena_hand.gd:49",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "92",
+   "depends_on": "hand.cards_row.get_node(\"EmptySlot%d\")",
+   "target": "src/Godot/hand_cards.gd:48",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "120",
+   "depends_on": "hand.pager.get_node(\"PreviousPage\"/\"NextPage\")",
+   "target": "src/Godot/arena_hand.gd:48,51",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/hand_pages_cases.gd",
+   "line": "197",
+   "depends_on": "hand.actions.get_node(\"ConfirmCast\"/\"SelfPay\")",
+   "target": "src/Godot/arena_hand.gd:274,272",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "44",
+   "depends_on": "hand.stones_row.get_node(\"Stone%d\")",
+   "target": "src/Godot/hand_resources.gd:13",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "56",
+   "depends_on": "hand.actions.get_node(\"AutoPay\")",
+   "target": "src/Godot/arena_hand.gd:269",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "73",
+   "depends_on": "hand.exchange_actions.get_node(\"Exchange\"/\"ConfirmExchange\")",
+   "target": "src/Godot/arena_hand.gd:276,265",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_cards.gd",
+   "line": "89",
+   "depends_on": "hand.offers.get_node_or_null(\"Choice0\")",
+   "target": "src/Godot/arena_hand.gd:286（Choice%d）",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_controls.gd",
+   "line": "207",
+   "depends_on": "arena.find_child(\"Reset\")",
+   "target": "src/Godot/arena_view.gd:78",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_controls.gd",
+   "line": "247",
+   "depends_on": "arena.find_child(\"LoadSeed\")",
+   "target": "src/Godot/arena_view.gd:79",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_controls.gd",
+   "line": "293",
+   "depends_on": "arena.find_child(\"InputSettings\")",
+   "target": "src/Godot/arena_controls.gd:20",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/integration_controls.gd",
+   "line": "298,306,312",
+   "depends_on": "settings.find_child(\"slot_1\"/\"CapturePrompt\"/\"Close\")",
+   "target": "src/Godot/Input/settings_panel.gd（Close :83、CapturePrompt :119；slot_1 為動作名）",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/layout_cases.gd",
+   "line": "267",
+   "depends_on": "panel.get_node(\"Header/Title\")",
+   "target": "src/Godot/Layout/layout_panel.gd:28,35",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "87,228;pregame_cases.gd:145;packed.gd:24",
+   "depends_on": "arena.find_child(\"Pregame\")",
+   "target": "src/Godot/Pregame/pregame_panel.gd:26",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "104;pregame_cases.gd:257,270",
+   "depends_on": "arena.result_box.find_child(\"Retry\"/\"Next\")",
+   "target": "src/Godot/arena_controls.gd:130,131",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/pregame_cases.gd",
+   "line": "277",
+   "depends_on": "pregame.find_child(\"PreviewTitle\")",
+   "target": "src/Godot/Pregame/pregame_panel.gd:68",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "170,171,177,178",
+   "depends_on": "arena.layout_host.get_node(\"Panels/bottom\"|\"Panels/side\")",
+   "target": "src/Godot/Layout/arena_layout.gd:55 Panels；子節點名=module id",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "189",
+   "depends_on": "layout.find_child(id)（module id）",
+   "target": "src/Godot/Layout/arena_layout.gd",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "127,139,259",
+   "depends_on": "classic.find_child(\"Speed200\"/\"CheatButton\"/\"ReducedMotion\")",
+   "target": "src/Godot/Classic/classic_view.gd:79（Speed%d=round(speed*100)）,140,83",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "128,132,141,148",
+   "depends_on": "find_button(classic, \"四方混戰\"/\"開始戰鬥\"/\"暫停戰鬥\"/\"雙方對戰\")——以按鈕文字尋找",
+   "target": "src/Godot/Classic/classic_view.gd:8-14 STATUS/MODES 文案",
+   "note": ""
+  },
+  {
+   "category": "節點路徑／名稱",
+   "test_file": "tests/GodotUI/run.gd",
+   "line": "2",
+   "depends_on": "game.view / game.mode / game.switch_button（main.gd:6-10 public 成員）與 arena.* 公開成員：state、engine、field、hand、toggle、controls、layout_host、roster、result_box、round_number、selected_id、pregame_open()、refresh()",
+   "target": "src/Godot/main.gd; arena_view.gd:13-47",
+   "note": "arena.* 跨 GodotUI 約 200 處引用；Field/Hand/Pregame 成員（hand.selected/page/cards_row/stones/actions/pager/exchange…；field.preview/project/zoom/pan_offset/…；pregame.start_button/seed_input/opponent_count/supporter/difficulty/cancel_button/draft_options）亦被引用"
+  },
+  {
+   "category": "公開成員（UI 測試耦合）",
+   "test_file": "tests/GodotUI/input_config_cases.gd",
+   "line": "17-104",
+   "depends_on": "config.{rebind,matches,values,set_option,restore_binding,binding_label,reset_defaults}",
+   "target": "src/Godot/Input/input_config.gd:46-100",
+   "note": ""
+  },
+  {
+   "category": "舊 TS 測試",
+   "test_file": "tests/simulation/*.test.ts",
+   "line": "—",
+   "depends_on": "import ../../src/arena/** 與 ../../src/game/**；arena-copy.test.ts 以 ?raw 把 src/arena/ui/*.ts、engine-traps.ts、engine-arrows.ts 當文字讀",
+   "target": "src/arena、src/game",
+   "note": "TS 檔搬移即失敗（不在 Godot CI 內）"
+  },
+  {
+   "category": "舊 TS 測試",
+   "test_file": "tests/e2e/*.spec.ts",
+   "line": "—",
+   "depends_on": "playwright.config.ts webServer 啟 vite（npm run dev，port 4173）；URL `/` 與 `?prototype=classic`；import ../../src/arena/{engine,model,projection}",
+   "target": "src/arena、src/main.ts、vite.config.ts",
+   "note": ""
+  },
+  {
+   "category": "工具",
+   "test_file": "tools/parity-oracle.mjs",
+   "line": "10",
+   "depends_on": "root/src 或 legacy/web/src；import arena/sim/engine.ts、game/engine.ts、arena/shared/card-catalog.ts；輸出 tests/parity/fixtures.json(:85)；讀 arena/data/arena-balance.json 算 balanceSha256(:82)",
+   "target": "src/arena/sim/engine.ts; src/game/engine.ts; src/arena/shared/card-catalog.ts",
+   "note": "舊 TS 搬移需同步；fixture 欄位 balanceSha256 於 Godot 端未被讀取（parity.gd 無引用）"
+  },
+  {
+   "category": "工具",
+   "test_file": "tools/subset-ui-font.py",
+   "line": "18",
+   "depends_on": "掃 src/Core、src/Classic、src/Godot 的 *.gd 與 src/arena/data/arena-balance.json 取字",
+   "target": "src/**",
+   "note": "目錄更名／新增頂層 src 目錄需同步；font.gd:17 則掃 res://src 全部"
+  },
+  {
+   "category": "匯出設定",
+   "test_file": "export_presets.cfg",
+   "line": "8,22",
+   "depends_on": "include_filter: src/Core/*.gd,src/Core/*.gd.uid,src/Classic/*.gd(.uid),src/Godot/*.gd(.uid),addons/godot_mcp/runtime/mcp_runtime_probe.gd(.uid),src/arena/data/arena-balance.json,assets/fonts/*.ttf,assets/fonts/OFL.txt",
+   "target": "src/** 目錄結構；arena-balance.json 路徑",
+   "note": "執行期 JSON 路徑寫死；新增頂層 src/<Dir> 或移動 JSON 須同步（匯出 filter 的 * 是否跨子目錄：缺實證，見 tests-tools.md）"
+  },
+  {
+   "category": "CI",
+   "test_file": ".github/workflows/pages.yml",
+   "line": "64-74",
+   "depends_on": "寫死 11 條 run_godot 的 res://tests/... 腳本路徑",
+   "target": "tests/GodotCore/*.gd, tests/GodotUI/*.gd",
+   "note": "改名／搬移 runner 即 CI 失敗；:75-89 另要求 index.html/js/wasm/pck 非空"
+  }
+ ],
+ "meta": {
+  "method": "grep tests/GodotCore、tests/GodotUI 的 preload/load/res:// 字串、`._` 前綴成員、get_node/find_child、常數引用；行號為 HEAD 工作區現值。未逐檔讀完所有案例，state 鍵名耦合僅列代表性行。"
+ }
+}

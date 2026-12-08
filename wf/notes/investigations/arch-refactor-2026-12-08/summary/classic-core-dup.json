@@ -1,0 +1,19 @@
+{"contract": "wf-table/1", "source": "architecture.md", "extracted": "2026-12-08",
+ "columns": ["id", "concept", "arena", "classic", "note"],
+ "rows": [
+  {"id": "D01", "concept": "固定步長 STEP = 1/30", "arena": "src/Core/arena_engine.gd:3", "classic": "src/Classic/battle_engine.gd:8", "note": "AI 另以 engine.STEP 取用（tactics／geometry 共 2 處）"},
+  {"id": "D02", "concept": "LCG 1664525／1013904223 & 0xffffffff，/4294967296.0", "arena": "src/Core/arena_shared.gd:68-73（next_uint、random，鍵 randomState）", "classic": "src/Classic/battle_engine.gd:139-141（random，鍵 rng）", "note": "兩者 random 同名各自實作；parity 依抽取順序"},
+  {"id": "D03", "concept": "seed 轉 uint32", "arena": "src/Core/arena_engine.gd:15-16；arena_opponents.gd:27", "classic": "src/Classic/battle_engine.gd:42-44", "note": "非有限值處理不同：arena 取 0，classic 回 DEFAULT_SEED"},
+  {"id": "D04", "concept": "累積器步進迴圈（accumulator+1e-9>=STEP）", "arena": "src/Core/arena_engine.gd:51-59", "classic": "src/Classic/battle_engine.gd:67-73", "note": "同形"},
+  {"id": "D05", "concept": "開始／暫停", "arena": "toggle_arena src/Core/arena_engine.gd:47-49", "classic": "toggle_battle src/Classic/battle_engine.gd:55-64", "note": ""},
+  {"id": "D06", "concept": "事件日誌", "arena": "arena_log src/Core/arena_damage.gd:3（logs，最新在前，上限 10）", "classic": "add_event src/Classic/battle_engine.gd:144-151（events，上限 50）", "note": "資料形狀不同"},
+  {"id": "D07", "concept": "distance 同名異義", "arena": "src/Core/arena_shared.gd:80（歐氏）", "classic": "src/Classic/battle_engine.gd:317（切比雪夫）", "note": "共用時會撞名"},
+  {"id": "D08", "concept": "數值格式化", "arena": "format_hp src/Core/arena_shared.gd:141", "classic": "_format_amount src/Classic/battle_engine.gd:368", "note": ""},
+  {"id": "D09", "concept": "預設 seed", "arena": "73021：arena_engine.gd:11、arena_view.gd:110、main.gd:30", "classic": "classic_view.gd:19,42 用 73021；battle_engine.gd:7 DEFAULT_SEED=20261029", "note": "同一數字散在 5 處"},
+  {"id": "D10", "concept": "倍速清單 0.25/0.5/1/2/3", "arena": "arena_view.gd:81、arena_controls.gd:113、input_config.gd:25-26", "classic": "BATTLE_SPEEDS battle_engine.gd:4（classic_view.gd:77 讀）", "note": "arena 無單一常數"},
+  {"id": "D11", "concept": "每幀 minf(delta,0.1) 驅動", "arena": "arena_view.gd:261", "classic": "classic_view.gd:160", "note": "介面各自驅動核心"},
+  {"id": "D12", "concept": "失焦暫停", "arena": "main.gd:61-64 → arena_view.gd:206-213", "classic": "classic_view.gd:165-169 自行處理", "note": "路徑不對稱"},
+  {"id": "D13", "concept": "時鐘格式與結果文字", "arena": "arena_view.gd:287（%02d:%02d）；arena_text.gd:42 result", "classic": "classic_display.gd:20-21 format_time；:24-25 result_title", "note": ""},
+  {"id": "D14", "concept": "單位字典", "arena": "fighter 鍵集 arena_engine.gd:31-37", "classic": "unit 鍵集 battle_engine.gd:163-170", "note": "皆含 id/name/x/y/hp/maxHp/stamina/maxStamina/attack"},
+  {"id": "D15", "concept": "按鈕／標籤 helper", "arena": "widgets.gd:8-22（UI.button／label）", "classic": "classic_view.gd:274-299 自帶 _label/_button/_bar", "note": "classic 未 preload widgets，只吃 main 層 theme"}
+ ]}

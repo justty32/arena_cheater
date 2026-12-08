@@ -1,0 +1,380 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "set",
+  "key",
+  "type",
+  "shape",
+  "created_at",
+  "writers",
+  "readers"
+ ],
+ "rows": [
+  {
+   "set": "arena",
+   "key": "seed",
+   "type": "Variant(int/float)",
+   "shape": "create_arena 參數原值（保留 NaN/INF/小數）",
+   "created_at": "src/Core/arena_engine.gd:38",
+   "writers": "僅 create_arena:38 建立；src 內未發現之後的寫入",
+   "readers": "arena_opponents.gd:27 (configure_match); arena_match_setup.gd:29; arena_view.gd:159,167,228（create_arena 內部使用參數 seed_value，非 state.seed）"
+  },
+  {
+   "set": "arena",
+   "key": "time",
+   "type": "float",
+   "shape": "遊戲秒",
+   "created_at": "arena_engine.gd:38",
+   "writers": "arena_engine.gd:63 (_step)",
+   "readers": "幾乎所有 Core 檔（combat/damage/items/throws/tactics/geometry…）；arena_field.gd:65,78; field_wizards.gd:41; arena_hand.gd:229; arena_text.gd:58-63; arena_view.gd:287"
+  },
+  {
+   "set": "arena",
+   "key": "accumulator",
+   "type": "float",
+   "shape": "固定步長累積",
+   "created_at": "arena_engine.gd:38",
+   "writers": "arena_engine.gd:54,56,59",
+   "readers": "arena_engine.gd:55"
+  },
+  {
+   "set": "arena",
+   "key": "status",
+   "type": "String ready|running|paused|finished",
+   "shape": "",
+   "created_at": "arena_engine.gd:38",
+   "writers": "arena_engine.gd:49(toggle),95(_finish); arena_items.gd:185(begin_deliberation),201(choose_deliberation); arena_opponent_policy.gd:13(僅 preview 副本)",
+   "readers": "arena_engine.gd:48,52,55,58; arena_items.gd:92,184,189,240,242; arena_opponents.gd:14,51; arena_hand.gd:121,194,238,248,255,288; arena_view.gd:77,175,186,188,194,199,211,227,260,262,275,283; arena_field.gd:297; arena_match_setup.gd:94; arena_text.gd:84"
+  },
+  {
+   "set": "arena",
+   "key": "speed",
+   "type": "float",
+   "shape": "倍率",
+   "created_at": "arena_engine.gd:38 (=1.0)",
+   "writers": "arena_view.gd:138(solo.speed),203(set_speed); arena_match_setup.gd:93(ready_state.speed = 舊 state.speed)  — 介面直接寫",
+   "readers": "arena_engine.gd:52,54; arena_view.gd:300"
+  },
+  {
+   "set": "arena",
+   "key": "fighters",
+   "type": "Array[Dictionary] x7",
+   "shape": "fighter 見 nested 列",
+   "created_at": "arena_engine.gd:38 (迴圈 25-37)",
+   "writers": "無整體重指派（tests 會 slice）；個別欄位由 combat/damage/items/throws 修改",
+   "readers": "Core 全域; arena_field.gd:79; field_aim.gd:73,77; arena_match_setup.gd:39; arena_hand.gd:185; arena_text.gd:34; arena_view.gd:151,172,282,287,302"
+  },
+  {
+   "set": "arena",
+   "key": "items",
+   "type": "Array[Dictionary]",
+   "shape": "item 見 nested",
+   "created_at": "arena_engine.gd:39",
+   "writers": "arena_items.gd:337(append in _launch_item); arena_throws.gd:136(重指派 remaining); arena_opponents.gd:89(session.items.back().casterId)",
+   "readers": "arena_combat.gd:102; arena_engine.gd:88; arena_throws.gd:115,133; opponent_geometry/policy/tactics; arena_field.gd:280"
+  },
+  {
+   "set": "arena",
+   "key": "traps",
+   "type": "Array[Dictionary]",
+   "shape": "trap 見 nested",
+   "created_at": "arena_engine.gd:39",
+   "writers": "arena_items.gd:355(append),417(重指派); arena_engine.gd:85(清空)",
+   "readers": "arena_engine.gd:68,78,84; arena_items.gd:364,385; arena_opponent_policy.gd:119; arena_field.gd:266"
+  },
+  {
+   "set": "arena",
+   "key": "arrows",
+   "type": "Array[Dictionary]",
+   "shape": "arrow 見 nested",
+   "created_at": "arena_engine.gd:39",
+   "writers": "arena_combat.gd:8(append),38(重指派)",
+   "readers": "arena_combat.gd:19; arena_engine.gd:88; arena_opponent_tactics.gd:43; arena_field.gd:289"
+  },
+  {
+   "set": "arena",
+   "key": "effects",
+   "type": "Array[Dictionary]",
+   "shape": "effect 見 nested",
+   "created_at": "arena_engine.gd:39",
+   "writers": "arena_damage.gd:9(effect()); arena_throws.gd:55; arena_items.gd:316; arena_engine.gd:82(過濾)",
+   "readers": "arena_field.gd:269（唯一讀者）"
+  },
+  {
+   "set": "arena",
+   "key": "logs",
+   "type": "Array[String] 上限10",
+   "shape": "最新在前",
+   "created_at": "arena_engine.gd:40",
+   "writers": "arena_damage.gd:4,6(arena_log)",
+   "readers": "arena_damage.gd:5; arena_view.gd:316,318"
+  },
+  {
+   "set": "arena",
+   "key": "hand",
+   "type": "Array[{id:int,cardId:String}]",
+   "shape": "",
+   "created_at": "arena_engine.gd:40 (initialize_cards 於 :44 → arena_items.gd:80)",
+   "writers": "arena_items.gd:51(_add_hand_card),161(_spend_card pop_at)",
+   "readers": "arena_items.gd:154,155,249,293; opponent_policy.gd:35; opponent_resources.gd:21,81-84; arena_hand.gd:73,99,105,106,123,238,247; opponent_panel.gd:16"
+  },
+  {
+   "set": "arena",
+   "key": "stones",
+   "type": "Array[{id:int,color:String}]",
+   "shape": "color ∈ COLORS(arena_shared.gd:5)",
+   "created_at": "arena_engine.gd:40",
+   "writers": "arena_shared.gd:77(draw_stones); arena_items.gd:165(_spend_card)",
+   "readers": "arena_items.gd:99,108,121,216; opponent_policy.gd:15,20; opponent_resources.gd:54,81,88,89; arena_hand.gd:238,256; opponent_panel.gd:16"
+  },
+  {
+   "set": "arena",
+   "key": "randomState",
+   "type": "int uint32",
+   "shape": "牌／石 RNG；與入場 RNG 分離（seed_bits ^ 0x9e3779b9）",
+   "created_at": "arena_engine.gd:41",
+   "writers": "arena_shared.gd:72(random)",
+   "readers": "arena_shared.gd:73（亦被 opponent session 以 RESOURCES 複製，見 arena_opponents.gd:5）"
+  },
+  {
+   "set": "arena",
+   "key": "deck",
+   "type": "Array[String]",
+   "shape": "cardId，pop_back 為牌頂",
+   "created_at": "arena_engine.gd:41",
+   "writers": "arena_items.gd:39,47,68,81,84",
+   "readers": "arena_items.gd:38,41,43,62,67,69,75,85,256"
+  },
+  {
+   "set": "arena",
+   "key": "discard",
+   "type": "Array[String]",
+   "shape": "",
+   "created_at": "arena_engine.gd:41",
+   "writers": "arena_items.gd:40,64,170,183,198",
+   "readers": "arena_items.gd:38,39,62,63,256"
+  },
+  {
+   "set": "arena",
+   "key": "redrawAvailableAt",
+   "type": "float",
+   "shape": "換石冷卻",
+   "created_at": "arena_engine.gd:42",
+   "writers": "arena_items.gd:224",
+   "readers": "arena_items.gd:211; opponent_resources.gd:81; arena_hand.gd:229"
+  },
+  {
+   "set": "arena",
+   "key": "knownUpcomingCount",
+   "type": "int",
+   "shape": "直覺預告張數",
+   "created_at": "arena_engine.gd:42",
+   "writers": "arena_items.gd:42,46,69",
+   "readers": "arena_items.gd:45,75; opponent_policy.gd:78; opponent_resources.gd:25; arena_hand.gd:238,288"
+  },
+  {
+   "set": "arena",
+   "key": "supportedId",
+   "type": "String fighter id",
+   "shape": "",
+   "created_at": "arena_engine.gd:42",
+   "writers": "arena_opponents.gd:47(configure_match); arena_view.gd:137(solo.supportedId) — 介面直接寫",
+   "readers": "arena_damage.gd:142; arena_opponents.gd:10,58; arena_field.gd:64; field_aim.gd:85; field_wizards.gd:73; arena_match_setup.gd:38,81; opponent_panel.gd:10,28,31; arena_hand.gd:192; arena_text.gd:51; arena_view.gd:144,290,303,313"
+  },
+  {
+   "set": "arena",
+   "key": "supportKillRewardStones",
+   "type": "int",
+   "shape": "",
+   "created_at": "arena_engine.gd:43",
+   "writers": "arena_damage.gd:145",
+   "readers": "arena_view.gd:292,293"
+  },
+  {
+   "set": "arena",
+   "key": "nextId",
+   "type": "int",
+   "shape": "全域遞增 id（手牌／石／item／trap／arrow／effect 共用）",
+   "created_at": "arena_engine.gd:43",
+   "writers": "arena_combat.gd:11; arena_damage.gd:10,150,152; arena_items.gd:52,321,336,359; arena_throws.gd:57; arena_shared.gd:78; arena_opponents.gd:44,93",
+   "readers": "同寫入處與 arena_combat.gd:8; arena_items.gd:51,317,335,356; arena_opponents.gd:31,41"
+  },
+  {
+   "set": "arena",
+   "key": "pendingDeliberation",
+   "type": "{candidates:Array[String],resumeOnChoice:bool} (可選)",
+   "shape": "僅「謹慎思考」期間存在",
+   "created_at": "arena_items.gd:184",
+   "writers": "arena_items.gd:184,199(erase),207; arena_view.gd:210（寫 resumeOnChoice=false，介面直接寫）",
+   "readers": "arena_engine.gd:48; arena_items.gd:189; arena_opponents.gd:51,85; arena_controls.gd:99; arena_hand.gd:109,121,136,177,202,231; arena_view.gd:184,209,240,275,298,326"
+  },
+  {
+   "set": "arena",
+   "key": "opponents",
+   "type": "Array[actor] (可選)",
+   "shape": "actor 見 nested",
+   "created_at": "arena_opponents.gd:43 (configure_match)",
+   "writers": "arena_opponents.gd:43; 各 actor 欄位由 arena_opponents.gd:92,95、arena_damage.gd:150-153",
+   "readers": "arena_damage.gd:148; arena_engine.gd:80; arena_opponents.gd:10,53; arena_throws.gd:35; field_wizards.gd:36,68; arena_match_setup.gd:80; opponent_panel.gd:9,30"
+  },
+  {
+   "set": "arena",
+   "key": "difficulty",
+   "type": "String easy|normal|hard (可選)",
+   "shape": "",
+   "created_at": "arena_opponents.gd:46",
+   "writers": "arena_opponents.gd:46",
+   "readers": "arena_opponents.gd:11,61"
+  },
+  {
+   "set": "arena",
+   "key": "opponentOpeningId",
+   "type": "int (可選)",
+   "shape": "重設時沿用的起始 nextId",
+   "created_at": "arena_opponents.gd:45",
+   "writers": "arena_opponents.gd:45",
+   "readers": "arena_opponents.gd:31"
+  },
+  {
+   "set": "arena",
+   "key": "latestThrow",
+   "type": "{itemId,handCardId,itemKind,launchedAt,impact?,pickup?} (可選)",
+   "shape": "impact 於 arena_throws.gd:51；pickup 於 :153",
+   "created_at": "arena_items.gd:344",
+   "writers": "arena_items.gd:344; arena_throws.gd:51,153(就地加 impact/pickup)",
+   "readers": "arena_throws.gd:39; arena_text.gd:78"
+  },
+  {
+   "set": "arena",
+   "key": "winnerId",
+   "type": "String (可選，平局時 erase)",
+   "shape": "",
+   "created_at": "arena_engine.gd:109",
+   "writers": "arena_engine.gd:104(erase),109",
+   "readers": "opponent_panel.gd:24; arena_text.gd:43"
+  },
+  {
+   "set": "arena",
+   "key": "resultReason",
+   "type": "String draw|last-survivor|hp-ratio (可選)",
+   "shape": "",
+   "created_at": "arena_engine.gd:105,110",
+   "writers": "arena_engine.gd:105,110",
+   "readers": "arena_text.gd:45"
+  },
+  {
+   "set": "arena",
+   "key": "fighter",
+   "type": "Dictionary",
+   "shape": "id,species,name,color,hp,maxHp,stamina,baseMaxStamina,maxStamina,speed,attack,radius,x,y,facing,weapon,shield,pose,poseUntil,lastAttack,lastMoved,nextAttack,buffs[],ammo,durability,parryUntil,nextParry",
+   "created_at": "arena_engine.gd:31-37",
+   "writers": "combat.act:63-130、damage.damage_fighter:77、items.equip:18、throws._try_pickup:138",
+   "readers": "幾乎全部（含 Godot：arena_field/field_paint/field_puppet/arena_text/arena_view）"
+  },
+  {
+   "set": "arena",
+   "key": "fighter(動態鍵)",
+   "type": "Dictionary 可選鍵",
+   "shape": "targetId(arena_combat.gd:90), rootedUntil(arena_items.gd:427), knockback{fromX,fromY,toX,toY,start,until}(arena_damage.gd:73), dungDamage{nextTickAt,until}(arena_damage.gd:33), buffs 元素 {kind,until}",
+   "created_at": "見左",
+   "writers": "見左",
+   "readers": "parity fixtures 的 fighter 鍵集含 targetId/rootedUntil，未見 knockback/dungDamage（tests/parity/fixtures.json 實測）"
+  },
+  {
+   "set": "arena",
+   "key": "item",
+   "type": "Dictionary",
+   "shape": "id,weapon,x,y,fromX,fromY,toX,toY,launched,landsAt,landed; 可選 casterId",
+   "created_at": "arena_items.gd:337-343; casterId arena_opponents.gd:89",
+   "writers": "arena_throws.gd:42-57,96-136",
+   "readers": "arena_field.gd:280; field_effects item 繪製"
+  },
+  {
+   "set": "arena",
+   "key": "trap",
+   "type": "Dictionary",
+   "shape": "id,kind(bear-trap|spike-pit),x,y,armedAt,expiresAt",
+   "created_at": "arena_items.gd:355-358",
+   "writers": "arena_items.gd:381-417",
+   "readers": "arena_field.gd:266 → field_effects.traps"
+  },
+  {
+   "set": "arena",
+   "key": "arrow",
+   "type": "Dictionary",
+   "shape": "id,ownerId,x,y,vx,vy,damage,expiresAt",
+   "created_at": "arena_combat.gd:8-10",
+   "writers": "arena_combat.gd:17-38",
+   "readers": "arena_field.gd:289"
+  },
+  {
+   "set": "arena",
+   "key": "effect",
+   "type": "Dictionary",
+   "shape": "id,x,y,text,color,at,kind; 可選 itemKind / areaRadius,cardId",
+   "created_at": "arena_damage.gd:9; arena_throws.gd:55; arena_items.gd:316",
+   "writers": "arena_engine.gd:82 過濾（存活 1.8 秒）",
+   "readers": "arena_field.gd:269-294"
+  },
+  {
+   "set": "arena",
+   "key": "actor(opponents[i])",
+   "type": "Dictionary",
+   "shape": "id(\"wizard-N\"),name,supportedId,nextActionAt,lastAction{kind,time,cardId,target,text},randomState,hand,stones,deck,discard,knownUpcomingCount,supportKillRewardStones,redrawAvailableAt,nextId",
+   "created_at": "arena_opponents.gd:35-39",
+   "writers": "arena_opponents.gd:50-96（session 複本寫回 RESOURCES 鍵 :90-93）; arena_damage.gd:150-153",
+   "readers": "field_wizards.gd:36-73; opponent_panel.gd:9-31; arena_throws.gd:35"
+  },
+  {
+   "set": "arena",
+   "key": "card(engine.cards[id])",
+   "type": "Dictionary（非 state，唯讀目錄）",
+   "shape": "id,name,subtitle,description,cost{generic,colored{color:int}},target(self|fighter|ground|trap|area),color,icon; 可選 throwRange,areaRadius,damage",
+   "created_at": "src/Core/arena_catalog.gd:208-228（build_cards，由 arena_shared.gd:28 呼叫）",
+   "writers": "",
+   "readers": "Core 與 Godot 多處"
+  },
+  {
+   "set": "classic",
+   "key": "mode/status/speed/elapsed/accumulator/seed/rng/units/events/nextEventId/projectiles/nextProjectileId/winner/influence/maxInfluence/cheatCount",
+   "type": "Dictionary 頂層 16 鍵",
+   "shape": "mode:String duel|melee, status, speed:float, elapsed, accumulator, seed:int uint32, rng:int, units:Array, events:Array(≤50), nextEventId, projectiles:Array, nextProjectileId, winner:null|int, influence/maxInfluence:float(100), cheatCount:int",
+   "created_at": "src/Classic/battle_engine.gd:45-50",
+   "writers": "toggle:60,64 / _check_outcome:102-105 / _step_battle:118,120 / advance_battle:70,72 / random:140 / add_event:148-151 / launch_projectile:287,293 / advance_projectiles:309 / use_cheat:85,86；介面 classic_view.gd:179,204 寫 speed",
+   "readers": "讀：classic_board.gd:42,76,100,111,115,120,130,153; classic_display.gd:25,30,37,90,103,105,113; classic_effects.gd:20,27,37,52,55,82; classic_view.gd:159-262"
+  },
+  {
+   "set": "classic",
+   "key": "unit",
+   "type": "Dictionary",
+   "shape": "id(\"team-T-role\"),name,team,role,x,y,hp,maxHp,mana,maxMana,stamina,maxStamina,attack,armor,range,action{kind,duration,remaining,targetId?,fromX?,fromY?},hitUntil",
+   "created_at": "battle_engine.gd:163-170 (create_units)",
+   "writers": "choose_action:181、finish_action:223、apply_damage:249",
+   "readers": "classic_board/display/view"
+  },
+  {
+   "set": "classic",
+   "key": "projectile",
+   "type": "Dictionary",
+   "shape": "id,kind(bolt|arrow|fireball),attackKind,sourceId,targetId,fromX,fromY,toX,toY,startedAt,duration,damage",
+   "created_at": "battle_engine.gd:287-292",
+   "writers": "advance_projectiles:300",
+   "readers": "classic_display.gd:37; classic_effects.gd:52,82"
+  },
+  {
+   "set": "classic",
+   "key": "event",
+   "type": "Dictionary",
+   "shape": "id,time,kind,text; 可選 sourceId,targetId,amount",
+   "created_at": "battle_engine.gd:144-151 (add_event)",
+   "writers": "add_event",
+   "readers": "classic_effects.gd:20-35; classic_view.gd:215,262-270"
+  }
+ ],
+ "meta": {
+  "method": "以 regex 掃 src/Core/*.gd 與 src/Godot/**/*.gd 中 state|_state|actor|session|candidate|solo|ready_state 等接收者的 .key / .get(\"key\") / erase(\"key\")，區分賦值或 append/erase/filter 重指派（writers）與其餘（readers）；僅涵蓋這些接收者名稱，其他別名（如 fighter 內欄位、迴圈變數）未列舉。fighter 欄位的逐欄 writer/reader 未逐一列出。",
+  "caveat": "Core 的 opponent session（arena_opponents.gd:67-69）是 actor.duplicate(true) 加上 WORLD 鍵的參考，故 Core 內 `state.` 同名鍵在 NPC 路徑下指 session；writers 欄未區分。"
+ }
+}

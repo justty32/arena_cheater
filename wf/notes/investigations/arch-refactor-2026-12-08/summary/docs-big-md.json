@@ -1,0 +1,21 @@
+{"contract": "wf-table/1", "source": "docs-tidy.md", "extracted": "2026-12-08",
+ "columns": ["path", "bytes", "area", "note"],
+ "rows": [
+  {"path": "docs/combat-prototype.md", "bytes": "22496", "area": "產品文件", "note": "127 行；:103、:109 為歷史驗收紀錄段"},
+  {"path": "wf/notes/investigations/multi-agent-roles.md", "bytes": "16703", "area": "調查筆記", "note": "aos 分工調查，記錄性質；5 個 >1 KB 條列區塊"},
+  {"path": "wf/org/design/assets/specs/cheating-arena-v2.md", "bytes": "15798", "area": "spec", "note": "自述完整 V2 未完成"},
+  {"path": "wf/org/design/assets/specs/v3-first-slice.md", "bytes": "14396", "area": "spec", "note": "已實作；:3 直連封存檔；meta 60 列指向它（metadata.gd 測試依賴）"},
+  {"path": "wf/org/design/assets/plans/cheating-arena.md", "bytes": "12838", "area": "plan", "note": "V2 三切片已落地，P4／P5 待後續；含 npm 指令"},
+  {"path": "PROJECT.md", "bytes": "12497", "area": "產品文件", "note": "章節按日期堆疊；:125-127 仍寫 TS＋Vite"},
+  {"path": "wf/org/README.md", "bytes": "11100", "area": "org 規範", "note": "整份以 aos 為前提"},
+  {"path": "wf/org/design/assets/audits/numbers-2026-11-24/README.md", "bytes": "10970", "area": "audit", "note": "記錄性質"},
+  {"path": "wf/org/qa/improvements.md", "bytes": "10468", "area": "org 規範", "note": "提案對象為 aos 工具"},
+  {"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/README.md", "bytes": "10350", "area": "QA 報告", "note": "記錄性質"},
+  {"path": "wf/org/dev/assets/ownership.md", "bytes": "9849", "area": "dev 資產", "note": "提及 arena-balance 路徑 2 處"},
+  {"path": "wf/notes/investigations/org-retro-1/dev.md", "bytes": "9655", "area": "調查筆記", "note": "記錄性質"},
+  {"path": "wf/org/dev/assets/pd10-2026-11-25/README.md", "bytes": "9375", "area": "dev 資產", "note": "記錄性質"},
+  {"path": "wf/org/design/assets/audits/pd10-2026-11-25/conclusions.md", "bytes": "8875", "area": "audit", "note": "SESSION-LOG 仍連為 open 項"},
+  {"path": "wf/notes/investigations/org-retro-2/qa.md", "bytes": "8762", "area": "調查筆記", "note": "記錄性質"},
+  {"path": "wf/org/design/assets/specs/cheating-arena.md", "bytes": "8340", "area": "spec", "note": "部分被 V2 取代，快版已落地"},
+  {"path": "wf/workflows/common/user.md", "bytes": "10259（工作區）／7159（HEAD）", "area": "規矩", "note": "HEAD 未超標；工作區被他人修改後超過 8192，若照現況提交即超標"}
+ ]}

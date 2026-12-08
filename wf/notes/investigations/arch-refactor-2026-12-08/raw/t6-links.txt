@@ -1,0 +1,3 @@
+# python -B wf/tools/find_big_lists.py --links-only --exclude-dir archive --exclude-dir arch-refactor-2026-12-08 wf docs AGENTS.md CLAUDE.md PROJECT.md README.md
+# 0 block(s) with > 10 links
+exit=0

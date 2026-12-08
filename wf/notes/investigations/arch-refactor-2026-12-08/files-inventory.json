@@ -1,0 +1,469 @@
+{
+"contract": "wf-table/1",
+"source": "files-inventory.md",
+"extracted": "2026-12-08",
+"columns": [
+"list",
+"path",
+"bytes",
+"lines",
+"kind"
+],
+"rows": [
+{
+"list": "500001_to_1000000_bytes",
+"path": "tests/parity/fixtures.json",
+"bytes": "905485",
+"lines": "1",
+"kind": "test"
+},
+{
+"list": "500001_to_1000000_bytes",
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/comparison-summary.json",
+"bytes": "922680",
+"lines": "38701",
+"kind": "data"
+},
+{
+"list": "500001_to_1000000_bytes",
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/spells300-results.json",
+"bytes": "643082",
+"lines": "1",
+"kind": "data"
+},
+{
+"list": "code_over_300_lines",
+"path": ".agents/skills/godot-nodes-scenes/scripts/check_godot_project.py",
+"bytes": "55388",
+"lines": "1273",
+"kind": "tool"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/mcp_server_native.gd",
+"bytes": "33243",
+"lines": "1014",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/native_mcp/mcp_debugger_bridge.gd",
+"bytes": "34107",
+"lines": "910",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/native_mcp/mcp_http_server_legacy.gd",
+"bytes": "23828",
+"lines": "709",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/native_mcp/mcp_server_core_legacy.gd",
+"bytes": "32666",
+"lines": "986",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/runtime/mcp_runtime_probe.gd",
+"bytes": "61611",
+"lines": "1510",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/debug_tools_native.gd",
+"bytes": "163757",
+"lines": "3865",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/editor_tools_native.gd",
+"bytes": "49202",
+"lines": "1519",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/node_tools_native.gd",
+"bytes": "73857",
+"lines": "2189",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/project_tools_native.gd",
+"bytes": "111379",
+"lines": "3174",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/resource_tools_native.gd",
+"bytes": "9844",
+"lines": "338",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/scene_tools_native.gd",
+"bytes": "24641",
+"lines": "790",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/tools/script_tools_native.gd",
+"bytes": "83987",
+"lines": "2426",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/ui/mcp_cli_installer.gd",
+"bytes": "11902",
+"lines": "339",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "addons/godot_mcp/ui/mcp_panel_native.gd",
+"bytes": "36165",
+"lines": "1027",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "src/Classic/battle_engine.gd",
+"bytes": "13132",
+"lines": "371",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "src/Core/arena_items.gd",
+"bytes": "16298",
+"lines": "430",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "src/Godot/Input/settings_panel.gd",
+"bytes": "9117",
+"lines": "308",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "src/Godot/arena_view.gd",
+"bytes": "12390",
+"lines": "328",
+"kind": "gdscript"
+},
+{
+"list": "code_over_300_lines",
+"path": "tests/GodotCore/classic.gd",
+"bytes": "12486",
+"lines": "349",
+"kind": "test"
+},
+{
+"list": "code_over_300_lines",
+"path": "tests/GodotCore/equipment.gd",
+"bytes": "27685",
+"lines": "656",
+"kind": "test"
+},
+{
+"list": "code_over_300_lines",
+"path": "tests/GodotUI/integration_controls.gd",
+"bytes": "13688",
+"lines": "320",
+"kind": "test"
+},
+{
+"list": "code_over_300_lines",
+"path": "tests/GodotUI/layout_cases.gd",
+"bytes": "13060",
+"lines": "304",
+"kind": "test"
+},
+{
+"list": "code_over_300_lines",
+"path": "tests/GodotUI/pregame_cases.gd",
+"bytes": "13380",
+"lines": "338",
+"kind": "test"
+},
+{
+"list": "md_over_8192_bytes",
+"path": ".agents/skills/game-ui-ux/SKILL.md",
+"bytes": "10287",
+"lines": "187",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": ".agents/skills/godot-nodes-scenes/SKILL.md",
+"bytes": "8998",
+"lines": "180",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": ".agents/skills/godot-signals-groups/SKILL.md",
+"bytes": "8420",
+"lines": "188",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": ".agents/skills/godot-ui-control/SKILL.md",
+"bytes": "9567",
+"lines": "198",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": ".agents/skills/input-systems/SKILL.md",
+"bytes": "13781",
+"lines": "261",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "PROJECT.md",
+"bytes": "12497",
+"lines": "133",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "addons/godot_mcp/README.md",
+"bytes": "16465",
+"lines": "395",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "addons/godot_mcp/README.zh.md",
+"bytes": "15628",
+"lines": "396",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "docs/combat-prototype.md",
+"bytes": "22496",
+"lines": "127",
+"kind": "doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/archive/customizable-arena-ui/specs/customizable-arena-ui.md",
+"bytes": "8794",
+"lines": "65",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/notes/investigations/multi-agent-roles.md",
+"bytes": "16703",
+"lines": "139",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/notes/investigations/org-retro-1/dev.md",
+"bytes": "9655",
+"lines": "80",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/notes/investigations/org-retro-2/qa.md",
+"bytes": "8762",
+"lines": "65",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/README.md",
+"bytes": "11100",
+"lines": "110",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/README.md",
+"bytes": "10970",
+"lines": "69",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/design/assets/audits/pd10-2026-11-25/conclusions.md",
+"bytes": "8875",
+"lines": "58",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/design/assets/plans/cheating-arena.md",
+"bytes": "12838",
+"lines": "103",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/design/assets/specs/cheating-arena-v2.md",
+"bytes": "15798",
+"lines": "124",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/design/assets/specs/cheating-arena.md",
+"bytes": "8340",
+"lines": "63",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/design/assets/specs/v3-first-slice.md",
+"bytes": "14396",
+"lines": "81",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/dev/assets/ownership.md",
+"bytes": "9849",
+"lines": "85",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/dev/assets/pd10-2026-11-25/README.md",
+"bytes": "9375",
+"lines": "68",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/README.md",
+"bytes": "10350",
+"lines": "79",
+"kind": "wf-doc"
+},
+{
+"list": "md_over_8192_bytes",
+"path": "wf/org/qa/improvements.md",
+"bytes": "10468",
+"lines": "69",
+"kind": "wf-doc"
+},
+{
+"list": "repo_root_files",
+"path": ".gitattributes",
+"bytes": "63",
+"lines": "4",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": ".gitignore",
+"bytes": "546",
+"lines": "38",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": "AGENTS.md",
+"bytes": "2003",
+"lines": "23",
+"kind": "doc"
+},
+{
+"list": "repo_root_files",
+"path": "CLAUDE.md",
+"bytes": "275",
+"lines": "3",
+"kind": "doc"
+},
+{
+"list": "repo_root_files",
+"path": "PROJECT.md",
+"bytes": "12497",
+"lines": "133",
+"kind": "doc"
+},
+{
+"list": "repo_root_files",
+"path": "README.md",
+"bytes": "2012",
+"lines": "22",
+"kind": "doc"
+},
+{
+"list": "repo_root_files",
+"path": "export_presets.cfg",
+"bytes": "1412",
+"lines": "33",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": "index.html",
+"bytes": "507",
+"lines": "14",
+"kind": "legacy-ts"
+},
+{
+"list": "repo_root_files",
+"path": "package-lock.json",
+"bytes": "49128",
+"lines": "1539",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": "package.json",
+"bytes": "464",
+"lines": "20",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": "playwright.config.ts",
+"bytes": "820",
+"lines": "26",
+"kind": "legacy-ts"
+},
+{
+"list": "repo_root_files",
+"path": "project.godot",
+"bytes": "1080",
+"lines": "46",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": "tsconfig.json",
+"bytes": "433",
+"lines": "16",
+"kind": "config"
+},
+{
+"list": "repo_root_files",
+"path": "vite.config.ts",
+"bytes": "140",
+"lines": "6",
+"kind": "legacy-ts"
+}
+]
+}

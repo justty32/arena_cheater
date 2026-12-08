@@ -1,0 +1,4428 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "path",
+  "lines",
+  "bytes",
+  "class_name",
+  "extends",
+  "role",
+  "functions",
+  "signals",
+  "connects",
+  "constants",
+  "depends_on",
+  "used_by",
+  "core_state_access",
+  "nodes",
+  "sections",
+  "notes"
+ ],
+ "rows": [
+  {
+   "path": "src/Godot/Classic/classic_board.gd",
+   "lines": 161,
+   "bytes": 6302,
+   "class_name": "(無)",
+   "extends": "Control",
+   "role": "經典 8×8 棋盤 Control：以 _draw 畫棋格／棋子／資源條／目標虛線／結算，並為每個單位建一顆透明 Button 供點選與無障礙。",
+   "functions": [
+    {
+     "name": "_ready",
+     "line": 19,
+     "static": false,
+     "what": "clip、mouse_filter、resized 接 _place_buttons",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "set_reduced_motion",
+     "line": 25,
+     "static": false,
+     "what": "設減少動態並重繪"
+    },
+    {
+     "name": "reset_effects",
+     "line": 30,
+     "static": false,
+     "what": "重置特效並移除所有棋子按鈕"
+    },
+    {
+     "name": "present",
+     "line": 38,
+     "static": false,
+     "what": "保存 state/selected、首次建單位按鈕、擺位、擷取特效、重繪"
+    },
+    {
+     "name": "_pick",
+     "line": 59,
+     "static": false,
+     "what": "按鈕回呼：發 unit_selected",
+     "private": true
+    },
+    {
+     "name": "_cell",
+     "line": 63,
+     "static": false,
+     "what": "格寬",
+     "private": true
+    },
+    {
+     "name": "_origin",
+     "line": 67,
+     "static": false,
+     "what": "棋盤原點",
+     "private": true
+    },
+    {
+     "name": "_place_buttons",
+     "line": 71,
+     "static": false,
+     "what": "依單位位置/生命設定按鈕位置、可見與 tooltip",
+     "private": true
+    },
+    {
+     "name": "_draw",
+     "line": 85,
+     "static": false,
+     "what": "畫棋盤、座標字、攻擊目標虛線、棋子、特效、結算覆蓋",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_draw_piece",
+     "line": 123,
+     "static": false,
+     "what": "畫單一棋子（徽章、資源條、動作弧、動作標籤）",
+     "private": true
+    },
+    {
+     "name": "_caption",
+     "line": 158,
+     "static": false,
+     "what": "畫帶描邊文字",
+     "private": true
+    }
+   ],
+   "signals": [
+    "L3: unit_selected(id: String)"
+   ],
+   "connects": [
+    "L22: resized.connect(_place_buttons)",
+    "L48: button.pressed.connect(_pick.bind(unit.id))",
+    "L49: button.focus_entered.connect(queue_redraw)",
+    "L50: button.focus_exited.connect(queue_redraw)"
+   ],
+   "constants": [
+    "const Rules (L5)",
+    "const Display (L6)",
+    "const Effects (L7)",
+    "const GOLD (L8) = Color(\"#edce90\")",
+    "const SIDE (L9) = Rules.BOARD_SIZE",
+    "const FLAGS (L10) = [\"Ⅰ\", \"Ⅱ\", \"Ⅲ\", \"Ⅳ\"]"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L5: const Rules = preload(\"res://src/Classic/battle_engine.gd\")",
+     "L6: const Display = preload(\"classic_display.gd\")",
+     "L7: const Effects = preload(\"classic_effects.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "Rules = preload(src/Classic/battle_engine.gd)：Rules.BOARD_SIZE (L9)、Rules.ROLE_NAMES (L137)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/Classic/classic_view.gd:6 (Board.new at L94)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.units（id hp maxHp x y team role hitUntil action…）(L42,76,100,111)",
+     "state.status (L115,153)",
+     "state.elapsed (L130,120)",
+     "state.cheatCount (L120)",
+     "unit[Display.RESOURCE_KEYS[i]]／RESOURCE_MAX_KEYS (L142-143)"
+    ],
+    "writes": []
+   },
+   "nodes": [
+    "L15: var _effects: Effects = Effects.new()",
+    "L43: var button: Button = Button.new()",
+    "L52: add_child(button)"
+   ],
+   "sections": [
+    "L1-35 常數、欄位、_ready、reset_effects",
+    "L38-61 present",
+    "L63-83 幾何與按鈕擺位",
+    "L85-121 _draw",
+    "L123-161 _draw_piece 與 _caption"
+   ],
+   "notes": [
+    "L16 `Dictionary[String, Button]` 型別字典；有型別宣告風格，使用 `var x: T = …`",
+    "按鈕 self_modulate = TRANSPARENT，繪製與按鈕分離 (L44-46)",
+    "棋盤顏色硬編 L92-96,127,135 等",
+    "L15 `_effects: Effects = Effects.new()`（RefCounted 特效）"
+   ]
+  },
+  {
+   "path": "src/Godot/Classic/classic_display.gd",
+   "lines": 115,
+   "bytes": 4169,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "經典模式純顯示 helper（static）：顏色/文字表、單位查找、目標與中心座標、動作標籤、陣營摘要、作弊阻擋理由。",
+   "functions": [
+    {
+     "name": "prefers_reduced_motion",
+     "line": 11,
+     "static": true,
+     "what": "web 環境讀 matchMedia prefers-reduced-motion"
+    },
+    {
+     "name": "format_time",
+     "line": 20,
+     "static": true,
+     "what": "秒 → mm:ss"
+    },
+    {
+     "name": "result_title",
+     "line": 24,
+     "static": true,
+     "what": "勝負標題"
+    },
+    {
+     "name": "find_unit",
+     "line": 28,
+     "static": true,
+     "what": "依 id 找單位"
+    },
+    {
+     "name": "shot_from",
+     "line": 36,
+     "static": true,
+     "what": "找某單位發射的投射物"
+    },
+    {
+     "name": "target_of",
+     "line": 43,
+     "static": true,
+     "what": "單位目前攻擊目標"
+    },
+    {
+     "name": "center",
+     "line": 51,
+     "static": true,
+     "what": "單位格心座標（含移動插值）"
+    },
+    {
+     "name": "action_progress",
+     "line": 63,
+     "static": true,
+     "what": "動作進度 0-1"
+    },
+    {
+     "name": "action_label",
+     "line": 69,
+     "static": true,
+     "what": "動作文字"
+    },
+    {
+     "name": "unit_title",
+     "line": 83,
+     "static": true,
+     "what": "陣營・職業文字"
+    },
+    {
+     "name": "team_summary",
+     "line": 87,
+     "static": true,
+     "what": "各陣營存活統計文字"
+    },
+    {
+     "name": "cheat_blocker",
+     "line": 102,
+     "static": true,
+     "what": "不能使用藥劑的原因（空字串=可用）"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const EngineScript (L3)",
+    "const TEAM_COLORS (L4) = [Color(\"#82bd9b\"), Color(\"#d88e78\"), Color(\"#83b8d3\"), Color(\"#b19acc\"",
+    "const RESOURCE_COLORS (L5) = [Color(\"#8bc795\"), Color(\"#8eacff\"), Color(\"#e2bb72\")]",
+    "const RESOURCE_NAMES (L6) = [\"生命\", \"魔力\", \"耐力\"]",
+    "const RESOURCE_KEYS (L7) = [\"hp\", \"mana\", \"stamina\"]",
+    "const RESOURCE_MAX_KEYS (L8) = [\"maxHp\", \"maxMana\", \"maxStamina\"]",
+    "const ACTIONS (L9) = {\"idle\": \"觀察\", \"move\": \"移動\", \"cast\": \"火球詠唱\", \"recover\": \"收招\"}"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const EngineScript = preload(\"res://src/Classic/battle_engine.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "EngineScript = battle_engine.gd：TEAM_NAMES (L25,84,98)、ROLE_NAMES (L84)、CHEAT_COST (L113)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/Classic/classic_board.gd:6",
+    "classic_effects.gd:3",
+    "classic_view.gd:7"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.winner (L25)",
+     "state.units／projectiles (L30,37)",
+     "state.status／influence (L104-113)",
+     "unit.action（kind duration remaining fromX fromY targetId）、unit.hp maxHp team role x y (L44-98)"
+    ],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L3-9 常數表（TEAM_COLORS／RESOURCE_*／ACTIONS）",
+    "L11-18 JavaScriptBridge 動態偏好",
+    "L20-115 靜態查詢與文字函式"
+   ],
+   "notes": [
+    "L11-18 使用 Engine.has_singleton(\"JavaScriptBridge\") 與 window.matchMedia（僅 web feature）",
+    "cheat_blocker 含遊戲規則判斷（先後順序：finished→非 running→非友軍→死亡→滿血→影響力不足）"
+   ]
+  },
+  {
+   "path": "src/Godot/Classic/classic_effects.gd",
+   "lines": 117,
+   "bytes": 5575,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "經典棋盤特效（RefCounted）：從 state.events 擷取撞擊事件並在 canvas 上畫投射物、爆發與浮動傷害數字。",
+   "functions": [
+    {
+     "name": "reset",
+     "line": 14,
+     "static": false,
+     "what": "清除狀態"
+    },
+    {
+     "name": "capture",
+     "line": 19,
+     "static": false,
+     "what": "掃新事件（attack/cast/power/cheat）建立 _impacts 並淘汰過期"
+    },
+    {
+     "name": "_impact_kind",
+     "line": 41,
+     "static": false,
+     "what": "決定特效種類",
+     "private": true
+    },
+    {
+     "name": "paint",
+     "line": 51,
+     "static": false,
+     "what": "畫投射物與撞擊特效與傷害數字"
+    },
+    {
+     "name": "_projectile",
+     "line": 75,
+     "static": false,
+     "what": "畫單一投射物",
+     "private": true
+    },
+    {
+     "name": "_burst",
+     "line": 106,
+     "static": false,
+     "what": "畫撞擊爆發",
+     "private": true
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const Display (L3)",
+    "const COLORS (L4-7)",
+    "const LIFETIME (L8) = 1.05"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const Display = preload(\"classic_display.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Classic/classic_board.gd:7 (Effects.new at L15)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.events（id kind time targetId sourceId amount）(L20-36)",
+     "state.elapsed (L27,37,55)",
+     "state.projectiles（fromX fromY toX toY targetId startedAt duration kind）(L52,76-86)"
+    ],
+    "writes": [
+     "只寫自己的 _impacts／_last_id"
+    ]
+   },
+   "nodes": [],
+   "sections": [
+    "L1-12 常數與欄位",
+    "L14-48 reset／capture／_impact_kind",
+    "L51-117 paint／_projectile／_burst"
+   ],
+   "notes": [
+    "有狀態（_last_id、_impacts）；以 event.id 單調遞增判斷新事件",
+    "COLORS 表 L4-7；LIFETIME=1.05",
+    "`canvas.draw_*` 於傳入的 Control 上繪製"
+   ]
+  },
+  {
+   "path": "src/Godot/Classic/classic_view.gd",
+   "lines": 299,
+   "bytes": 10226,
+   "class_name": "(無)",
+   "extends": "VBoxContainer",
+   "role": "經典模式主視圖（VBoxContainer）：自建控制列、棋盤、側欄，持有經典引擎與 state，_process 推進並 _refresh 渲染。",
+   "functions": [
+    {
+     "name": "configure",
+     "line": 42,
+     "static": false,
+     "what": "（由宿主於加入樹前）設定 mode／seed／speed"
+    },
+    {
+     "name": "_ready",
+     "line": 48,
+     "static": false,
+     "what": "建 UI、接 resized、開新戰、聚焦開始鈕",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_build_ui",
+     "line": 59,
+     "static": false,
+     "what": "建標題、狀態、模式鈕、開始／重置／速度鈕、減少動態、棋盤與側欄（陣營/鬥士/資源條/影響力/藥劑/紀事）",
+     "private": true
+    },
+    {
+     "name": "_layout_body",
+     "line": 152,
+     "static": false,
+     "what": "寬度 <680 時改垂直排列",
+     "private": true
+    },
+    {
+     "name": "_process",
+     "line": 156,
+     "static": false,
+     "what": "advance_battle 並視需要 refresh",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_notification",
+     "line": 165,
+     "static": false,
+     "what": "失焦/不可見時暫停（呼叫 _toggle）",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_request_mode",
+     "line": 172,
+     "static": false,
+     "what": "發 mode_requested",
+     "private": true
+    },
+    {
+     "name": "_new_battle",
+     "line": 177,
+     "static": false,
+     "what": "create_battle、設 speed、選第一個友軍單位",
+     "private": true
+    },
+    {
+     "name": "_toggle",
+     "line": 191,
+     "static": false,
+     "what": "開始/暫停（結束則先重置）",
+     "private": true
+    },
+    {
+     "name": "_reset",
+     "line": 198,
+     "static": false,
+     "what": "seed+1 開新戰",
+     "private": true
+    },
+    {
+     "name": "_set_speed",
+     "line": 203,
+     "static": false,
+     "what": "寫 state.speed",
+     "private": true
+    },
+    {
+     "name": "_select_unit",
+     "line": 208,
+     "static": false,
+     "what": "棋盤選取回呼",
+     "private": true
+    },
+    {
+     "name": "_use_cheat",
+     "line": 213,
+     "static": false,
+     "what": "engine.use_cheat 並顯示回饋",
+     "private": true
+    },
+    {
+     "name": "_refresh",
+     "line": 220,
+     "static": false,
+     "what": "把 state 渲染到全部 UI",
+     "private": true
+    },
+    {
+     "name": "_refresh_unit",
+     "line": 244,
+     "static": false,
+     "what": "渲染選取單位資料與資源條",
+     "private": true
+    },
+    {
+     "name": "_refresh_log",
+     "line": 261,
+     "static": false,
+     "what": "依最新事件 id 更新紀事",
+     "private": true
+    },
+    {
+     "name": "_label",
+     "line": 274,
+     "static": false,
+     "what": "建 Label helper",
+     "private": true
+    },
+    {
+     "name": "_button",
+     "line": 283,
+     "static": false,
+     "what": "建 Button helper",
+     "private": true
+    },
+    {
+     "name": "_bar",
+     "line": 291,
+     "static": false,
+     "what": "建 ProgressBar helper",
+     "private": true
+    }
+   ],
+   "signals": [
+    "L3: mode_requested(mode: String, seed: int, speed: float)"
+   ],
+   "connects": [
+    "L53: resized.connect(_layout_body)",
+    "L98: _board.unit_selected.connect(_select_unit)",
+    "L100: motion.toggled.connect(_board.set_reduced_motion)",
+    "L286: button.pressed.connect(callback)"
+   ],
+   "constants": [
+    "const EngineScript (L5)",
+    "const Board (L6)",
+    "const Display (L7)",
+    "const STATUS (L8-13)",
+    "const MODES (L14) = {\"duel\": \"雙方對戰\", \"melee\": \"四方混戰\"}"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L5: const EngineScript = preload(\"res://src/Classic/battle_engine.gd\")",
+     "L6: const Board = preload(\"classic_board.gd\")",
+     "L7: const Display = preload(\"classic_display.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "EngineScript = src/Classic/battle_engine.gd；_engine = EngineScript.new() (L16)",
+     "create_battle (L178)",
+     "advance_battle (L160)",
+     "toggle_battle (L194)",
+     "use_cheat (L214)",
+     "EngineScript.BATTLE_SPEEDS (L77)、CHEAT_COST (L139)、CHEAT_HEAL／CHEAT_STAMINA (L141)、BOARD_SIZE (L246)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/main.gd:5 (Classic.new at L53；configure L55；mode_requested L56)",
+    "tests/GodotUI/run.gd:256"
+   ],
+   "core_state_access": {
+    "reads": [
+     "_state.elapsed／status (L159-161,167,192,221-228)",
+     "_state.speed (L174,200,230)",
+     "_state.units (L181)",
+     "_state.events (L215,262-270)",
+     "_state.cheatCount／influence／maxInfluence (L227,235-237)"
+    ],
+    "writes": [
+     "_state.speed = speed (L179,204)"
+    ],
+    "via_engine_mutation": [
+     "advance_battle(_state) L160",
+     "toggle_battle(_state) L194",
+     "use_cheat(_state, id) L214"
+    ]
+   },
+   "nodes": [
+    "L16: var _engine: EngineScript = EngineScript.new()",
+    "L60: _label(self, \"經典競技場\", 24)",
+    "L61: _status = _label(self, \"\")",
+    "L63: _result = _label(self, \"\")",
+    "L65: var controls: HFlowContainer = HFlowContainer.new()",
+    "L66: add_child(controls)",
+    "L68: var button: Button = _button(controls, MODES[mode], _request_mode.bind(mode))",
+    "L73: _start = _button(controls, \"\", _toggle)",
+    "L75: var reset_button: Button = _button(controls, \"重置\", _reset)",
+    "L78: var button: Button = _button(controls, \"%s×\" % speed, _set_speed.bind(speed))",
+    "L82: var motion: CheckButton = CheckButton.new()",
+    "L85: controls.add_child(motion)",
+    "L86: _body = BoxContainer.new()",
+    "L89: add_child(_body)",
+    "L90: var field: VBoxContainer = VBoxContainer.new()",
+    "L93: _body.add_child(field)",
+    "L94: _board = Board.new()",
+    "L99: field.add_child(_board)",
+    "L102: var guide: Label = _label(field, \"金色箭矢 · 橘色火球 · 藍紫魔力彈 · 虛線為攻擊目標\", 13)",
+    "L105: var panel: PanelContainer = PanelContainer.new()",
+    "L107: _body.add_child(panel)",
+    "L116: var sidebar: VBoxContainer = VBoxContainer.new()",
+    "L118: panel.add_child(sidebar)",
+    "L119: _label(sidebar, \"參戰陣營\", 17)",
+    "L120: _teams = _label(sidebar, \"\")",
+    "L122: sidebar.add_child(HSeparator.new())",
+    "L123: _label(sidebar, \"鬥士狀態\", 17)",
+    "L124: _unit = _label(sidebar, \"\")",
+    "L127: var value: Label = _label(sidebar, title, 13)",
+    "L130: var bar: ProgressBar = _bar(sidebar, Display.RESOURCE_COLORS[_resources.size()])",
+    "L133: sidebar.add_child(HSeparator.new())",
+    "L134: _influence_label = _label(sidebar, \"場邊影響力\", 17)",
+    "L136: _influence = _bar(sidebar, Color(\"#c5ac7a\"))",
+    "L139: _cheat = _button(sidebar, \"偷渡藥劑 · %s 影響力\" % EngineScript.CHEAT_COST, _use_cheat)",
+    "L142: _hint = _label(sidebar, \"\", 13)",
+    "L144: _feedback = _label(sidebar, \"\", 13)",
+    "L146: sidebar.add_child(HSeparator.new())",
+    "L147: _label(sidebar, \"戰場紀事\", 17)",
+    "L148: _log = _label(sidebar, \"\", 13)",
+    "L274: func _label(parent: Control, value: String, font_size: int = 15) -> Label:",
+    "L275: var label: Label = Label.new()",
+    "L279: parent.add_child(label)",
+    "L283: func _button(parent: Control, value: String, callback: Callable) -> Button:",
+    "L284: var button: Button = Button.new()",
+    "L287: parent.add_child(button)",
+    "L291: func _bar(parent: Control, color: Color) -> ProgressBar:",
+    "L292: var bar: ProgressBar = ProgressBar.new()",
+    "L298: parent.add_child(bar)"
+   ],
+   "sections": [
+    "L1-39 signal、常數 STATUS／MODES、欄位",
+    "L41-57 configure／_ready",
+    "L59-149 _build_ui（標題與控制列 L60-100、棋盤 L94-101、側欄 L105-149）",
+    "L152-170 排版／_process／_notification",
+    "L172-218 動作回呼",
+    "L220-271 _refresh／_refresh_unit／_refresh_log",
+    "L274-299 建節點 helper"
+   ],
+   "notes": [
+    "完整使用型別標註（`var x: T`，函式參數與回傳型別），與圓場介面檔的無型別風格不同",
+    "motion_preference: Callable = Display.prefers_reduced_motion (L39)，供測試覆寫",
+    "全部節點在 _build_ui 以 .new() 建立，不用場景檔",
+    "L101 motion.button_pressed = motion_preference.call()",
+    "L174 mode_requested(mode, _seed + 1, speed) 由 main.gd _mount_classic 接收",
+    "自有 _label／_button／_bar helper（與 widgets.gd 的 UI.label／button／meter 重複）",
+    "L8-14 STATUS／MODES 文字表"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/arena_field.gd",
+   "lines": 299,
+   "bytes": 9901,
+   "class_name": "(無)",
+   "extends": "Control",
+   "role": "圓場畫面 Control：保存投影／縮放／平移，每幀以 _draw 組合 Paint／Effects／Puppet／Labels／Wizards 繪製場地快照，並處理瞄準預覽與指標輸入、發出 cast_requested／targeted／card_dropped。",
+   "functions": [
+    {
+     "name": "_ready",
+     "line": 49,
+     "static": false,
+     "what": "建 _venue Node2D、接 draw／mouse_exited／resized／visibility_changed",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "present",
+     "line": 63,
+     "static": false,
+     "what": "接收 engine/state/選取/選牌，重設標籤與巫師、讀 balance 數值、更新投影與預覽"
+    },
+    {
+     "name": "_update_projection",
+     "line": 93,
+     "static": false,
+     "what": "計算 center／field_scale 並重繪",
+     "private": true
+    },
+    {
+     "name": "point_of",
+     "line": 104,
+     "static": false,
+     "what": "字典 → Vector2"
+    },
+    {
+     "name": "project",
+     "line": 107,
+     "static": false,
+     "what": "世界座標 → 螢幕"
+    },
+    {
+     "name": "world_point",
+     "line": 110,
+     "static": false,
+     "what": "螢幕 → 世界"
+    },
+    {
+     "name": "actor_scale",
+     "line": 113,
+     "static": false,
+     "what": "鬥士縮放"
+    },
+    {
+     "name": "rise_progress",
+     "line": 117,
+     "static": false,
+     "what": "起身進度"
+    },
+    {
+     "name": "visual_position",
+     "line": 121,
+     "static": false,
+     "what": "含擊飛位移的螢幕位置"
+    },
+    {
+     "name": "body_rect",
+     "line": 131,
+     "static": false,
+     "what": "鬥士命中框"
+    },
+    {
+     "name": "bindings",
+     "line": 139,
+     "static": false,
+     "what": "取輸入設定（無則預設）"
+    },
+    {
+     "name": "setting",
+     "line": 142,
+     "static": false,
+     "what": "讀 values 設定值"
+    },
+    {
+     "name": "reset_camera",
+     "line": 145,
+     "static": false,
+     "what": "重設視角"
+    },
+    {
+     "name": "pan_by",
+     "line": 152,
+     "static": false,
+     "what": "平移"
+    },
+    {
+     "name": "zoom_at",
+     "line": 156,
+     "static": false,
+     "what": "以游標為中心縮放"
+    },
+    {
+     "name": "configure_cast",
+     "line": 163,
+     "static": false,
+     "what": "設定目前選牌與選石"
+    },
+    {
+     "name": "select_at",
+     "line": 171,
+     "static": false,
+     "what": "發 targeted"
+    },
+    {
+     "name": "hover_at",
+     "line": 175,
+     "static": false,
+     "what": "更新瞄準鎖定與預覽"
+    },
+    {
+     "name": "_refresh_preview",
+     "line": 181,
+     "static": false,
+     "what": "呼叫 Aim.inspect 更新 preview",
+     "private": true
+    },
+    {
+     "name": "touch_target",
+     "line": 188,
+     "static": false,
+     "what": "觸控點選"
+    },
+    {
+     "name": "confirm_saved_target",
+     "line": 196,
+     "static": false,
+     "what": "確認已存觸控目標"
+    },
+    {
+     "name": "confirm_at",
+     "line": 201,
+     "static": false,
+     "what": "確認施放於游標"
+    },
+    {
+     "name": "_submit",
+     "line": 206,
+     "static": false,
+     "what": "preview ok 時發 cast_requested",
+     "private": true
+    },
+    {
+     "name": "handle_action_event",
+     "line": 211,
+     "static": false,
+     "what": "供外部（controls）轉送鍵盤事件到 _pointer"
+    },
+    {
+     "name": "_gui_input",
+     "line": 218,
+     "static": false,
+     "what": "滑鼠/觸控事件轉 _pointer.handle",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_can_drop_data",
+     "line": 228,
+     "static": false,
+     "what": "（恆 false）",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_drop_data",
+     "line": 231,
+     "static": false,
+     "what": "（空）",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_notification",
+     "line": 234,
+     "static": false,
+     "what": "拖曳/失焦時清互動",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "leave_field",
+     "line": 240,
+     "static": false,
+     "what": "重設指標並清 hover"
+    },
+    {
+     "name": "clear_interaction",
+     "line": 247,
+     "static": false,
+     "what": "清除保存目標與鎖定"
+    },
+    {
+     "name": "_draw_venue",
+     "line": 253,
+     "static": false,
+     "what": "委派 Paint.venue",
+     "private": true
+    },
+    {
+     "name": "notice_cast",
+     "line": 256,
+     "static": false,
+     "what": "委派 _wizards.notice"
+    },
+    {
+     "name": "_draw",
+     "line": 259,
+     "static": false,
+     "what": "依序繪製火炬、陷阱、預覽、效果、鬥士與物品深度排序、箭矢、標籤、巫師、浮動效果、預覽文字",
+     "private": true,
+     "godot_callback": true
+    }
+   ],
+   "signals": [
+    "L4: cast_requested(target: Dictionary)",
+    "L5: targeted(target: Dictionary)",
+    "L6: card_dropped(hand_id: int, target: Dictionary)"
+   ],
+   "connects": [
+    "L53: _venue.draw.connect(_draw_venue)",
+    "L56: mouse_exited.connect(leave_field)",
+    "L57: resized.connect(func():",
+    "L60: visibility_changed.connect(clear_interaction)"
+   ],
+   "constants": [
+    "const Paint (L8)",
+    "const Puppet (L9)",
+    "const Effects (L10)",
+    "const Labels (L11)",
+    "const Aim (L17)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L8: const Paint = preload(\"field_paint.gd\")",
+     "L9: const Puppet = preload(\"field_puppet.gd\")",
+     "L10: const Effects = preload(\"field_effects.gd\")",
+     "L11: const Labels = preload(\"field_labels.gd\")",
+     "L12: var _wizards = preload(\"field_wizards.gd\").new()",
+     "L17: const Aim = preload(\"field_aim.gd\")",
+     "L18: var _defaults = preload(\"res://src/Godot/Input/input_config.gd\").new()",
+     "L36: var _pointer = preload(\"field_pointer.gd\").new()"
+    ],
+    "core_or_classic_calls": [
+     "engine.balance.get(\"arenaRadius\"/\"throwInset\"/\"trapRadius\"/\"risingDuration\") (L81-85)；engine 由 present 參數傳入"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_view.gd:6 (Field.new at L70)",
+    "tests/GodotCore/geometry.gd:3",
+    "tests/GodotUI/field_controls_cases.gd:4",
+    "src/Godot/arena_controls.gd:14,22,50,62,78,79,96,98,120 呼叫 field.input_config／reset_camera／clear_interaction／handle_action_event",
+    "src/Godot/Layout/arena_layout.gd:48 以 view.get(\"field\") 取得並重定父節點"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.supportedId (L64)",
+     "state.time (L65,78)",
+     "state.fighters (L79)",
+     "state.traps (L266)",
+     "state.effects (L269)",
+     "state.items (L280)",
+     "state.arrows (L289)",
+     "state.status (L297)",
+     "鬥士欄位 y/id (L278-282)"
+    ],
+    "writes": [],
+    "note": "L73 _state = state 保存參考；L65 以 is_same 與 time 回退判斷新戰局"
+   },
+   "nodes": [
+    "L39: var _labels = Labels.new()",
+    "L51: _venue = Node2D.new()",
+    "L54: add_child(_venue)"
+   ],
+   "sections": [
+    "L1-48 signals、preload、欄位（含 _defaults = input_config.new() L18）",
+    "L49-61 _ready",
+    "L63-91 present",
+    "L93-137 投影／座標／鬥士幾何",
+    "L139-169 輸入設定／相機",
+    "L171-216 選取／瞄準／預覽／確認",
+    "L218-257 輸入與通知／離場／清互動",
+    "L253-299 _draw 組合"
+   ],
+   "notes": [
+    "L18 為預設用 InputConfig.new() 實例（不載入檔案）；真正 config 由 arena_controls 設定 (L14)",
+    "L12,36 以 `preload(...).new()` 建 _wizards／_pointer；L39 Labels.new()",
+    "L20-24 interaction_blocked 為 setter 屬性",
+    "公開欄位 zoom、pan_offset、center、field_scale、radius、sim_time、fighters、preview 被 Field 的 helper 檔直接讀取（如 field.fighters、field.radius、field.sim_time、field._hover／_aim 被 field_pointer 讀 L49）",
+    "field_pointer 讀 field._hover、field._aim（底線欄位）",
+    "field_effects.preview 讀 engine.throw_origin",
+    "L298 硬編 \"七位鬥士已就位 · 選擇你的贏家\"",
+    "未使用 := 推斷"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_aim.gd",
+   "lines": 91,
+   "bytes": 3383,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "瞄準（static）：選取最近鬥士、依牌型決定目標字典、呼叫核心驗證並組合預覽結果與文案。",
+   "functions": [
+    {
+     "name": "pick",
+     "line": 9,
+     "static": true,
+     "what": "命中框優先，其次深度、距離、ID 挑鬥士"
+    },
+    {
+     "name": "target",
+     "line": 36,
+     "static": true,
+     "what": "依 card.target 產生 {fighterId} 或 {x,y}（含吸附）"
+    },
+    {
+     "name": "inspect",
+     "line": 52,
+     "static": true,
+     "what": "engine.validate_card_play 並整合分類/顏色/受影響鬥士/訊息"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const Text (L3)",
+    "const DAMAGE (L4) = Color(\"#ef8074\")",
+    "const BENEFIT (L5) = Color(\"#8cd6a3\")",
+    "const OTHER (L6) = Color(\"#83bafa\")"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const Text = preload(\"res://src/Godot/arena_text.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "engine.validate_card_play (L53 → arena_items.gd:239)",
+     "engine.area_spell_targets (L73 → arena_shared.gd:103)",
+     "engine.preview_throw_contact (L77 → arena_throws.gd:6)",
+     "engine.throw_profiles[card.id] (L81)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:17 (Aim.pick L172、Aim.target L178、Aim.inspect L184)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.fighters (L73)",
+     "state.supportedId (L85)",
+     "鬥士 y/id/name (L13-29,80)",
+     "card.id/target/areaRadius/description/name (L58-87)"
+    ],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L9-34 pick",
+    "L36-50 target",
+    "L52-91 inspect（含依 card.id 硬編傷害/增益分類）"
+   ],
+   "notes": [
+    "L58-68 依卡牌 id 硬編分類：growth/bloodlust=治療增益；lightning/lightning-rain/divine-wrath/spike-pit/stone/pot/dung=傷害；bear-trap 加說明",
+    "L81 硬編 [\"pot\",\"stone\",\"dung\"] 排除投擲傷害提示",
+    "讀 field.setting(\"snap_enabled\"/\"snap_distance\")",
+    "文案含中文硬編"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_effects.gd",
+   "lines": 174,
+   "bytes": 7650,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "場上效果繪製（static）：施法預覽環、陷阱、投擲物、箭矢、範圍效果與浮動文字/碎片。",
+   "functions": [
+    {
+     "name": "_ring",
+     "line": 9,
+     "static": true,
+     "what": "地面橢圓環",
+     "private": true
+    },
+    {
+     "name": "_clipped_ring",
+     "line": 14,
+     "static": true,
+     "what": "與場地多邊形相交後繪製",
+     "private": true
+    },
+    {
+     "name": "_marker",
+     "line": 29,
+     "static": true,
+     "what": "落點十字/叉",
+     "private": true
+    },
+    {
+     "name": "preview",
+     "line": 36,
+     "static": true,
+     "what": "依牌型繪製預覽圈與落點標記"
+    },
+    {
+     "name": "traps",
+     "line": 64,
+     "static": true,
+     "what": "繪製陷阱（bear-trap／spike-pit）"
+    },
+    {
+     "name": "item",
+     "line": 94,
+     "static": true,
+     "what": "繪製投擲中/落地物品"
+    },
+    {
+     "name": "arrow",
+     "line": 108,
+     "static": true,
+     "what": "繪製箭矢"
+    },
+    {
+     "name": "area_effect",
+     "line": 119,
+     "static": true,
+     "what": "範圍法術圈與雷擊"
+    },
+    {
+     "name": "floating_effect",
+     "line": 146,
+     "static": true,
+     "what": "法術環、碎片、浮動文字"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const Paint (L3)",
+    "const Gear (L4)",
+    "const GOLD (L5) = Color(\"#f6d99a\")",
+    "const INVALID (L6) = Color(\"#efa99f\")"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const Paint = preload(\"field_paint.gd\")",
+     "L4: const Gear = preload(\"field_equipment.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "engine.throw_origin (L46 → arena_shared.gd:13)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:10 (Effects.traps／preview／area_effect／item／arrow／floating_effect at L266-294)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "trap：expiresAt armedAt kind (L66-71)",
+     "item：launched landsAt landed weapon (L96-104)",
+     "arrow：vx vy (L110)",
+     "effect：at kind areaRadius color cardId text itemKind (L120-173)",
+     "card.target／throwRange／areaRadius (L44-54)"
+    ],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L9-34 輔助環",
+    "L36-62 preview",
+    "L64-92 traps",
+    "L94-116 item／arrow",
+    "L119-174 area_effect／floating_effect"
+   ],
+   "notes": [
+    "顏色硬編（GOLD、INVALID、陷阱鋼色等）",
+    "L71 trap.kind == \"bear-trap\" 分支，否則畫 spike-pit",
+    "使用 Geometry2D.intersect_polygons／intersect_polyline_with_polygon (L20,24)",
+    "INVALID 常數 L6 於本檔內未被使用（git grep INVALID -- src/Godot/Field 只命中定義）"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_equipment.gd",
+   "lines": 62,
+   "bytes": 2710,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "裝備/道具形狀繪製（static）：依 kind 畫 sword／spear／club／hatchet／shield／bow／stone／pot／dung。",
+   "functions": [
+    {
+     "name": "shape",
+     "line": 9,
+     "static": true,
+     "what": "畫多邊形與外框"
+    },
+    {
+     "name": "draw",
+     "line": 19,
+     "static": true,
+     "what": "依 kind 在目前 transform 繪製裝備"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const Paint (L3)",
+    "const STEEL (L4) = Color(\"#d1dfdf\")",
+    "const WOOD (L5) = Color(\"#b28a57\")",
+    "const EDGE (L6) = Color(\"#302b31\")"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const Paint = preload(\"field_paint.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Field/field_effects.gd:4 (Gear.draw L104、Gear.shape L113、Gear.STEEL)",
+    "src/Godot/Field/field_puppet.gd:4 (Gear.draw L39、Gear.shape、Gear.EDGE)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L9-16 shape",
+    "L19-62 draw（9 種裝備的座標表內嵌在 match 分支）"
+   ],
+   "notes": [
+    "本檔 preload field_paint (L3)；field_paint 不 preload 本檔",
+    "座標資料以 PackedFloat32Array 字面量內嵌（L22,27,30,33-34,50-51,55,62）",
+    "裝備 kind 字串對應核心 weapon id"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_labels.gd",
+   "lines": 108,
+   "bytes": 4459,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "鬥士名牌排版（RefCounted，有狀態）：避開重疊選位置、記錄偏移與穩定時間，繪製名牌與血量/體力條。",
+   "functions": [
+    {
+     "name": "reset",
+     "line": 8,
+     "static": false,
+     "what": "清空偏移與穩定計時"
+    },
+    {
+     "name": "_fit",
+     "line": 13,
+     "static": false,
+     "what": "夾入邊界",
+     "private": true
+    },
+    {
+     "name": "_penalty",
+     "line": 18,
+     "static": false,
+     "what": "重疊面積懲罰",
+     "private": true
+    },
+    {
+     "name": "_choose",
+     "line": 27,
+     "static": false,
+     "what": "選擇名牌位置（沿用上次偏移，否則掃描候選）",
+     "private": true
+    },
+    {
+     "name": "paint",
+     "line": 60,
+     "static": false,
+     "what": "收集活著鬥士、排序、選位、畫連線/名牌/血量體力條"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:11,39 (Labels.new)",
+    "tests/GodotCore/geometry.gd:4,64,84,88,96,102"
+   ],
+   "core_state_access": {
+    "reads": [
+     "field.fighters：id hp maxHp stamina maxStamina name (L67-107)",
+     "field.sim_time、field.size、field.actor_scale、field.body_rect (L61,72-74,87)"
+    ],
+    "writes": [
+     "只寫自己 _offsets／_clear_since／_last_size；繪製呼叫 field.draw_*"
+    ]
+   },
+   "nodes": [],
+   "sections": [
+    "L1-16 欄位與 reset/_fit",
+    "L18-57 _penalty/_choose",
+    "L60-108 paint（名牌、連線、條）"
+   ],
+   "notes": [
+    "paint 以 `field` 無型別參數呼叫 Control 的 draw_*（L93-107）",
+    "L34 以 sim_time 判斷 0.3 秒穩定回家",
+    "顏色硬編"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_paint.gd",
+   "lines": 191,
+   "bytes": 8833,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "場地基礎繪圖（static）：橢圓/文字/場地舞台（venue）/火炬/預覽文字面板/鬥士地面標記與狀態。",
+   "functions": [
+    {
+     "name": "color",
+     "line": 8,
+     "static": true,
+     "what": "Variant → Color"
+    },
+    {
+     "name": "ellipse_points",
+     "line": 14,
+     "static": true,
+     "what": "橢圓取樣（含單位圓快取）"
+    },
+    {
+     "name": "ellipse",
+     "line": 31,
+     "static": true,
+     "what": "畫橢圓填色/邊線"
+    },
+    {
+     "name": "caption",
+     "line": 44,
+     "static": true,
+     "what": "畫帶描邊置中文字"
+    },
+    {
+     "name": "venue",
+     "line": 56,
+     "static": true,
+     "what": "畫場地全景（看台、沙地、花紋、閘門）"
+    },
+    {
+     "name": "_gate",
+     "line": 101,
+     "static": true,
+     "what": "畫閘門與火炬",
+     "private": true
+    },
+    {
+     "name": "flames",
+     "line": 123,
+     "static": true,
+     "what": "畫火炬火焰（依 sim_time 閃爍）"
+    },
+    {
+     "name": "preview_text",
+     "line": 135,
+     "static": true,
+     "what": "畫預覽文字面板"
+    },
+    {
+     "name": "fighter_ground",
+     "line": 149,
+     "static": true,
+     "what": "鬥士地面陰影/選取/支持圈/面向/格擋弧"
+    },
+    {
+     "name": "fighter_status",
+     "line": 172,
+     "static": true,
+     "what": "定身與增益標籤"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const FORESHORTENING (L3) = 0.7071067811865476",
+    "const FLOOR_ASPECT (L4) = Vector2(1.0, FORESHORTENING)",
+    "static var _unit_rings (L5) = {}"
+   ],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:8 (Paint.venue／flames／fighter_ground／fighter_status／caption／preview_text／FORESHORTENING)",
+    "field_effects.gd:3",
+    "field_equipment.gd:3",
+    "field_puppet.gd:3",
+    "field_wizards.gd:3"
+   ],
+   "core_state_access": {
+    "reads": [
+     "fighter：id hp facing pose rootedUntil buffs(kind) (L149-190)",
+     "field.sim_time (L130,177)",
+     "field.center／radius／field_scale／size／project (L56-103)"
+    ],
+    "writes": [
+     "static var _unit_rings（橢圓取樣快取，全域可變 L5）"
+    ]
+   },
+   "nodes": [],
+   "sections": [
+    "L3-5 常數與快取",
+    "L8-53 color／ellipse_points／ellipse／caption",
+    "L56-121 venue／_gate",
+    "L123-133 flames",
+    "L135-146 preview_text",
+    "L149-191 fighter_ground／fighter_status"
+   ],
+   "notes": [
+    "FORESHORTENING = 0.7071067811865476 (L3)；被 arena_field 與多個 Field 檔作為投影常數",
+    "L5 靜態可變全域 `_unit_rings`",
+    "大量硬編顏色與幾何常數（venue 約 L56-121）",
+    "L83-84 以 fposmod(index*173.17…) 偽隨機沙粒，不用 RNG"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_pointer.gd",
+   "lines": 84,
+   "bytes": 2653,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "指標手勢狀態機（RefCounted）：把滑鼠/觸控事件解成選取、平移、縮放、確認並呼叫 field。",
+   "functions": [
+    {
+     "name": "reset",
+     "line": 10,
+     "static": false,
+     "what": "清手勢狀態"
+    },
+    {
+     "name": "handle",
+     "line": 16,
+     "static": false,
+     "what": "處理 ScreenTouch/ScreenDrag/MouseMotion/按鍵，呼叫 field.leave_field／touch_target／pan_by／hover_at／select_at／zoom_at／confirm_at"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:36 (_pointer.handle at L216,225；_pointer.reset L241)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": [],
+    "note": "讀 field.interaction_blocked、field.size、field._hover、field._aim、field.bindings()、field.setting(...)（皆 field 的 UI 狀態，非核心）"
+   },
+   "nodes": [],
+   "sections": [
+    "L3-14 狀態欄位與 reset",
+    "L16-84 handle（觸控 L22-35、拖曳 L36-39、滑鼠移動 L42-51、選取/平移釋放 L52-58、按下 L59-71、縮放 L72-80、確認 L81-83）"
+   ],
+   "notes": [
+    "讀 field._hover／field._aim 兩個底線欄位 (L49)",
+    "輸入動作名取自 field.bindings().matches(\"select\"/\"pan\"/\"zoom_in\"/\"zoom_out\"/\"confirm\")",
+    "L17 排除 DEVICE_ID_EMULATION 事件",
+    "設定鍵 drag_threshold／invert_wheel 以 field.setting 讀取"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_puppet.gd",
+   "lines": 152,
+   "bytes": 6811,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "鬥士骨架/姿勢繪製（static）：依物種與姿勢畫腿、手臂（含雙骨 IK）、頭、身體與手持裝備。",
+   "functions": [
+    {
+     "name": "_bone",
+     "line": 12,
+     "static": true,
+     "what": "畫帶外框的骨段",
+     "private": true
+    },
+    {
+     "name": "_leg",
+     "line": 19,
+     "static": true,
+     "what": "畫腿",
+     "private": true
+    },
+    {
+     "name": "_arm",
+     "line": 29,
+     "static": true,
+     "what": "解肘並畫手臂與手持裝備",
+     "private": true
+    },
+    {
+     "name": "_head",
+     "line": 43,
+     "static": true,
+     "what": "依物種畫頭部特徵",
+     "private": true
+    },
+    {
+     "name": "fighter",
+     "line": 79,
+     "static": true,
+     "what": "計算 transform／姿勢動作並依序畫出整個鬥士"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const Paint (L3)",
+    "const Gear (L4)",
+    "const SKIN (L5-9)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const Paint = preload(\"field_paint.gd\")",
+     "L4: const Gear = preload(\"field_equipment.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:9 (Puppet.fighter at L285)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "fighter：pose species weapon facing color shield id lastAttack poseUntil (L80-142)",
+     "field.rise_progress／actor_scale／visual_position／sim_time (L89-97)"
+    ],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L5-9 SKIN 色表（7 物種）",
+    "L12-77 _bone／_leg／_arm／_head",
+    "L79-152 fighter（姿勢參數 L86-135、繪製順序 L136-152）"
+   ],
+   "notes": [
+    "L100 以 str(data.id).to_int() 偏移步伐相位",
+    "weapon match 內硬編 spear/hatchet/club/bow 抓握 (L117-134)",
+    "未使用 := 推斷"
+   ]
+  },
+  {
+   "path": "src/Godot/Field/field_wizards.gd",
+   "lines": 175,
+   "bytes": 7052,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "場邊巫師（RefCounted，有狀態）：以 Tween 驅動玩家/NPC 出手亮起，計算座位標籤避撞位置，並畫巫師剪影與名標。",
+   "functions": [
+    {
+     "name": "reset",
+     "line": 13,
+     "static": false,
+     "what": "kill 所有 tween 並清狀態"
+    },
+    {
+     "name": "notice",
+     "line": 23,
+     "static": false,
+     "what": "玩家出手：player_light=1 並 tween 淡出（建於 field.create_tween）"
+    },
+    {
+     "name": "_fade",
+     "line": 31,
+     "static": false,
+     "what": "tween 回呼",
+     "private": true
+    },
+    {
+     "name": "observe",
+     "line": 35,
+     "static": false,
+     "what": "讀 state.opponents[].lastAction，新的 cast 觸發 NPC 亮起 tween"
+    },
+    {
+     "name": "_fade_npc",
+     "line": 50,
+     "static": false,
+     "what": "NPC 亮度 tween 回呼",
+     "private": true
+    },
+    {
+     "name": "seat",
+     "line": 54,
+     "static": true,
+     "what": "（static）座位座標"
+    },
+    {
+     "name": "figure_scale",
+     "line": 57,
+     "static": true,
+     "what": "（static）剪影縮放"
+    },
+    {
+     "name": "_patch",
+     "line": 60,
+     "static": true,
+     "what": "（static）畫多邊形與外框",
+     "private": true
+    },
+    {
+     "name": "labels",
+     "line": 66,
+     "static": false,
+     "what": "計算 7 個座位的標籤與剪影位置（讀 state 與 field.fighters）"
+    },
+    {
+     "name": "_label_position",
+     "line": 101,
+     "static": true,
+     "what": "（static）找無重疊位置",
+     "private": true
+    },
+    {
+     "name": "reserved_rects",
+     "line": 134,
+     "static": false,
+     "what": "回傳預留矩形給 Labels"
+    },
+    {
+     "name": "paint",
+     "line": 142,
+     "static": false,
+     "what": "畫剪影與名標"
+    },
+    {
+     "name": "_figure",
+     "line": 158,
+     "static": false,
+     "what": "畫單一巫師剪影",
+     "private": true
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const Paint (L3)",
+    "const ANGLES (L4) = [90, -115, -65, 150, 30, -155, -25]",
+    "const INK (L5) = Color(\"#221e2a\")",
+    "const GOLD (L6) = Color(\"#e9c184\")"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const Paint = preload(\"field_paint.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Field/arena_field.gd:12 (_wizards = preload(...).new())；呼叫 reset L69、observe L74、notice L257、labels L265、reserved_rects L291、paint L292",
+    "tests/GodotUI/field_controls_cases.gd:5 (Wizards.seat L117,127、Wizards.figure_scale L119)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.opponents（id name supportedId lastAction.kind／time）(L36-41,68-81)",
+     "state.time (L41)",
+     "state.supportedId（i=0 時 actor 即 state 本身 L70-73）",
+     "field.fighters 的 id/hp/color/name (L72-81,147-148)"
+    ],
+    "writes": [
+     "無寫核心；寫自己的 player_light／npc_lights／seen_casts／npc_pulses／pulse"
+    ]
+   },
+   "nodes": [],
+   "sections": [
+    "L1-11 常數(ANGLES/INK/GOLD)與欄位",
+    "L13-52 reset／notice／observe 與 tween",
+    "L54-64 靜態 seat／figure_scale／_patch",
+    "L66-140 labels／_label_position／reserved_rects（避撞）",
+    "L142-175 paint／_figure"
+   ],
+   "notes": [
+    "在 UI 層持有 Tween（field.create_tween），tween 生命周期由 field 的 Control 擁有",
+    "L70 把 state 當作 actor（玩家資料與對手資料同形：supportedId）",
+    "ANGLES 長度 7；labels 迴圈 1+min(6, opponents.size())",
+    "硬編「你」(L81)"
+   ]
+  },
+  {
+   "path": "src/Godot/Input/input_config.gd",
+   "lines": 248,
+   "bytes": 8446,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "輸入設定模型（RefCounted）：預設快捷鍵與選項、衝突/交換規則、改鍵、JSON 讀寫（user://arena-input.json）。",
+   "functions": [
+    {
+     "name": "_init",
+     "line": 51,
+     "static": false,
+     "what": "設存檔路徑",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "matches",
+     "line": 55,
+     "static": false,
+     "what": "事件是否符合動作綁定"
+    },
+    {
+     "name": "binding_label",
+     "line": 60,
+     "static": false,
+     "what": "綁定顯示文字"
+    },
+    {
+     "name": "accepts_binding",
+     "line": 67,
+     "static": false,
+     "what": "此動作是否可綁此事件"
+    },
+    {
+     "name": "conflicting_actions",
+     "line": 71,
+     "static": false,
+     "what": "衝突的動作"
+    },
+    {
+     "name": "can_swap",
+     "line": 75,
+     "static": false,
+     "what": "可否交換"
+    },
+    {
+     "name": "rebind",
+     "line": 79,
+     "static": false,
+     "what": "改鍵（可交換）"
+    },
+    {
+     "name": "restore_binding",
+     "line": 83,
+     "static": false,
+     "what": "還原單一綁定"
+    },
+    {
+     "name": "default_binding_event",
+     "line": 89,
+     "static": false,
+     "what": "合成預設事件"
+    },
+    {
+     "name": "set_option",
+     "line": 100,
+     "static": false,
+     "what": "設選項並發 changed"
+    },
+    {
+     "name": "reset_defaults",
+     "line": 107,
+     "static": false,
+     "what": "還原全部並發 changed"
+    },
+    {
+     "name": "save",
+     "line": 113,
+     "static": false,
+     "what": "原子寫入（.tmp + rename）"
+    },
+    {
+     "name": "load_settings",
+     "line": 131,
+     "static": false,
+     "what": "讀檔並驗證版本/綁定/選項後發 changed"
+    },
+    {
+     "name": "_event_code",
+     "line": 151,
+     "static": false,
+     "what": "事件 → 整數碼（鍵為正、滑鼠按鍵為負）",
+     "private": true
+    },
+    {
+     "name": "_supports",
+     "line": 159,
+     "static": false,
+     "what": "動作可接受的碼",
+     "private": true
+    },
+    {
+     "name": "_can_share",
+     "line": 169,
+     "static": false,
+     "what": "select/pan 可共用",
+     "private": true
+    },
+    {
+     "name": "_conflicts",
+     "line": 173,
+     "static": false,
+     "what": "找衝突",
+     "private": true
+    },
+    {
+     "name": "_proposed_bindings",
+     "line": 181,
+     "static": false,
+     "what": "計算改鍵結果",
+     "private": true
+    },
+    {
+     "name": "_apply_bindings",
+     "line": 194,
+     "static": false,
+     "what": "套用並發 changed",
+     "private": true
+    },
+    {
+     "name": "_valid_bindings",
+     "line": 203,
+     "static": false,
+     "what": "驗證整組",
+     "private": true
+    },
+    {
+     "name": "_load_bindings",
+     "line": 215,
+     "static": false,
+     "what": "驗證讀入綁定",
+     "private": true
+    },
+    {
+     "name": "_valid_option",
+     "line": 230,
+     "static": false,
+     "what": "驗證選項",
+     "private": true
+    },
+    {
+     "name": "_is_current_version",
+     "line": 242,
+     "static": false,
+     "what": "版本檢查",
+     "private": true
+    },
+    {
+     "name": "_save_error",
+     "line": 246,
+     "static": false,
+     "what": "發 save_failed",
+     "private": true
+    }
+   ],
+   "signals": [
+    "L3: changed",
+    "L4: save_failed(message: String)"
+   ],
+   "connects": [],
+   "constants": [
+    "const VERSION (L6) = 1",
+    "const SETTINGS_PATH (L7) = \"user://arena-input.json\"",
+    "const ACTION_LABELS (L8-17)",
+    "const DEFAULT_BINDINGS (L19-27)",
+    "const DEFAULT_VALUES (L28-31)",
+    "const OPTION_RANGES (L33-37)",
+    "const MOUSE_LABELS (L38-44)"
+   ],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Input/settings_panel.gd:6",
+    "src/Godot/Field/arena_field.gd:18 (_defaults = ….new())",
+    "src/Godot/arena_controls.gd:12 (new + load_settings)",
+    "tests/GodotUI/hand_pages_cases.gd:6",
+    "tests/GodotUI/input_config_cases.gd:3",
+    "tests/GodotUI/layout_cases.gd:6",
+    "（arena_hand／arena_layout／layout_gesture／field_pointer 以鴨子型別呼叫 matches／binding_label／values）"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [
+    "L92: var mouse := InputEventMouseButton.new()",
+    "L95: var key := InputEventKey.new()"
+   ],
+   "sections": [
+    "L1-48 signals、常數表（ACTION_LABELS L8-17、DEFAULT_BINDINGS L19-27、DEFAULT_VALUES L28-31、OPTION_RANGES L33-37、MOUSE_LABELS L38-44）",
+    "L51-97 公開查詢與改鍵",
+    "L100-148 選項/存檔/讀檔",
+    "L151-248 私有驗證與計算"
+   ],
+   "notes": [
+    "使用 `:=` 推斷（如 L6-7 `const VERSION := 1`、L51+ `var temporary_path := …`），含 FileAccess／DirAccess／JSON.new",
+    "存檔路徑 user://arena-input.json (L7)，寫 .tmp 再 DirAccess.rename_absolute (L114-125)",
+    "綁定碼編碼：正=KEY_*、負=滑鼠按鍵 (L18 註解)",
+    "load_settings 失敗時回預設，無錯誤訊號",
+    "ACTION_LABELS 與 DEFAULT_BINDINGS 各含 20 個動作 key（slot_1..4, page_*, select, pan, confirm, cancel, zoom_*, camera_reset, layout_edit, pause, speed_*）",
+    "與 arena_controls.handle 的動作名字串（layout_edit／cancel／camera_reset／page_prev／page_next／pause／slot_N／speed_*）為字串契約"
+   ]
+  },
+  {
+   "path": "src/Godot/Input/settings_panel.gd",
+   "lines": 308,
+   "bytes": 9117,
+   "class_name": "(無)",
+   "extends": "Window",
+   "role": "操作設定視窗（Window）：三個分頁（快捷鍵／滑鼠與瞄準／布局），擷取按鍵、處理衝突與交換、儲存並顯示錯誤。",
+   "functions": [
+    {
+     "name": "_init",
+     "line": 32,
+     "static": false,
+     "what": "設為 transient/exclusive、預設隱藏",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "configure",
+     "line": 40,
+     "static": false,
+     "what": "（重）綁定 InputConfig 訊號"
+    },
+    {
+     "name": "show_settings",
+     "line": 54,
+     "static": false,
+     "what": "記住焦點並彈出"
+    },
+    {
+     "name": "set_layout_scale",
+     "line": 63,
+     "static": false,
+     "what": "同步 UI 比例輸入框"
+    },
+    {
+     "name": "_ready",
+     "line": 69,
+     "static": false,
+     "what": "建整個 Window 內容（工具列、TabContainer、擷取列、儲存列）並接訊號",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_input",
+     "line": 135,
+     "static": false,
+     "what": "擷取按鍵/Esc 處理",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_unhandled_input",
+     "line": 161,
+     "static": false,
+     "what": "吞掉輸入",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_add_tab",
+     "line": 166,
+     "static": false,
+     "what": "建分頁捲動容器",
+     "private": true
+    },
+    {
+     "name": "_add_row",
+     "line": 178,
+     "static": false,
+     "what": "建一列",
+     "private": true
+    },
+    {
+     "name": "_add_spin",
+     "line": 185,
+     "static": false,
+     "what": "建 SpinBox",
+     "private": true
+    },
+    {
+     "name": "_refresh",
+     "line": 194,
+     "static": false,
+     "what": "同步按鈕文字與控制項值",
+     "private": true
+    },
+    {
+     "name": "_start_capture",
+     "line": 207,
+     "static": false,
+     "what": "開始擷取某動作",
+     "private": true
+    },
+    {
+     "name": "_restore_binding",
+     "line": 214,
+     "static": false,
+     "what": "還原單一綁定",
+     "private": true
+    },
+    {
+     "name": "_try_binding",
+     "line": 219,
+     "static": false,
+     "what": "驗證/套用/提示衝突",
+     "private": true
+    },
+    {
+     "name": "_swap_binding",
+     "line": 246,
+     "static": false,
+     "what": "交換",
+     "private": true
+    },
+    {
+     "name": "_clear_capture",
+     "line": 252,
+     "static": false,
+     "what": "結束擷取",
+     "private": true
+    },
+    {
+     "name": "_reset_input",
+     "line": 263,
+     "static": false,
+     "what": "還原全部輸入",
+     "private": true
+    },
+    {
+     "name": "_set_option",
+     "line": 269,
+     "static": false,
+     "what": "設選項並存檔",
+     "private": true
+    },
+    {
+     "name": "_restore_option",
+     "line": 274,
+     "static": false,
+     "what": "還原選項",
+     "private": true
+    },
+    {
+     "name": "_request_layout_scale",
+     "line": 278,
+     "static": false,
+     "what": "發 ui_scale_requested",
+     "private": true
+    },
+    {
+     "name": "_save",
+     "line": 283,
+     "static": false,
+     "what": "呼叫 config.save",
+     "private": true
+    },
+    {
+     "name": "_show_save_error",
+     "line": 289,
+     "static": false,
+     "what": "顯示存檔錯誤",
+     "private": true
+    },
+    {
+     "name": "_on_visibility_changed",
+     "line": 294,
+     "static": false,
+     "what": "關閉時還原焦點",
+     "private": true
+    },
+    {
+     "name": "_exit_tree",
+     "line": 305,
+     "static": false,
+     "what": "清參考",
+     "private": true,
+     "godot_callback": true
+    }
+   ],
+   "signals": [
+    "L3: ui_scale_requested(value: float)",
+    "L4: layout_reset_requested"
+   ],
+   "connects": [
+    "L45: _config.changed.connect(_refresh)",
+    "L46: _config.save_failed.connect(_show_save_error)",
+    "L100: spin.value_changed.connect(_set_option.bind(key))",
+    "L105: toggle.toggled.connect(_set_option.bind(key))",
+    "L113: _layout_scale.value_changed.connect(_request_layout_scale)",
+    "L123: tabs.tab_changed.connect(func(_index: int): _clear_capture())",
+    "L130: close_requested.connect(hide)",
+    "L131: visibility_changed.connect(_on_visibility_changed)"
+   ],
+   "constants": [
+    "const InputConfig (L6)",
+    "const Widgets (L7)",
+    "const OPTION_LABELS (L8-14)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L6: const InputConfig = preload(\"res://src/Godot/Input/input_config.gd\")",
+     "L7: const Widgets = preload(\"res://src/Godot/widgets.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/arena_controls.gd:16 (new；L17 add_child、L18 configure、L19 visibility_changed 接線)",
+    "src/Godot/arena_view.gd:119-122 接 ui_scale_requested／layout_reset_requested 與 set_layout_scale"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": [],
+    "note": "只操作 InputConfig（values/rebind/set_option/reset_defaults/save）"
+   },
+   "nodes": [
+    "L71: var frame := PanelContainer.new()",
+    "L72: add_child(frame)",
+    "L74: var body := VBoxContainer.new()",
+    "L75: frame.add_child(body)",
+    "L77: var toolbar := HBoxContainer.new()",
+    "L78: body.add_child(toolbar)",
+    "L79: Widgets.button(toolbar, \"RestoreInput\", \"還原全部輸入\", _reset_input)",
+    "L80: var spacer := Control.new()",
+    "L82: toolbar.add_child(spacer)",
+    "L83: _close_button = Widgets.button(toolbar, \"Close\", \"關閉\", hide)",
+    "L85: var tabs := TabContainer.new()",
+    "L87: body.add_child(tabs)",
+    "L91: _binding_buttons[action] = Widgets.button(row, action, \"\", _start_capture.bind(action))",
+    "L92: Widgets.button(row, \"Restore\", \"還原\", _restore_binding.bind(action))",
+    "L103: var toggle := CheckBox.new()",
+    "L104: row.add_child(toggle)",
+    "L107: Widgets.button(row, \"Restore\", \"還原\", _restore_option.bind(key))",
+    "L114: Widgets.button(scale_row, \"Restore\", \"還原\", func(): _layout_scale.value = 100.0)",
+    "L115: Widgets.button(layout, \"ResetLayout\", \"還原全部布局\", func(): layout_reset_requested.emit())",
+    "L117: var capture_row := HBoxContainer.new()",
+    "L118: body.add_child(capture_row)",
+    "L119: _prompt = Widgets.label(capture_row, \"CapturePrompt\")",
+    "L120: _swap_button = Widgets.button(capture_row, \"Swap\", \"交換\", _swap_binding)",
+    "L121: _cancel_button = Widgets.button(capture_row, \"Cancel\", \"取消\", _clear_capture)",
+    "L125: var save_row := HBoxContainer.new()",
+    "L126: body.add_child(save_row)",
+    "L127: _save_status = Widgets.label(save_row, \"SaveStatus\")",
+    "L128: _retry_button = Widgets.button(save_row, \"RetrySave\", \"重新保存\", _save)",
+    "L167: var scroll := ScrollContainer.new()",
+    "L171: tabs.add_child(scroll)",
+    "L172: var content := VBoxContainer.new()",
+    "L174: scroll.add_child(content)",
+    "L179: var row := HBoxContainer.new()",
+    "L180: parent.add_child(row)",
+    "L181: Widgets.label(row, \"Label\", caption)",
+    "L186: var spin := SpinBox.new()",
+    "L190: parent.add_child(spin)"
+   ],
+   "sections": [
+    "L1-30 signals、OPTION_LABELS、欄位",
+    "L32-67 _init／configure／show_settings／set_layout_scale",
+    "L69-133 _ready 建 UI",
+    "L135-163 _input／_unhandled_input",
+    "L166-191 建 UI helper",
+    "L194-304 刷新與擷取/改鍵/存檔回呼",
+    "L305-308 _exit_tree"
+   ],
+   "notes": [
+    "使用 `:=` 推斷（大量 var := ），無 class_name 但以 `_config: InputConfig` 型別標註使用 preload 常數",
+    "extends Window，theme = Widgets.theme() (L70)",
+    "於 _input 內處理 Esc 與按鍵擷取（L135-158）",
+    "UI 比例（75-200%）在此檔輸入，經 ui_scale_requested 由 arena_view 轉給 layout_host",
+    "Window 設 exclusive/transient，embedded subwindow（arena_view L54 gui_embed_subwindows）"
+   ]
+  },
+  {
+   "path": "src/Godot/Layout/arena_layout.gd",
+   "lines": 279,
+   "bytes": 8266,
+   "class_name": "(無)",
+   "extends": "Control",
+   "role": "圓場布局宿主（Control）：把 arena_view 既有控制項 reparent 進可拖曳/折疊/縮放的浮動或停靠面板，持久化到 user://arena-layout.json。",
+   "functions": [
+    {
+     "name": "install",
+     "line": 34,
+     "static": false,
+     "what": "取 view 的各節點、建 Commands、Panels、依 TITLES 建面板並 _fill、隱藏原 Page 與 hand"
+    },
+    {
+     "name": "_make_commands",
+     "line": 91,
+     "static": false,
+     "what": "把開始鈕列與速度/時鐘 reparent 進頂部 Commands",
+     "private": true
+    },
+    {
+     "name": "_take",
+     "line": 114,
+     "static": false,
+     "what": "reparent 節點並重設錨點",
+     "private": true
+    },
+    {
+     "name": "_fill",
+     "line": 121,
+     "static": false,
+     "what": "把控制項移進面板 body",
+     "private": true
+    },
+    {
+     "name": "_make_panel",
+     "line": 128,
+     "static": false,
+     "what": "建 layout_panel 並接拖曳/折疊/選單訊號",
+     "private": true
+    },
+    {
+     "name": "_update_menu",
+     "line": 148,
+     "static": false,
+     "what": "更新選項選單狀態",
+     "private": true
+    },
+    {
+     "name": "_choose_option",
+     "line": 156,
+     "static": false,
+     "what": "選單項目：拆出/歸位/重設/縮放",
+     "private": true
+    },
+    {
+     "name": "set_editing",
+     "line": 179,
+     "static": false,
+     "what": "切換編輯模式"
+    },
+    {
+     "name": "toggle_editing",
+     "line": 189,
+     "static": false,
+     "what": "切換"
+    },
+    {
+     "name": "is_editing",
+     "line": 193,
+     "static": false,
+     "what": "查詢"
+    },
+    {
+     "name": "cancel_gesture",
+     "line": 197,
+     "static": false,
+     "what": "取消手勢"
+    },
+    {
+     "name": "set_ui_scale",
+     "line": 202,
+     "static": false,
+     "what": "設 UI 比例並存檔"
+    },
+    {
+     "name": "get_ui_scale",
+     "line": 212,
+     "static": false,
+     "what": "讀 UI 比例"
+    },
+    {
+     "name": "reset_layout",
+     "line": 216,
+     "static": false,
+     "what": "還原全部"
+    },
+    {
+     "name": "ensure_module",
+     "line": 227,
+     "static": false,
+     "what": "展開並顯示模組"
+    },
+    {
+     "name": "_reveal_in_dock",
+     "line": 244,
+     "static": false,
+     "what": "捲動至模組標題",
+     "private": true
+    },
+    {
+     "name": "_toggle_collapsed",
+     "line": 251,
+     "static": false,
+     "what": "切換折疊",
+     "private": true
+    },
+    {
+     "name": "_save",
+     "line": 258,
+     "static": false,
+     "what": "Store.write 並在失敗時發 message",
+     "private": true
+    },
+    {
+     "name": "_arrange",
+     "line": 266,
+     "static": false,
+     "what": "委派 Geometry.arrange",
+     "private": true
+    },
+    {
+     "name": "_input",
+     "line": 271,
+     "static": false,
+     "what": "編輯中轉 _gesture.route",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_notification",
+     "line": 276,
+     "static": false,
+     "what": "失焦/離開/可見性變動取消手勢",
+     "private": true,
+     "godot_callback": true
+    }
+   ],
+   "signals": [
+    "L4: editing_changed(enabled: bool)",
+    "L5: message(text: String)",
+    "L6: ui_scale_changed(value: float)"
+   ],
+   "connects": [
+    "L62: _surface.resized.connect(_arrange)",
+    "L134: panel.title_handle.gui_input.connect(_gesture.begin.bind(id, false))",
+    "L135: panel.grip.gui_input.connect(_gesture.begin.bind(id, true))",
+    "L136: panel.collapse_button.pressed.connect(_toggle_collapsed.bind(id))",
+    "L144: panel.options.about_to_popup.connect(_update_menu.bind(id))",
+    "L145: menu.id_pressed.connect(_choose_option.bind(id))"
+   ],
+   "constants": [
+    "const UI (L8)",
+    "const PanelView (L9)",
+    "const Store (L10)",
+    "const Geometry (L11)",
+    "const Gesture (L12)",
+    "const DOCKS (L13) = [\"bottom\", \"side\"]",
+    "const TITLES (L14-19)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L8: const UI = preload(\"res://src/Godot/widgets.gd\")",
+     "L9: const PanelView = preload(\"layout_panel.gd\")",
+     "L10: const Store = preload(\"layout_store.gd\")",
+     "L11: const Geometry = preload(\"layout_geometry.gd\")",
+     "L12: const Gesture = preload(\"layout_gesture.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "不引用 src/Core；依賴 arena_view 的具名成員"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_view.gd:113 (preload(...).new()；add_child L114；install L116；訊號 L117-121)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": [],
+    "note": "不碰核心 state；以 view.get(\"<成員名>\") 讀取 view 的 UI 節點參考（見 nodes），並 reparent 它們；view.call(\"pregame_open\") (L272)"
+   },
+   "nodes": [
+    "L39: view.add_child(self)",
+    "L55: _surface = UI.add(self, Control.new(), \"Panels\")",
+    "L60: _geometry = Geometry.new(_surface, field_panel, _items, _panels)",
+    "L61: _gesture = Gesture.new(self, _geometry)",
+    "L84: var page := view.get_node_or_null(\"Page\") as Control",
+    "L92: var scroll := ScrollContainer.new()",
+    "L93: UI.add(self, scroll, \"Commands\")",
+    "L99: var rows := VBoxContainer.new()",
+    "L100: UI.add(scroll, rows, \"Rows\")",
+    "L104: var status := HBoxContainer.new()",
+    "L105: UI.add(rows, status, \"Status\")",
+    "L116: node.reparent(parent, false)",
+    "L129: var panel := PanelView.new()",
+    "L131: _surface.add_child(panel)",
+    "L138: menu.add_item(\"拆出\", 1)",
+    "L139: menu.add_item(\"歸位\", 2)",
+    "L140: menu.add_item(\"重設此模組\", 3)",
+    "L143: menu.add_radio_check_item(\"%d%%\" % percent, percent)"
+   ],
+   "sections": [
+    "L1-31 signals、TITLES、欄位（save_path = user://arena-layout.json L22）",
+    "L34-88 install（L45 Store.read、L48-52 取 field、L54-62 建 Commands/Panels/Geometry/Gesture、L64-82 建面板並分派控制項）",
+    "L91-126 命令列與 reparent helper",
+    "L128-176 面板與選單",
+    "L179-264 編輯/縮放/重設/保存",
+    "L266-279 _arrange／_input／_notification"
+   ],
+   "notes": [
+    "使用 `:=`（`var _editing := false` 等）",
+    "L48-82 以字串鍵 view.get(\"field\"/\"hand\"/…) 取 view 與 hand 的成員，再 _fill 進 11 個面板：cards／payment／effect／exchange／roster／inspector／support／log／opponents（bottom／side 為停靠容器）",
+    "L84-87 隱藏 view 的 \"Page\" 節點與 hand",
+    "TITLES 表 11 項 (L14-19)",
+    "狀態字典 `_items` 與 Geometry／Gesture 共享同一參考 (L60-61)",
+    "input_config 欄位由 arena_view L115 賦值"
+   ]
+  },
+  {
+   "path": "src/Godot/Layout/layout_geometry.gd",
+   "lines": 146,
+   "bytes": 5499,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "布局幾何（RefCounted）：計算浮動面板螢幕矩形、停靠內容排序與尺寸、預設停靠位置、並讓 field 填滿剩餘空間。",
+   "functions": [
+    {
+     "name": "_init",
+     "line": 15,
+     "static": false,
+     "what": "接收 surface／field／items／panels",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "arrange",
+     "line": 22,
+     "static": false,
+     "what": "reparent 並定位所有面板、套用縮放、fit field、排列兩個停靠"
+    },
+    {
+     "name": "screen_rect",
+     "line": 43,
+     "static": false,
+     "what": "相對矩形 → 螢幕矩形（含預設停靠、折疊）"
+    },
+    {
+     "name": "_arrange_dock",
+     "line": 64,
+     "static": false,
+     "what": "水平/垂直排列停靠內的模組",
+     "private": true
+    },
+    {
+     "name": "children_of",
+     "line": 92,
+     "static": false,
+     "what": "依 order 排序的子面板 id"
+    },
+    {
+     "name": "relative",
+     "line": 102,
+     "static": false,
+     "what": "螢幕矩形 → 相對矩形"
+    },
+    {
+     "name": "raise_panel",
+     "line": 106,
+     "static": false,
+     "what": "把面板移到最上層"
+    },
+    {
+     "name": "_default_dock_rect",
+     "line": 113,
+     "static": false,
+     "what": "預設 bottom/side 矩形（窄版另算）",
+     "private": true
+    },
+    {
+     "name": "_fit_field",
+     "line": 132,
+     "static": false,
+     "what": "設定 field 位置與大小以避開預設停靠",
+     "private": true
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const PanelView (L4)",
+    "const Store (L5)",
+    "const GAP (L6) = 6.0",
+    "const DOCKS (L7) = [\"bottom\", \"side\"]"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L4: const PanelView = preload(\"layout_panel.gd\")",
+     "L5: const Store = preload(\"layout_store.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Layout/arena_layout.gd:11 (Geometry.new at L60)",
+    "layout_gesture.gd 經 _geometry 參數使用 (screen_rect／relative／raise_panel／children_of)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": [],
+    "note": "寫 field（arena_view 的 field panel Control）的 position／size (L145-146)"
+   },
+   "nodes": [
+    "L30: panel.reparent(host, false)"
+   ],
+   "sections": [
+    "L1-20 常數與欄位",
+    "L22-41 arrange",
+    "L43-61 screen_rect",
+    "L64-90 _arrange_dock",
+    "L92-111 children_of／relative／raise_panel",
+    "L113-129 _default_dock_rect",
+    "L132-146 _fit_field"
+   ],
+   "notes": [
+    "本檔的 DOCKS（L7）與 arena_layout.gd L13 重複定義",
+    "硬編門檻 760 寬與 0.38/0.46/0.32 比例 (L58,115-118,135)",
+    "讀 Store.DEFAULTS[id][0] 比較是否為預設矩形（相等性判斷決定預設停靠行為）"
+   ]
+  },
+  {
+   "path": "src/Godot/Layout/layout_gesture.gd",
+   "lines": 143,
+   "bytes": 4896,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "布局拖曳手勢（RefCounted）：從面板標題/縮放把手捕捉設定的平移按鍵，移動或調整尺寸，放開時決定停靠。",
+   "functions": [
+    {
+     "name": "_init",
+     "line": 12,
+     "static": false,
+     "what": "接收 layout 與 geometry",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "begin",
+     "line": 17,
+     "static": false,
+     "what": "把手 gui_input 起點：驗證事件與按鍵，建 _gesture 並置頂面板"
+    },
+    {
+     "name": "route",
+     "line": 43,
+     "static": false,
+     "what": "編輯中路由取消/滑鼠移動/放開"
+    },
+    {
+     "name": "_point",
+     "line": 61,
+     "static": false,
+     "what": "畫布座標 → surface 座標",
+     "private": true
+    },
+    {
+     "name": "_move",
+     "line": 66,
+     "static": false,
+     "what": "超過門檻後改 item.parent/rect 並 _arrange",
+     "private": true
+    },
+    {
+     "name": "_finish",
+     "line": 94,
+     "static": false,
+     "what": "放開：判斷停靠、固化 rect、存檔",
+     "private": true
+    },
+    {
+     "name": "_dock_at",
+     "line": 117,
+     "static": false,
+     "what": "插入停靠並重排 order",
+     "private": true
+    },
+    {
+     "name": "cancel",
+     "line": 138,
+     "static": false,
+     "what": "還原原狀態"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const PanelView (L4)",
+    "const Store (L5)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L4: const PanelView = preload(\"layout_panel.gd\")",
+     "L5: const Store = preload(\"layout_store.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Layout/arena_layout.gd:12 (Gesture.new at L61；begin 接線 L134-135；route L273；cancel L183,198,218)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": [],
+    "note": "直接讀寫 layout 的私有成員 _layout._items／_panels／_surface／_arrange／_save／_reveal_in_dock (L26-36,74,89,98-113,130-143)；item.parent／rect／order／collapsed 為布局 items 字典"
+   },
+   "nodes": [],
+   "sections": [
+    "L1-15 欄位",
+    "L17-41 begin",
+    "L43-64 route／_point",
+    "L66-92 _move",
+    "L94-115 _finish",
+    "L117-136 _dock_at",
+    "L138-143 cancel"
+   ],
+   "notes": [
+    "跨檔存取底線私有成員：_layout._items、_layout._panels、_layout._surface、_layout._arrange()、_layout._save()、_layout._reveal_in_dock",
+    "L23 行內有 tab 縮排在三元運算前（`if config != null \t\telse`）",
+    "取消鍵與平移鍵由 input_config.matches(\"cancel\"／\"pan\") 決定 (L23,47)",
+    "拖曳門檻讀 input_config.values.get(\"drag_threshold\") (L70)"
+   ]
+  },
+  {
+   "path": "src/Godot/Layout/layout_panel.gd",
+   "lines": 103,
+   "bytes": 3765,
+   "class_name": "(無)",
+   "extends": "Panel",
+   "role": "布局面板（Panel）：標題列（標題/選單/折疊鈕）、縮放捲動內容、縮放把手；折疊時顯示摘要。",
+   "functions": [
+    {
+     "name": "build",
+     "line": 22,
+     "static": false,
+     "what": "建 Header／Title／Options／Collapse／Scroll／Body／Resize 節點"
+    },
+    {
+     "name": "present",
+     "line": 66,
+     "static": false,
+     "what": "套用編輯狀態、折疊、內容縮放"
+    },
+    {
+     "name": "_summary",
+     "line": 82,
+     "static": false,
+     "what": "折疊時的標題摘要（取第一個可見 Label 或卡牌數）",
+     "private": true
+    },
+    {
+     "name": "_fit",
+     "line": 93,
+     "static": false,
+     "what": "依 size 與縮放設定 scroll 位置與縮放",
+     "private": true
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L63: resized.connect(_fit)"
+   ],
+   "constants": [
+    "const UI (L4)",
+    "const HEADER (L5) = 34.0",
+    "const MIN_WIDTH (L6) = 124.0",
+    "const MIN_HEIGHT (L7) = 74.0",
+    "const GRIP (L8) = 22.0"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L4: const UI = preload(\"res://src/Godot/widgets.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Layout/arena_layout.gd:9 (PanelView.new at L129)",
+    "layout_geometry.gd:4",
+    "layout_gesture.gd:4"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [
+    "L28: var header = UI.add(self, HBoxContainer.new(), \"Header\")",
+    "L35: title_handle = UI.add(header, Label.new(), \"Title\")",
+    "L41: options = UI.add(header, MenuButton.new(), \"Options\")",
+    "L45: collapse_button = UI.add(header, Button.new(), \"Collapse\")",
+    "L46: scroll = UI.add(self, ScrollContainer.new(), \"Scroll\")",
+    "L51: body = Control.new() if dock else VBoxContainer.new()",
+    "L52: UI.add(scroll, body, \"Body\")",
+    "L55: grip = UI.add(self, Label.new(), \"Resize\")"
+   ],
+   "sections": [
+    "L1-20 常數與欄位",
+    "L22-63 build",
+    "L66-80 present",
+    "L82-91 _summary",
+    "L93-103 _fit"
+   ],
+   "notes": [
+    "L86 以子節點名稱 \"Cards\" 判斷手牌容器 (耦合 arena_hand._ready 建的 Cards 節點名)",
+    "dock 面板 body 是 Control，一般面板是 VBoxContainer (L51)",
+    "scroll.scale = content_scale 實作內容縮放 (L100)"
+   ]
+  },
+  {
+   "path": "src/Godot/Layout/layout_store.gd",
+   "lines": 109,
+   "bytes": 3711,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "布局持久化（static）：版本化 JSON 讀寫 user://arena-layout.json 的相對矩形、父子、順序、縮放、折疊，並驗證/預設。",
+   "functions": [
+    {
+     "name": "default_item",
+     "line": 23,
+     "static": true,
+     "what": "依 DEFAULTS 建預設項目"
+    },
+    {
+     "name": "read",
+     "line": 31,
+     "static": true,
+     "what": "讀檔並驗證每個欄位，缺省回預設"
+    },
+    {
+     "name": "_read_json",
+     "line": 57,
+     "static": true,
+     "what": "讀並檢查版本",
+     "private": true
+    },
+    {
+     "name": "_finite_number",
+     "line": 69,
+     "static": true,
+     "what": "有限數字判斷",
+     "private": true
+    },
+    {
+     "name": "_decode_rect",
+     "line": 73,
+     "static": true,
+     "what": "解 4 元素陣列為 Rect2",
+     "private": true
+    },
+    {
+     "name": "valid_scale",
+     "line": 85,
+     "static": true,
+     "what": "夾 0.75-2.0"
+    },
+    {
+     "name": "write",
+     "line": 91,
+     "static": true,
+     "what": "寫 .tmp 再 rename"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const VERSION (L4) = 1",
+    "const MIN_SCALE (L5) = 0.75",
+    "const MAX_SCALE (L6) = 2.0",
+    "const DEFAULTS (L8-20)"
+   ],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Layout/arena_layout.gd:10",
+    "layout_geometry.gd:5",
+    "layout_gesture.gd:5",
+    "tests/GodotUI/layout_cases.gd:5"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L1-6 常數",
+    "L8-20 DEFAULTS 表（11 項：bottom/side/cards/payment/effect/exchange/roster/inspector/support/log/opponents）",
+    "L23-54 default_item／read",
+    "L57-88 驗證 helper",
+    "L91-109 write"
+   ],
+   "notes": [
+    "使用 `:=`（如 `var data := _read_json(path)`）",
+    "VERSION=1；寫檔 JSON.stringify 含縮排與排序 (L102-103)",
+    "路徑由 arena_layout 傳入（user://arena-layout.json）",
+    "DEFAULTS 每項為 [Rect2 相對矩形, 父 id, order]"
+   ]
+  },
+  {
+   "path": "src/Godot/Pregame/arena_match_setup.gd",
+   "lines": 99,
+   "bytes": 3231,
+   "class_name": "(無)",
+   "extends": "Node",
+   "role": "戰前準備協調器（Node）：持有草稿、選項與候選狀態；預覽時呼叫核心 create_arena／configure_match，確認時把候選狀態交給 view.install_round。",
+   "functions": [
+    {
+     "name": "install",
+     "line": 17,
+     "static": false,
+     "what": "建 PregamePanel 加入 view 並接 draft_changed／start_requested／visibility_changed"
+    },
+    {
+     "name": "open_initial",
+     "line": 27,
+     "static": false,
+     "what": "首次開啟戰前面板"
+    },
+    {
+     "name": "open",
+     "line": 32,
+     "static": false,
+     "what": "合併選項並開啟面板"
+    },
+    {
+     "name": "use_solo",
+     "line": 42,
+     "static": false,
+     "what": "改為無對手選項並隱藏面板"
+    },
+    {
+     "name": "_visibility_changed",
+     "line": 48,
+     "static": false,
+     "what": "關閉時清候選並還焦點，開啟時取消布局手勢，並 clear_interaction／refresh",
+     "private": true
+    },
+    {
+     "name": "_preview",
+     "line": 59,
+     "static": false,
+     "what": "驗證 seed、建候選 arena、configure_match、更新面板文字",
+     "private": true
+    },
+    {
+     "name": "_commit",
+     "line": 85,
+     "static": false,
+     "what": "重新預覽，成功後套 speed、更新 round_number、install_round、hide、begin_round",
+     "private": true
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L21: _panel.draft_changed.connect(_preview)",
+    "L22: _panel.start_requested.connect(_commit)",
+    "L23: _panel.visibility_changed.connect(_visibility_changed)"
+   ],
+   "constants": [
+    "const PregamePanel (L4)",
+    "const TEXT (L5)",
+    "const MAX_EXACT_SEED (L6) = 9007199254740991"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L4: const PregamePanel = preload(\"pregame_panel.gd\")",
+     "L5: const TEXT = preload(\"res://src/Godot/arena_text.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "_view.engine.create_arena (L70 → arena_engine.gd:11)",
+     "_view.engine.configure_match (L75 → arena_opponents.gd:13)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_view.gd:8 (MatchSetup.new at L123；install L125；open／use_solo／open_initial；MatchSetup.MAX_EXACT_SEED L171)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "_view.state.seed (L29)",
+     "_view.state.supportedId (L38)",
+     "_view.state.fighters (L39)",
+     "_view.state.speed (L93)",
+     "_view.state.status (L94)",
+     "candidate.opponents／actor.name／actor.supportedId (L80-81)",
+     "fighter.attack／speed (L72-74)"
+    ],
+    "writes": [
+     "ready_state.speed = _view.state.speed (L93)",
+     "_view.round_number += 1 (L95，view 成員)"
+    ],
+    "via_engine_mutation": [
+     "engine.configure_match(candidate, options) L75 就地修改 candidate"
+    ]
+   },
+   "nodes": [
+    "L19: _panel = PregamePanel.new()",
+    "L20: _view.add_child(_panel)"
+   ],
+   "sections": [
+    "L1-15 常數 MAX_EXACT_SEED 與欄位",
+    "L17-46 install／open／use_solo",
+    "L48-57 visibility 回呼",
+    "L59-82 _preview",
+    "L85-99 _commit"
+   ],
+   "notes": [
+    "使用 `:=`",
+    "L11 預設選項 opponentCount 3、difficulty normal；use_solo 設 opponentCount 0 (L44)",
+    "直接存取 view 的成員：_view.state／engine／toggle／field／layout_host／round_number（L29-96），並呼叫 install_round／begin_round／refresh",
+    "MAX_EXACT_SEED = 9007199254740991 (L6) 亦被 arena_view L171 引用",
+    "seed 文字驗證與長度檢查在此檔 (L62-69)"
+   ]
+  },
+  {
+   "path": "src/Godot/Pregame/opponent_panel.gd",
+   "lines": 35,
+   "bytes": 1346,
+   "class_name": "(無)",
+   "extends": "Label",
+   "role": "對手資訊 Label：唯讀顯示每位對手的支持鬥士、牌數/石數與最近行動；另提供賭客結果摘要（static）。",
+   "functions": [
+    {
+     "name": "present",
+     "line": 7,
+     "static": false,
+     "what": "從 state.opponents 組字串並僅在變化時設 text"
+    },
+    {
+     "name": "result_summary",
+     "line": 23,
+     "static": true,
+     "what": "（static）結算時列出勝出賭客"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const TEXT (L4)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L4: const TEXT = preload(\"res://src/Godot/arena_text.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/arena_view.gd:10 (OpponentPanel.new L106；present L317；OpponentPanel.result_summary L322)",
+    "src/Godot/Layout/arena_layout.gd:82 以 view.get(\"opponent_panel\") 填入 opponents 面板"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.opponents（name supportedId hand.size() stones.size() lastAction.text）(L9-17)",
+     "state.winnerId／supportedId (L24-28)",
+     "（TEXT.fighter(state, id) 讀 state.fighters L10）"
+    ],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L7-21 present",
+    "L23-35 result_summary"
+   ],
+   "notes": [
+    "使用 `:=`",
+    "extends Label 並自帶文案（不經 arena_text）",
+    "L19-20 text 僅在變化時賦值（避免重排）"
+   ]
+  },
+  {
+   "path": "src/Godot/Pregame/pregame_panel.gd",
+   "lines": 167,
+   "bytes": 5561,
+   "class_name": "(無)",
+   "extends": "Window",
+   "role": "戰前準備視窗（Window）：支持鬥士下拉、seed、對手人數、難度、對手預覽與錯誤，發出 draft_changed／start_requested。",
+   "functions": [
+    {
+     "name": "_init",
+     "line": 25,
+     "static": false,
+     "what": "設 name/title/transient/exclusive",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_ready",
+     "line": 34,
+     "static": false,
+     "what": "建全部表單控制項並接訊號",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "open",
+     "line": 87,
+     "static": false,
+     "what": "填入 seed/人數/難度/鬥士清單並 popup"
+    },
+    {
+     "name": "_size_for_host",
+     "line": 111,
+     "static": false,
+     "what": "依宿主大小算視窗大小",
+     "private": true
+    },
+    {
+     "name": "_fit_open_window",
+     "line": 115,
+     "static": false,
+     "what": "開啟中依宿主調整大小與位置",
+     "private": true
+    },
+    {
+     "name": "draft_options",
+     "line": 125,
+     "static": false,
+     "what": "回傳目前草稿選項字典"
+    },
+    {
+     "name": "_opponent_count_changed",
+     "line": 133,
+     "static": false,
+     "what": "人數改變回呼",
+     "private": true
+    },
+    {
+     "name": "present",
+     "line": 138,
+     "static": false,
+     "what": "顯示能力文字、對手預覽與錯誤，並控制開始鈕"
+    },
+    {
+     "name": "_input",
+     "line": 150,
+     "static": false,
+     "what": "Esc 關閉",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_unhandled_input",
+     "line": 157,
+     "static": false,
+     "what": "吞掉輸入",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_restore_focus",
+     "line": 162,
+     "static": false,
+     "what": "關閉後還原焦點",
+     "private": true
+    }
+   ],
+   "signals": [
+    "L3: draft_changed",
+    "L4: start_requested"
+   ],
+   "connects": [
+    "L78: seed_input.text_changed.connect(func(_text: String): draft_changed.emit())",
+    "L79: opponent_count.value_changed.connect(_opponent_count_changed)",
+    "L80: difficulty.item_selected.connect(func(_index: int): draft_changed.emit())",
+    "L81: supporter.item_selected.connect(func(_index: int): draft_changed.emit())",
+    "L82: close_requested.connect(hide)",
+    "L83: visibility_changed.connect(_restore_focus)",
+    "L84: get_parent().get_viewport().size_changed.connect(_fit_open_window, CONNECT_DEFERRED)"
+   ],
+   "constants": [
+    "const UI (L6)",
+    "const DIFFICULTIES (L7) = [\"easy\", \"normal\", \"hard\"]",
+    "const PREFERRED_SIZE (L8) = Vector2i(520, 600)",
+    "const MINIMUM_SIZE (L9) = Vector2i(280, 220)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L6: const UI = preload(\"res://src/Godot/widgets.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/Pregame/arena_match_setup.gd:4 (PregamePanel.new L19)",
+    "src/Godot/arena_view.gd:9 (型別標註 L45、pregame.seed_input L126)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "fighters 陣列的 name／id（由 match_setup 傳入）(L95-100)"
+    ],
+    "writes": []
+   },
+   "nodes": [
+    "L36: var frame := PanelContainer.new()",
+    "L37: add_child(frame)",
+    "L39: var body := VBoxContainer.new()",
+    "L40: frame.add_child(body)",
+    "L42: var scroll := ScrollContainer.new()",
+    "L46: body.add_child(scroll)",
+    "L47: var form := VBoxContainer.new()",
+    "L49: scroll.add_child(form)",
+    "L51: UI.label(form, \"SupporterLabel\", \"支持鬥士\")",
+    "L52: supporter = UI.add(form, OptionButton.new(), \"Supporter\")",
+    "L53: _ability = UI.label(form, \"Ability\")",
+    "L55: UI.label(form, \"SeedLabel\", \"Seed\")",
+    "L56: seed_input = UI.add(form, LineEdit.new(), \"Seed\")",
+    "L58: UI.label(form, \"OpponentCountLabel\", \"對手巫師人數\")",
+    "L59: opponent_count = UI.add(form, SpinBox.new(), \"OpponentCount\")",
+    "L63: UI.label(form, \"DifficultyLabel\", \"難度\")",
+    "L64: difficulty = UI.add(form, OptionButton.new(), \"Difficulty\")",
+    "L66: difficulty.add_item(caption)",
+    "L67: UI.label(form, \"DifficultyHint\", \"難度調整對手出手頻率，所有對手使用相同資源規則。\")",
+    "L68: preview_title = UI.label(form, \"PreviewTitle\", \"對手預覽\")",
+    "L69: opponent_preview = UI.label(form, \"OpponentPreview\")",
+    "L70: no_opponents = UI.label(form, \"NoOpponents\", \"本場無對手巫師\")",
+    "L72: _error = UI.label(body, \"Error\")",
+    "L74: var actions := HBoxContainer.new()",
+    "L75: body.add_child(actions)",
+    "L76: start_button = UI.button(actions, \"Start\", \"開始混戰\", func(): start_requested.emit())",
+    "L77: cancel_button = UI.button(actions, \"Cancel\", \"取消\", hide)",
+    "L96: supporter.add_item(fighter.name)"
+   ],
+   "sections": [
+    "L1-23 signals、常數、欄位",
+    "L25-32 _init",
+    "L34-84 _ready 建表單",
+    "L87-123 open／視窗尺寸",
+    "L125-147 draft_options／present",
+    "L150-167 輸入與焦點"
+   ],
+   "notes": [
+    "使用 `:=`",
+    "L84 get_parent().get_viewport().size_changed.connect(_fit_open_window, CONNECT_DEFERRED) 依賴父節點在 _ready 時已存在",
+    "公開欄位 seed_input 被 arena_view L126 與 match_setup L62 讀取",
+    "DIFFICULTIES [easy,normal,hard] 與 UI 標籤 簡單/普通/困難 並列 (L7,65)",
+    "對手人數 max_value 6.0 (L60)；field_wizards ANGLES 有 7 個座位（1 玩家＋最多 6 對手，L4,69）"
+   ]
+  },
+  {
+   "path": "src/Godot/arena_controls.gd",
+   "lines": 131,
+   "bytes": 4790,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "輸入路由器（RefCounted）：建操作設定與 InputConfig、命令按鈕，將輸入事件依命名動作分派到 view/hand/field。另含 static build_result。",
+   "functions": [
+    {
+     "name": "setup",
+     "line": 10,
+     "static": false,
+     "what": "建 InputConfig 與 SettingsPanel、設到 field/hand、建四顆命令按鈕、接訊號"
+    },
+    {
+     "name": "_save_failed",
+     "line": 28,
+     "static": false,
+     "what": "把存檔錯誤寫到 view.feedback",
+     "private": true
+    },
+    {
+     "name": "release",
+     "line": 31,
+     "static": false,
+     "what": "卸載時斷開 config 訊號並清參考"
+    },
+    {
+     "name": "blocked",
+     "line": 40,
+     "static": false,
+     "what": "戰前視窗/設定/布局編輯中則回傳 true"
+    },
+    {
+     "name": "_text_focused",
+     "line": 43,
+     "static": false,
+     "what": "焦點在 LineEdit/TextEdit/SpinBox",
+     "private": true
+    },
+    {
+     "name": "open_settings",
+     "line": 47,
+     "static": false,
+     "what": "開設定視窗"
+    },
+    {
+     "name": "_settings_changed",
+     "line": 54,
+     "static": false,
+     "what": "設定視窗開關後清互動並 refresh",
+     "private": true
+    },
+    {
+     "name": "_bindings_changed",
+     "line": 58,
+     "static": false,
+     "what": "快捷鍵改變後重繪手牌與按鈕文字",
+     "private": true
+    },
+    {
+     "name": "toggle_layout",
+     "line": 64,
+     "static": false,
+     "what": "切換布局編輯"
+    },
+    {
+     "name": "on_layout_editing",
+     "line": 68,
+     "static": false,
+     "what": "布局編輯狀態變動回呼"
+    },
+    {
+     "name": "capture",
+     "line": 73,
+     "static": false,
+     "what": "_input 階段：取消拖曳或先處理鍵盤/滑鼠快捷鍵"
+    },
+    {
+     "name": "handle",
+     "line": 86,
+     "static": false,
+     "what": "命名動作分派（layout_edit/cancel/camera_reset/page/pause/slot/speed）"
+    },
+    {
+     "name": "build_result",
+     "line": 123,
+     "static": true,
+     "what": "（static）在 field_wrap 內建結算面板（Winner／Reason／重試／下一場）並把節點存回 owner_view"
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L19: settings.visibility_changed.connect(_settings_changed)",
+    "L24: config.changed.connect(_bindings_changed)",
+    "L25: config.save_failed.connect(_save_failed)"
+   ],
+   "constants": [
+    "const UI (L3)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const UI = preload(\"res://src/Godot/widgets.gd\")",
+     "L12: config = preload(\"res://src/Godot/Input/input_config.gd\").new()",
+     "L16: settings = preload(\"res://src/Godot/Input/settings_panel.gd\").new()"
+    ],
+    "core_or_classic_calls": [
+     "不引用 src/Core；經 view.toggle_battle()／view.set_speed() 間接"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_view.gd:74 (preload(...).build_result)",
+    "src/Godot/arena_view.gd:111 (preload(...).new())"
+   ],
+   "core_state_access": {
+    "reads": [
+     "view.state.get(\"pendingDeliberation\") (L99)"
+    ],
+    "writes": [
+     "無寫核心；但 build_result 寫入 view 的成員：result_box/result_title/result_reason (L124-129)，並設 view.field.input_config、view.hand.input_config (L14-15)"
+    ]
+   },
+   "nodes": [
+    "L17: view.add_child(settings)",
+    "L20: UI.button(commands,\"InputSettings\",\"操作設定\",open_settings)",
+    "L21: edit_button = UI.button(commands,\"EditLayout\",\"調整布局\",toggle_layout)",
+    "L22: reset_button = UI.button(commands,\"ResetCamera\",\"全場視角\",view.field.reset_camera)",
+    "L23: UI.button(commands,\"ResetLayout\",\"還原布局\",func(): view.layout_host.reset_layout())",
+    "L124: owner_view.result_box = UI.add(field_wrap,PanelContainer.new(),\"Result\")",
+    "L127: var result = UI.add(owner_view.result_box,VBoxContainer.new(),\"Summary\")",
+    "L128: owner_view.result_title = UI.label(result,\"Winner\")",
+    "L129: owner_view.result_reason = UI.label(result,\"Reason\")",
+    "L130: UI.button(result,\"Retry\",\"重試本場\",owner_view.reset_round.bind(true))",
+    "L131: UI.button(result,\"Next\",\"準備下一場\",owner_view.reset_round.bind(false))"
+   ],
+   "sections": [
+    "L1-8 成員",
+    "L10-26 setup（建 config/settings/命令鈕/接訊號）",
+    "L28-45 release/blocked/_text_focused",
+    "L47-71 設定與綁定回呼",
+    "L73-84 capture",
+    "L86-121 handle 動作分派",
+    "L123-131 build_result（static）"
+   ],
+   "notes": [
+    "幾乎所有成員 `var view`、`var config`、`var settings` 無型別",
+    "L12 config = preload(input_config.gd).new() 並 load_settings()；使用 user://arena-input.json（見 input_config）",
+    "L113 速度動作對映表硬編於 handle：speed_025→0.25…speed_3→3.0",
+    "L109-116 slot_1..4 → view.hand.select_slot",
+    "release() 手動斷開 RefCounted 互指循環 (L32 註解)",
+    "L23 UI.button 使用 lambda `func(): view.layout_host.reset_layout()`",
+    "設定視窗與 layout_host 的接線在 arena_view L117-122"
+   ]
+  },
+  {
+   "path": "src/Godot/arena_hand.gd",
+   "lines": 293,
+   "bytes": 11004,
+   "class_name": "(無)",
+   "extends": "VBoxContainer",
+   "role": "手牌／付款／換石／謹慎思考選項的 VBoxContainer 控制器：持有選牌狀態、呼叫核心出牌與換石、渲染整個手牌區（委派 hand_cards／hand_resources）。",
+   "functions": [
+    {
+     "name": "_ready",
+     "line": 45,
+     "static": false,
+     "what": "建 Cards／Pager／StoneSummary／Upcoming／Effect／Payment／Stones／Actions／ExchangeActions／Deliberation 並註冊折疊區段",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "bind",
+     "line": 65,
+     "static": false,
+     "what": "綁定 engine 與 state、重設頁與選擇並刷新"
+    },
+    {
+     "name": "card",
+     "line": 72,
+     "static": false,
+     "what": "回傳目前選取手牌的核心卡牌資料"
+    },
+    {
+     "name": "clear_choice",
+     "line": 78,
+     "static": false,
+     "what": "清除選牌、換石、選石"
+    },
+    {
+     "name": "cancel",
+     "line": 83,
+     "static": false,
+     "what": "取消並發 feedback"
+    },
+    {
+     "name": "update_view",
+     "line": 88,
+     "static": false,
+     "what": "refresh 並發 changed"
+    },
+    {
+     "name": "_refresh_bindings",
+     "line": 92,
+     "static": false,
+     "what": "快捷鍵變更時重繪",
+     "private": true
+    },
+    {
+     "name": "_binding_label",
+     "line": 95,
+     "static": false,
+     "what": "取快捷鍵顯示字（無 config 則用後備）",
+     "private": true
+    },
+    {
+     "name": "_total_pages",
+     "line": 98,
+     "static": false,
+     "what": "總頁數",
+     "private": true
+    },
+    {
+     "name": "select_slot",
+     "line": 101,
+     "static": false,
+     "what": "依本頁槽位選牌"
+    },
+    {
+     "name": "change_page",
+     "line": 108,
+     "static": false,
+     "what": "換頁（必要時取消選牌）"
+    },
+    {
+     "name": "select_card",
+     "line": 120,
+     "static": false,
+     "what": "選／取消選牌並自動選石"
+    },
+    {
+     "name": "_request_confirm",
+     "line": 135,
+     "static": false,
+     "what": "條件允許時發 confirm_requested",
+     "private": true
+    },
+    {
+     "name": "_play_self",
+     "line": 139,
+     "static": false,
+     "what": "自身目標牌直接出牌",
+     "private": true
+    },
+    {
+     "name": "auto_pay",
+     "line": 144,
+     "static": false,
+     "what": "自動選石"
+    },
+    {
+     "name": "toggle_stone",
+     "line": 152,
+     "static": false,
+     "what": "切換石頭選取"
+    },
+    {
+     "name": "begin_exchange",
+     "line": 159,
+     "static": false,
+     "what": "進入換石模式"
+    },
+    {
+     "name": "confirm_exchange",
+     "line": 166,
+     "static": false,
+     "what": "呼叫 engine.redraw_stones 並回報"
+    },
+    {
+     "name": "play",
+     "line": 173,
+     "static": false,
+     "what": "驗證並呼叫 engine.play_card，發 cast_committed 與回饋文字"
+    },
+    {
+     "name": "choose",
+     "line": 208,
+     "static": false,
+     "what": "呼叫 engine.choose_deliberation"
+    },
+    {
+     "name": "empty",
+     "line": 215,
+     "static": false,
+     "what": "移除並釋放 row 所有子節點"
+    },
+    {
+     "name": "refresh",
+     "line": 220,
+     "static": false,
+     "what": "以 signature 比對決定是否重建整個手牌區（卡牌、頁碼、石頭、按鈕、思考選項、預告牌）"
+    }
+   ],
+   "signals": [
+    "L8: changed",
+    "L9: cast_committed(card_id: String, target: Dictionary)",
+    "L10: confirm_requested",
+    "L11: feedback(message: String)"
+   ],
+   "connects": [
+    "L30: input_config.connect(\"changed\", _refresh_bindings)"
+   ],
+   "constants": [
+    "const UI (L3)",
+    "const HandCards (L4)",
+    "const HandResources (L5)",
+    "const PAGE_SIZE (L6) = 4",
+    "const TEXT (L7)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const UI = preload(\"res://src/Godot/widgets.gd\")",
+     "L4: const HandCards = preload(\"res://src/Godot/hand_cards.gd\")",
+     "L5: const HandResources = preload(\"res://src/Godot/hand_resources.gd\")",
+     "L7: const TEXT = preload(\"res://src/Godot/arena_text.gd\")",
+     "L40: var panels = preload(\"res://src/Godot/compact_panels.gd\").new()"
+    ],
+    "core_or_classic_calls": [
+     "engine.find_payment (L130,148 → arena_items.gd:95)",
+     "engine.can_use_cards (L136,230 → arena_items.gd:91)",
+     "engine.redraw_stones (L168 → arena_items.gd:210)",
+     "engine.validate_card_play (L179 → arena_items.gd:239)",
+     "engine.area_spell_targets (L185 → arena_shared.gd:103)",
+     "engine.play_card (L187 → arena_items.gd:290)",
+     "engine.choose_deliberation (L209 → arena_items.gd:188)",
+     "engine.payment_status (L260 → arena_items.gd:117)",
+     "engine.is_resolving_arena (L288 → arena_shared.gd:115)",
+     "engine.known_upcoming_cards (L290 → arena_items.gd:72)",
+     "engine.cards[...] (L75,285,291)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_view.gd:7 (Hand.new at L89)",
+    "tests/GodotCore/copy.gd:3",
+    "tests/GodotUI/hand_pages_cases.gd:5",
+    "src/Godot/Layout/arena_layout.gd 以 view.get(\"hand\") 及 hand.get(\"cards_row\"/\"pager\"/\"offers\"/\"upcoming\"/\"stone_summary\"/\"payment\"/\"stones_row\"/\"effect\"/\"actions\"/\"exchange_actions\") 讀其成員 (L66-76)",
+    "src/Godot/arena_controls.gd:15,59,77,95,104,111 呼叫 hand.input_config／refresh／cancel／change_page／select_slot",
+    "src/Godot/hand_cards.gd 與 hand_resources.gd 回讀其成員"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.hand (L73,99,105,121-123,238,247)",
+     "state.stones (L238,256)",
+     "state.status (L121,238,248,255,288)",
+     "state.pendingDeliberation (L109,121,136,177,202,231)",
+     "state.knownUpcomingCount (L238,288)",
+     "state.redrawAvailableAt／state.time (L229)",
+     "state.supportedId (L192)",
+     "state.fighters (L185)",
+     "offer.candidates／offer.resumeOnChoice (L283-286)"
+    ],
+    "writes": [
+     "無對 state 的直接賦值；以核心函式修改：engine.play_card(state,…) L187、engine.redraw_stones(state,…) L168、engine.choose_deliberation(state,…) L209"
+    ],
+    "note": "stones 陣列（hand 自有欄位）接收 engine.find_payment 的回傳值 (L131,149)，之後 toggle_stone 對它 erase/append (L152-157)；缺證據判斷該回傳是否與核心內部陣列同一個參考"
+   },
+   "nodes": [
+    "L46: cards_row = UI.add(self,HBoxContainer.new(),\"Cards\")",
+    "L47: pager = UI.add(self,HBoxContainer.new(),\"Pager\")",
+    "L48: _previous_page = UI.button(pager, \"PreviousPage\", \"\", change_page.bind(-1))",
+    "L49: _page_count = UI.label(pager, \"PageCount\")",
+    "L51: _next_page = UI.button(pager, \"NextPage\", \"\", change_page.bind(1))",
+    "L52: stone_summary = UI.label(self,\"StoneSummary\")",
+    "L53: upcoming = UI.label(self,\"Upcoming\")",
+    "L54: effect = UI.label(self,\"Effect\")",
+    "L56: payment = UI.label(self,\"Payment\")",
+    "L57: stones_row = UI.add(self,HFlowContainer.new(),\"Stones\")",
+    "L59: actions = UI.add(self,HFlowContainer.new(),\"Actions\")",
+    "L60: exchange_actions = UI.add(self,HFlowContainer.new(),\"ExchangeActions\")",
+    "L62: offers = UI.add(self,VBoxContainer.new(),\"Deliberation\")",
+    "L203: var first_choice = offers.get_node_or_null(\"Choice0\")",
+    "L265: UI.button(exchange_actions,\"ConfirmExchange\",\"確認換石\",confirm_exchange).disabled = not active or c.is_empty() or",
+    "L269: UI.button(actions,\"AutoPay\",\"自動選石\",auto_pay)",
+    "L272: UI.button(actions,\"SelfPay\",\"支付藍石，\"+action,_play_self).disabled = not active or not status.valid",
+    "L274: UI.button(actions, \"ConfirmCast\", \"確認施放\", _request_confirm).disabled = not active",
+    "L276: cooldown = UI.button(exchange_actions,\"Exchange\",\"棄牌換石\" if remaining <= 0 else \"換石冷卻 %.1f 秒\"%remaining,begin_e",
+    "L279: UI.button(actions,\"Cancel\",\"取消\",cancel)",
+    "L283: UI.label(offers,\"Prompt\",\"謹慎思考 · 選一張加入手牌 · \"+(\"選完自動繼續\" if offer.resumeOnChoice else \"選完保持暫停\"))",
+    "L286: var b = UI.button(offers,\"Choice%d\"%i,\"%s · %s\\n%s\"%[data.name,TEXT.cost(data.cost),data.description],choose.b"
+   ],
+   "sections": [
+    "L1-43 常數、signal、欄位（含 input_config setter L24-31）",
+    "L45-63 _ready 建節點",
+    "L65-90 bind／card／clear_choice／cancel／update_view",
+    "L92-133 快捷鍵標籤、頁數、選槽、換頁",
+    "L135-171 確認／自付／自動付／換石",
+    "L173-213 play／choose（呼叫核心、發 cast_committed）",
+    "L215-293 empty 與 refresh（signature 快取、重建手牌區、預告牌）"
+   ],
+   "notes": [
+    "signal cast_committed 由 arena_view L92 接到 field.notice_cast（只觸發視覺）",
+    "input_config 為 setter 屬性：以 `has_signal`+`connect(\"changed\", _refresh_bindings)` 字串訊號名連接 (L24-31)",
+    "L40 preload compact_panels 並 register 三區段 (L55,58,61)",
+    "L238-239 signature 陣列包含 state.hand、state.stones 的參考（比對後 duplicate(true) L244）",
+    "L99 PAGE_SIZE=4；L233 slot 標籤取自 binding_label",
+    "refresh 內以 UI.button 重建 Actions／ExchangeActions／Deliberation（每次先 empty）L257-292",
+    "文字為硬編中文（L85,163,170,181-198,261-283）",
+    "未使用 := 推斷（grep ':=' 無命中）"
+   ]
+  },
+  {
+   "path": "src/Godot/arena_text.gd",
+   "lines": 98,
+   "bytes": 5336,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "文字與格式化 helper（static）：理由／費用／支付／鬥士詳情／結算／最近投送的中文文案，以及五張文字表。",
+   "functions": [
+    {
+     "name": "reason",
+     "line": 9,
+     "static": true,
+     "what": "驗證失敗理由 key → 中文"
+    },
+    {
+     "name": "cost",
+     "line": 12,
+     "static": true,
+     "what": "費用字典 → 文字"
+    },
+    {
+     "name": "payment",
+     "line": 21,
+     "static": true,
+     "what": "payment_status → 提示文字"
+    },
+    {
+     "name": "fighter",
+     "line": 33,
+     "static": true,
+     "what": "以 id 在 state.fighters 找鬥士"
+    },
+    {
+     "name": "fighter_name",
+     "line": 39,
+     "static": true,
+     "what": "鬥士名稱（預設「鬥士」）"
+    },
+    {
+     "name": "result",
+     "line": 42,
+     "static": true,
+     "what": "寫入勝負標題與說明到兩個 Label"
+    },
+    {
+     "name": "details",
+     "line": 54,
+     "static": true,
+     "what": "鬥士詳情多行文字（狀態、裝備、物種特性）"
+    },
+    {
+     "name": "delivery",
+     "line": 77,
+     "static": true,
+     "what": "最近投送（latestThrow）說明文字"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const COLORS (L3) = {\"yellow\":\"黃\",\"blue\":\"藍\",\"green\":\"綠\",\"black\":\"黑\",\"red\":\"紅\"}",
+    "const TINTS (L4) = {\"yellow\":\"f4d98c\",\"blue\":\"abd6fa\",\"green\":\"b6e3af\",\"black\":\"c5b8ce\",\"",
+    "const POSES (L5) = {\"idle\":\"伺機而動\",\"walk\":\"尋找對手\",\"attack\":\"發起攻擊\",\"hit\":\"受到攻擊\",\"fallen\":\"倒地",
+    "const BUFFS (L6) = {\"bloodlust\":\"殺紅眼\",\"fury\":\"狂熱\",\"haste\":\"興奮\",\"weakness\":\"虛弱\"}",
+    "const REASONS (L7) = {\"not-started\":\"請先開始戰鬥。\",\"finished\":\"戰鬥已結束。\",\"resolving\":\"正在結算。\",\"deli"
+   ],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": [
+     "engine.cards[f.weapon].name (L64)、engine.cards[t.itemKind].name (L98)",
+     "engine.balance.get(\"elephantClubBonus\") (L71)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_hand.gd:7",
+    "arena_view.gd:4",
+    "hand_cards.gd:5",
+    "hand_resources.gd:4",
+    "Field/field_aim.gd:3",
+    "Pregame/arena_match_setup.gd:5",
+    "Pregame/opponent_panel.gd:4",
+    "tests/GodotCore/copy.gd:4 (Text.details L80, Text.delivery L85)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.fighters(L34) / winnerId(L43) / resultReason(L45) / supportedId(L51) / time(L58) / latestThrow(L78) / status(L84)",
+     "fighter：id name hp maxHp stamina maxStamina pose buffs dungDamage rootedUntil weapon shield ammo durability species speed baseMaxStamina (L55-72)",
+     "latestThrow：itemKind impact pickup (L79-97)"
+    ],
+    "writes": [
+     "result() 只寫傳入的 Label.text (L44-52)"
+    ]
+   },
+   "nodes": [],
+   "sections": [
+    "L3-7 文字表 COLORS／TINTS／POSES／BUFFS／REASONS",
+    "L9-31 reason／cost／payment",
+    "L33-52 fighter／fighter_name／result",
+    "L54-75 details",
+    "L77-98 delivery"
+   ],
+   "notes": [
+    "COLORS 與 TINTS 同時被 hand_resources 使用；TINTS 值為不帶 # 的十六進位字串",
+    "details 內嵌物種特性表（wolf/deer/elephant/bear/bull）L71，數字讀自 f 與 engine.balance",
+    "result() 直接把「重試會保留起手牌與入場位置。」附加到文字 L52",
+    "是 UI 層唯一以 Label 為參數寫 UI 的文字檔（result）"
+   ]
+  },
+  {
+   "path": "src/Godot/arena_view.gd",
+   "lines": 328,
+   "bytes": 12390,
+   "class_name": "(無)",
+   "extends": "Control",
+   "role": "圓場主視圖（Control）：建整個場景樹與 HUD、持有核心 engine 與 state、驅動 _process 模擬、組裝輸入／布局／戰前面板，並在 refresh() 把狀態渲染成文字與進度條。",
+   "functions": [
+    {
+     "name": "_exit_tree",
+     "line": 49,
+     "static": false,
+     "what": "呼叫 controls.release()",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_ready",
+     "line": 53,
+     "static": false,
+     "what": "建 engine、Page／Stage／Field／Hand／Sidebar 節點樹、接訊號、install_round、建 controls／layout_host／match_setup",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_layout",
+     "line": 130,
+     "static": false,
+     "what": "依寬度設 small 並 refresh",
+     "private": true
+    },
+    {
+     "name": "start_round",
+     "line": 134,
+     "static": false,
+     "what": "以 seed 建新核心狀態、套支持者與速度、install_round、match_setup.use_solo"
+    },
+    {
+     "name": "install_round",
+     "line": 142,
+     "static": false,
+     "what": "設 state、重建鬥士名單按鈕、bind 手牌"
+    },
+    {
+     "name": "pregame_open",
+     "line": 155,
+     "static": false,
+     "what": "戰前面板是否可見"
+    },
+    {
+     "name": "open_pregame",
+     "line": 158,
+     "static": false,
+     "what": "開戰前面板"
+    },
+    {
+     "name": "_edit_seed",
+     "line": 161,
+     "static": false,
+     "what": "開戰前面板並聚焦 seed",
+     "private": true
+    },
+    {
+     "name": "reset_round",
+     "line": 166,
+     "static": false,
+     "what": "重試或換下一個 seed 並開戰前面板"
+    },
+    {
+     "name": "_start_pressed",
+     "line": 174,
+     "static": false,
+     "what": "開始鈕處理（避免與 button_down 重複觸發）",
+     "private": true
+    },
+    {
+     "name": "toggle_battle",
+     "line": 181,
+     "static": false,
+     "what": "依 status 開戰前面板／重置／暫停繼續"
+    },
+    {
+     "name": "begin_round",
+     "line": 193,
+     "static": false,
+     "what": "ready 時開始"
+    },
+    {
+     "name": "_toggle_active_round",
+     "line": 197,
+     "static": false,
+     "what": "engine.toggle_arena 並更新文字",
+     "private": true
+    },
+    {
+     "name": "set_speed",
+     "line": 202,
+     "static": false,
+     "what": "寫 state.speed"
+    },
+    {
+     "name": "pause_on_focus_loss",
+     "line": 206,
+     "static": false,
+     "what": "失焦暫停（並改 pendingDeliberation.resumeOnChoice）"
+    },
+    {
+     "name": "open_details",
+     "line": 215,
+     "static": false,
+     "what": "展開名冊與詳情區段並聚焦"
+    },
+    {
+     "name": "support_selected",
+     "line": 226,
+     "static": false,
+     "what": "ready 時以選中鬥士開戰前面板"
+    },
+    {
+     "name": "select_fighter",
+     "line": 230,
+     "static": false,
+     "what": "更新 selected_id"
+    },
+    {
+     "name": "inspect_target",
+     "line": 234,
+     "static": false,
+     "what": "field.targeted 回呼"
+    },
+    {
+     "name": "aim_at",
+     "line": 237,
+     "static": false,
+     "what": "field.cast_requested 回呼：呼叫 hand.play"
+    },
+    {
+     "name": "drop_card",
+     "line": 245,
+     "static": false,
+     "what": "（空）拖放不隱含確認"
+    },
+    {
+     "name": "_input",
+     "line": 249,
+     "static": false,
+     "what": "轉 controls.capture",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_unhandled_input",
+     "line": 253,
+     "static": false,
+     "what": "轉 controls.handle",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_process",
+     "line": 257,
+     "static": false,
+     "what": "running 時 engine.advance_arena 並每 0.1 秒 refresh",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_field_card",
+     "line": 273,
+     "static": false,
+     "what": "回傳給 field 的目前選牌",
+     "private": true
+    },
+    {
+     "name": "refresh",
+     "line": 279,
+     "static": false,
+     "what": "把 state 渲染到 Clock／支持者／名冊／詳情／戰報／結算／手牌／field"
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L71: field.targeted.connect(inspect_target)",
+    "L72: field.cast_requested.connect(aim_at)",
+    "L73: field.card_dropped.connect(drop_card)",
+    "L77: toggle.button_down.connect(func(): status_before_press = state.status)",
+    "L90: hand.feedback.connect(func(message): feedback.text = message)",
+    "L91: hand.changed.connect(refresh)",
+    "L92: hand.cast_committed.connect(field.notice_cast)",
+    "L93: hand.confirm_requested.connect(func(): field.confirm_saved_target())",
+    "L109: resized.connect(_layout)",
+    "L117: layout_host.editing_changed.connect(controls.on_layout_editing)",
+    "L118: layout_host.message.connect(func(message): feedback.text = message)",
+    "L119: controls.settings.ui_scale_requested.connect(layout_host.set_ui_scale)",
+    "L120: controls.settings.layout_reset_requested.connect(layout_host.reset_layout)",
+    "L121: layout_host.ui_scale_changed.connect(controls.settings.set_layout_scale)"
+   ],
+   "constants": [
+    "const UI (L3)",
+    "const TEXT (L4)",
+    "const EngineScript (L5)",
+    "const Field (L6)",
+    "const Hand (L7)",
+    "const MatchSetup (L8)",
+    "const PregamePanel (L9)",
+    "const OpponentPanel (L10)",
+    "const BALANCE_PATH (L11) = \"res://src/arena/data/arena-balance.json\""
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const UI = preload(\"res://src/Godot/widgets.gd\")",
+     "L4: const TEXT = preload(\"res://src/Godot/arena_text.gd\")",
+     "L5: const EngineScript = preload(\"res://src/Core/arena_engine.gd\")",
+     "L6: const Field = preload(\"res://src/Godot/Field/arena_field.gd\")",
+     "L7: const Hand = preload(\"res://src/Godot/arena_hand.gd\")",
+     "L8: const MatchSetup = preload(\"res://src/Godot/Pregame/arena_match_setup.gd\")",
+     "L9: const PregamePanel = preload(\"res://src/Godot/Pregame/pregame_panel.gd\")",
+     "L10: const OpponentPanel = preload(\"res://src/Godot/Pregame/opponent_panel.gd\")",
+     "L16: var panels = preload(\"res://src/Godot/compact_panels.gd\").new()",
+     "L74: preload(\"res://src/Godot/arena_controls.gd\").build_result(self,field_wrap)",
+     "L111: controls = preload(\"res://src/Godot/arena_controls.gd\").new()",
+     "L113: layout_host = preload(\"res://src/Godot/Layout/arena_layout.gd\").new()"
+    ],
+    "core_or_classic_calls": [
+     "EngineScript.new(FileAccess.get_file_as_string(BALANCE_PATH)) (L55) → src/Core/arena_engine.gd",
+     "engine.create_arena (L110,135 → arena_engine.gd:11)",
+     "engine.toggle_arena (L198,212 → arena_engine.gd:47)",
+     "engine.advance_arena (L261 → arena_engine.gd:51)",
+     "engine.is_resolving_arena (L285 → arena_shared.gd:115)"
+    ]
+   },
+   "used_by": [
+    "src/Godot/main.gd:4 (Arena.new at L33)",
+    "tests/GodotUI/layout_cases.gd:4",
+    "src/Godot/Layout/arena_layout.gd 以 view.get(\"field\"/\"hand\"/\"support_name\"/\"detail\"/\"feedback\"/\"recent\"/\"roster\"/\"support_hp\"/\"logs\"/\"opponent_panel\"/\"toggle\"/\"speed_box\"/\"clock_label\") 與 get_node_or_null(\"Page\") 讀其成員 (L48,66-84,102-107)",
+    "src/Godot/arena_controls.gd 讀寫 view.field/hand/state/feedback/layout_host/result_*／呼叫 view.refresh/set_speed/toggle_battle/reset_round/pregame_open",
+    "src/Godot/Pregame/arena_match_setup.gd 讀寫 view.state/engine/round_number/toggle/field/layout_host，呼叫 install_round/begin_round/refresh"
+   ],
+   "core_state_access": {
+    "reads": [
+     "state.supportedId (L144,290,313)",
+     "state.seed (L159,167,228)",
+     "state.fighters (L151,172,282,287,301-303)",
+     "state.status (L77,175-211,227,260,262,275,283,297)",
+     "state.pendingDeliberation (L184,209,240,275,298,326)",
+     "state.time (L287)",
+     "state.speed (L300)",
+     "state.supportKillRewardStones (L292)",
+     "state.logs (L316,318)",
+     "state.get(...)"
+    ],
+    "writes": [
+     "solo.supportedId = supported (L137，solo 為 engine.create_arena 回傳字典)",
+     "solo.speed = speed (L138)",
+     "state = ready_state (L143，換掉整個參考)",
+     "state.speed = speed (L203)",
+     "state.pendingDeliberation.resumeOnChoice = false (L210)"
+    ],
+    "via_engine_mutation": [
+     "engine.toggle_arena(state) L198,L212",
+     "engine.advance_arena(state, …) L261"
+    ]
+   },
+   "nodes": [
+    "L55: engine = EngineScript.new(FileAccess.get_file_as_string(BALANCE_PATH))",
+    "L56: var page = UI.add(self,VBoxContainer.new(),\"Page\")",
+    "L58: workspace = UI.add(page,BoxContainer.new(),\"Workspace\")",
+    "L59: stage = UI.add(workspace,VBoxContainer.new(),\"Stage\")",
+    "L62: clock_label = UI.label(stage,\"Clock\")",
+    "L63: var summary = UI.add(stage,HBoxContainer.new(),\"SupportSummary\")",
+    "L64: support_name = UI.label(summary,\"SupportName\")",
+    "L65: change_support = UI.button(summary,\"ChangeSupport\",\"更換\",open_pregame)",
+    "L66: support_hp = UI.add(stage,ProgressBar.new(),\"SupportHealth\")",
+    "L69: var field_wrap = UI.add(stage,PanelContainer.new(),\"FieldPanel\")",
+    "L70: field = UI.add(field_wrap,Field.new(),\"ArenaField\")",
+    "L75: var commands = UI.add(stage,HFlowContainer.new(),\"Controls\")",
+    "L76: toggle = UI.button(commands,\"Start\",\"開始混戰\",_start_pressed)",
+    "L78: UI.button(commands,\"Reset\",\"重開\",reset_round.bind(false))",
+    "L79: UI.button(commands,\"LoadSeed\",\"設定 seed\",_edit_seed)",
+    "L80: speed_box = UI.add(stage,HFlowContainer.new(),\"Speeds\")",
+    "L82: var b = UI.button(speed_box,\"Speed\"+str(speed).replace(\".\",\"_\"),\"%s×\"%speed,set_speed.bind(speed))",
+    "L85: recent = UI.label(stage,\"Delivery\")",
+    "L86: var hand_panel = UI.add(stage,PanelContainer.new(),\"HandPanel\")",
+    "L87: var hand_layout = UI.add(hand_panel,VBoxContainer.new(),\"Layout\")",
+    "L88: feedback = UI.label(hand_layout,\"Feedback\")",
+    "L89: hand = UI.add(hand_layout,Hand.new(),\"Hand\")",
+    "L94: sidebar = UI.add(workspace,VBoxContainer.new(),\"Sidebar\")",
+    "L96: roster = UI.add(sidebar,HFlowContainer.new(),\"Roster\")",
+    "L98: var inspector = UI.add(sidebar,VBoxContainer.new(),\"Inspector\")",
+    "L99: detail = UI.label(inspector,\"FighterDetail\")",
+    "L100: fighter_hp = UI.meter(inspector,\"FighterHealth\",Color(\"#8bc795\"))",
+    "L101: fighter_stamina = UI.meter(inspector,\"FighterStamina\",Color(\"#e4c77d\"))",
+    "L102: support = UI.button(inspector,\"Support\",\"支持這位鬥士\",support_selected)",
+    "L104: logs = UI.label(sidebar,\"BattleLog\")",
+    "L106: opponent_panel = OpponentPanel.new()",
+    "L107: UI.add(sidebar,opponent_panel,\"OpponentDetails\")",
+    "L114: add_child(layout_host)",
+    "L123: match_setup = MatchSetup.new()",
+    "L124: add_child(match_setup)",
+    "L152: UI.button(roster,\"Fighter_\"+f.id,f.name,select_fighter.bind(f.id))",
+    "L222: var button = roster.get_node_or_null(\"Fighter_\"+selected_id)"
+   ],
+   "sections": [
+    "L1-47 preload、常數 BALANCE_PATH、成員（約 35 個 UI 節點參考與 controls/layout_host/pregame/match_setup/opponent_panel）",
+    "L49-51 _exit_tree",
+    "L53-128 _ready：L54-55 engine；L56-93 Stage（Clock／SupportSummary／FieldPanel／Controls／Speeds／Delivery／HandPanel）；L94-109 Sidebar（Roster／Inspector／BattleLog／OpponentDetails）；L110-128 install_round 與 controls／layout_host／match_setup 接線",
+    "L130-153 _layout／start_round／install_round",
+    "L155-232 戰前面板與開戰／暫停／速度／失焦／詳情",
+    "L234-255 field 回呼與輸入轉送",
+    "L257-277 _process 與 _field_card",
+    "L279-328 refresh"
+   ],
+   "notes": [
+    "L11 BALANCE_PATH = res://src/arena/data/arena-balance.json，以 FileAccess 讀 JSON 文字交給 EngineScript.new（核心自己解析）",
+    "L54 get_viewport().gui_embed_subwindows = true",
+    "L17 `var small` 於 L131 賦值，src/Godot 內無其他讀取（git grep \\bsmall\\b）",
+    "L16 panels = compact_panels.new()，register 三區段 (L97,103,105)",
+    "L110 install_round(engine.create_arena(73021)) 硬編 seed",
+    "L71-73,90-93,109,117-121 連接 field／hand／layout_host／controls.settings 的 signal（見 connects）",
+    "L111-116 controls 與 layout_host 以 preload(...).new() 於 _ready 內建",
+    "L125 pregame = match_setup.install(self)；L128 open_initial.call_deferred",
+    "round_number（L15）由 arena_match_setup L95 遞增",
+    "arena_view 是 state 唯一持有者：hand.bind(engine,state)、field.present(engine,state,…)、opponent_panel.present(state)、match_setup 以 _view.state 讀取",
+    "未使用 := 推斷"
+   ]
+  },
+  {
+   "path": "src/Godot/card_art.gd",
+   "lines": 32,
+   "bytes": 2207,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "手牌圖示：把 18 個卡牌 id 的 SVG path 以 Image.load_svg_from_string 光柵化並快取為 Texture2D。",
+   "functions": [
+    {
+     "name": "icon",
+     "line": 25,
+     "static": true,
+     "what": "依 id 與顏色字串回傳（首次建立並快取在靜態 icons 的）ImageTexture"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const PATHS (L3-22)",
+    "static var icons (L23) = {}"
+   ],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/hand_cards.gd:4 (CardArt.icon at L28)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [],
+   "sections": [
+    "L3-22 PATHS 表（18 個 id 的 SVG path 字串）",
+    "L23-32 靜態 icons 快取與 icon()"
+   ],
+   "notes": [
+    "靜態可變全域 `static var icons` L23（快取鍵只用 id，不含 color；color 只在首次建立時使用）",
+    "ids 與核心卡牌 id 對應（sword…deliberate），由 hand_cards L28 傳 data.id／data.color",
+    "若 id 不在 PATHS，path 為空字串仍嘗試 load_svg"
+   ]
+  },
+  {
+   "path": "src/Godot/card_button.gd",
+   "lines": 33,
+   "bytes": 822,
+   "class_name": "(無)",
+   "extends": "Button",
+   "role": "可拖曳的手牌按鈕：發出 drag_started／drag_cancelled／drag_finished。",
+   "functions": [
+    {
+     "name": "_ready",
+     "line": 11,
+     "static": false,
+     "what": "mouse_filter = PASS",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_input",
+     "line": 14,
+     "static": false,
+     "what": "追蹤 InputEventScreenTouch 的按下狀態",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_get_drag_data",
+     "line": 18,
+     "static": false,
+     "what": "條件允許時開始拖曳、發訊號、建 Label 預覽、回傳 hand_id",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_notification",
+     "line": 28,
+     "static": false,
+     "what": "DRAG_END 時發 drag_cancelled（若未成功）與 drag_finished",
+     "private": true,
+     "godot_callback": true
+    }
+   ],
+   "signals": [
+    "L3: drag_started(hand_id: int)",
+    "L4: drag_cancelled",
+    "L5: drag_finished"
+   ],
+   "connects": [],
+   "constants": [],
+   "depends_on": {
+    "preload_load": [],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/hand_cards.gd:3 (CardButton.new at L17)"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [
+    "L23: var preview = Label.new()"
+   ],
+   "sections": [
+    "L3-9 signals 與欄位",
+    "L11-33 輸入與拖曳回呼"
+   ],
+   "notes": [
+    "hand_cards L23 一律設 draggable = false；git grep drag_started|drag_cancelled|drag_finished -- src tests 只命中本檔（無 connect）",
+    "拖曳回傳 hand_id（int）作為 drag data"
+   ]
+  },
+  {
+   "path": "src/Godot/compact_panels.gd",
+   "lines": 41,
+   "bytes": 1278,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "窄螢幕時各區段可折疊：註冊切換鈕、記錄開合與摘要。",
+   "functions": [
+    {
+     "name": "register",
+     "line": 7,
+     "static": false,
+     "what": "建切換鈕、搬到內容之前、登記區段"
+    },
+    {
+     "name": "set_compact",
+     "line": 14,
+     "static": false,
+     "what": "切換窄版模式並重套用"
+    },
+    {
+     "name": "flip",
+     "line": 21,
+     "static": false,
+     "what": "切換單一區段開合"
+    },
+    {
+     "name": "show_section",
+     "line": 25,
+     "static": false,
+     "what": "強制展開"
+    },
+    {
+     "name": "set_summary",
+     "line": 29,
+     "static": false,
+     "what": "設定折疊時顯示的摘要"
+    },
+    {
+     "name": "apply",
+     "line": 34,
+     "static": false,
+     "what": "依 compact/open 設定切換鈕文字與內容可見性"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const UI (L3)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const UI = preload(\"res://src/Godot/widgets.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/arena_hand.gd:40 (preload(...).new())",
+    "src/Godot/arena_view.gd:16"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [
+    "L8: var toggle = UI.button(parent,id+\"Toggle\",title,flip.bind(id))"
+   ],
+   "sections": [
+    "L1-12 欄位與 register",
+    "L14-41 set_compact／flip／show_section／set_summary／apply"
+   ],
+   "notes": [
+    "sections 是 Dictionary id -> {open,toggle,contents,title,summary}",
+    "git grep -n set_compact -- src tests 僅命中本檔定義（L14），無呼叫者；`compact` 只在 arena_hand L239 與 hand_cards L38 被讀，預設 false"
+   ]
+  },
+  {
+   "path": "src/Godot/hand_cards.gd",
+   "lines": 60,
+   "bytes": 2623,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "手牌分頁渲染（static）：建立／重用／移除卡牌按鈕與空格佔位按鈕。",
+   "functions": [
+    {
+     "name": "show_page",
+     "line": 8,
+     "static": true,
+     "what": "依目前頁卡牌 instance 同步 row 內按鈕（建、排序、文字、圖示、tooltip、無障礙名）並補空格"
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L20: button.pressed.connect(hand.select_card.bind(instance.id))"
+   ],
+   "constants": [
+    "const CardButton (L3)",
+    "const CardArt (L4)",
+    "const Text (L5)",
+    "const UI (L6)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const CardButton = preload(\"res://src/Godot/card_button.gd\")",
+     "L4: const CardArt = preload(\"res://src/Godot/card_art.gd\")",
+     "L5: const Text = preload(\"res://src/Godot/arena_text.gd\")",
+     "L6: const UI = preload(\"res://src/Godot/widgets.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "hand.engine.cards[instance.cardId] (L13)",
+     "hand.engine.find_payment(hand.state, data.cost) (L34) → arena_items.gd:95"
+    ]
+   },
+   "used_by": [
+    "src/Godot/arena_hand.gd:4,247 (HandCards.show_page)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "hand.engine.cards[cardId] 的 description/id/color/name/subtitle/cost (L13,27-37)",
+     "instance.id/cardId (L12-14)",
+     "hand.selected / hand.panels.compact (L26,38)"
+    ],
+    "writes": [
+     "無對核心字典寫入；寫的是按鈕節點屬性（text、icon、modulate…）"
+    ]
+   },
+   "nodes": [
+    "L15: var button = row.get_node_or_null(name_id)",
+    "L17: button = CardButton.new()",
+    "L19: UI.add(row, button, name_id)",
+    "L49: var placeholder: Button = row.get_node_or_null(name_id)",
+    "L51: placeholder = Button.new()",
+    "L57: row.add_child(placeholder, false, Node.INTERNAL_MODE_BACK)"
+   ],
+   "sections": [
+    "L8-40 建／更新每張卡牌按鈕",
+    "L42-45 移除多餘按鈕",
+    "L47-60 EmptySlot 佔位按鈕"
+   ],
+   "notes": [
+    "函式吃整個 Hand 物件（無型別參數 `hand`），直接讀其 cards_row／engine／state／selected／panels／select_card",
+    "按鈕 name = \"Card%d\" % instance.id；佔位 name = EmptySlotN，以 Node.INTERNAL_MODE_BACK 加入 (L57)",
+    "L38-39 依 hand.panels.compact 換成精簡文字",
+    "L28 以 `data.id`、`data.color` 取卡圖"
+   ]
+  },
+  {
+   "path": "src/Godot/hand_resources.gd",
+   "lines": 33,
+   "bytes": 1188,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "魔法石列渲染（static）：同步石頭按鈕、選取與鎖定狀態、顏色統計摘要。",
+   "functions": [
+    {
+     "name": "show_stones",
+     "line": 6,
+     "static": true,
+     "what": "依持有石頭建／更新 Stone%d 按鈕，移除已消失者，更新摘要 Label"
+    }
+   ],
+   "signals": [],
+   "connects": [],
+   "constants": [
+    "const UI (L3)",
+    "const Text (L4)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const UI = preload(\"res://src/Godot/widgets.gd\")",
+     "L4: const Text = preload(\"res://src/Godot/arena_text.gd\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/arena_hand.gd:5,256 (HandResources.show_stones)"
+   ],
+   "core_state_access": {
+    "reads": [
+     "stone.color／stone.id（來自 state.stones，由 arena_hand L256 傳入）(L10-22)"
+    ],
+    "writes": []
+   },
+   "nodes": [
+    "L14: var button: Button = row.get_node_or_null(name_id)",
+    "L16: button = UI.button(row, name_id, \"\", toggle.bind(stone.id))"
+   ],
+   "sections": [
+    "L6-22 同步石頭按鈕",
+    "L24-27 移除過期按鈕",
+    "L29-33 顏色統計摘要"
+   ],
+   "notes": [
+    "按鈕 meta `stone_id` (L17) 作為過期判斷依據；L25 對每個子節點取 get_meta(\"stone_id\") 無預設值",
+    "顏色名與色票取自 arena_text 的 COLORS／TINTS"
+   ]
+  },
+  {
+   "path": "src/Godot/main.gd",
+   "lines": 64,
+   "bytes": 2135,
+   "class_name": "(無)",
+   "extends": "MarginContainer",
+   "role": "場景根節點：套 theme、建標題列與模式切換鈕，掛載圓場（arena_view）或經典棋盤（classic_view）。",
+   "functions": [
+    {
+     "name": "_ready",
+     "line": 12,
+     "static": false,
+     "what": "套 theme、建 Workspace／Header／Title／ModeSwitch，依 --classic 啟動參數選模式",
+     "private": true,
+     "godot_callback": true
+    },
+    {
+     "name": "_switch",
+     "line": 22,
+     "static": false,
+     "what": "切換按鈕回呼",
+     "private": true
+    },
+    {
+     "name": "show_mode",
+     "line": 25,
+     "static": false,
+     "what": "設定 mode，arena 直接 new 並 add_child，classic 走 _mount_classic"
+    },
+    {
+     "name": "_remove_content",
+     "line": 40,
+     "static": false,
+     "what": "移除並 queue_free 目前內容節點",
+     "private": true
+    },
+    {
+     "name": "_mount_classic",
+     "line": 45,
+     "static": false,
+     "what": "建 ScrollContainer 與 Classic view，configure 後接 mode_requested，掛入 body",
+     "private": true
+    },
+    {
+     "name": "_notification",
+     "line": 61,
+     "static": false,
+     "what": "應用程式失焦時呼叫 view.pause_on_focus_loss（若有）",
+     "private": true,
+     "godot_callback": true
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L56: view.mode_requested.connect(_mount_classic)"
+   ],
+   "constants": [
+    "const UI (L3)",
+    "const Arena (L4)",
+    "const Classic (L5)"
+   ],
+   "depends_on": {
+    "preload_load": [
+     "L3: const UI = preload(\"res://src/Godot/widgets.gd\")",
+     "L4: const Arena = preload(\"res://src/Godot/arena_view.gd\")",
+     "L5: const Classic = preload(\"res://src/Godot/Classic/classic_view.gd\")"
+    ],
+    "core_or_classic_calls": [
+     "不直接引用 src/Core；Classic 經 classic_view（內部引用 src/Classic）"
+    ]
+   },
+   "used_by": [
+    "scenes/main.tscn:3 (ext_resource Script)",
+    "project.godot:14 run/main_scene = scenes/main.tscn",
+    "tests/GodotUI/run.gd:56 / pregame_cases.gd:40 / packed.gd:15 以 load(\"res://scenes/main.tscn\") 啟動整個場景",
+    "export_presets.cfg:8,23 include_filter 含 `src/Godot/*.gd`（無證據顯示 `*` 是否涵蓋子資料夾）"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": [],
+    "note": "不碰核心狀態；用 view.has_method(\"pause_on_focus_loss\") 鴨子型別呼叫 (L63)"
+   },
+   "nodes": [
+    "L14: body = UI.add(self, VBoxContainer.new(), \"Workspace\")",
+    "L15: var header = UI.add(body, HBoxContainer.new(), \"Header\")",
+    "L16: var title = UI.label(header, \"Title\", \"♜  詐賭競技場\")",
+    "L19: switch_button = UI.button(header, \"ModeSwitch\", \"\", _switch)",
+    "L33: view = Arena.new()",
+    "L37: body.add_child(content)",
+    "L47: var scroll = ScrollContainer.new()",
+    "L53: view = Classic.new()",
+    "L57: scroll.add_child(view)",
+    "L58: body.add_child(scroll)"
+   ],
+   "sections": [
+    "L1-10 preload 與成員",
+    "L12-20 _ready 建標題列",
+    "L22-43 模式切換與移除內容",
+    "L45-59 掛載經典棋盤",
+    "L61-64 失焦回呼"
+   ],
+   "notes": [
+    "全部成員 `var mode = \"\"`、`var view` 無型別；L20 讀 OS.get_cmdline_user_args() 的 --classic",
+    "L30 經典模式固定 seed 73021、speed 1.0、mode \"duel\"",
+    "L56 mode_requested 接到 _mount_classic（由 classic_view L174 發出）"
+   ]
+  },
+  {
+   "path": "src/Godot/widgets.gd",
+   "lines": 56,
+   "bytes": 1840,
+   "class_name": "(無)",
+   "extends": "RefCounted",
+   "role": "共用 UI 工廠與 theme（static 函式集）：add／button／label／box／theme／meter。",
+   "functions": [
+    {
+     "name": "add",
+     "line": 3,
+     "static": true,
+     "what": "設 name 並 add_child"
+    },
+    {
+     "name": "button",
+     "line": 8,
+     "static": true,
+     "what": "建 Button 並接 pressed 到 action"
+    },
+    {
+     "name": "label",
+     "line": 16,
+     "static": true,
+     "what": "建自動換行 Label"
+    },
+    {
+     "name": "box",
+     "line": 24,
+     "static": true,
+     "what": "建 StyleBoxFlat（顏色、邊框、圓角、邊距）"
+    },
+    {
+     "name": "theme",
+     "line": 36,
+     "static": true,
+     "what": "建共用 Theme，預載字型與 Button／PanelContainer／Label 樣式"
+    },
+    {
+     "name": "meter",
+     "line": 48,
+     "static": true,
+     "what": "建無百分比 ProgressBar 並設填色"
+    }
+   ],
+   "signals": [],
+   "connects": [
+    "L13: b.pressed.connect(action)"
+   ],
+   "constants": [],
+   "depends_on": {
+    "preload_load": [
+     "L38: t.default_font = preload(\"res://assets/fonts/arena-sans-tc.ttf\")"
+    ],
+    "core_or_classic_calls": []
+   },
+   "used_by": [
+    "src/Godot/main.gd:3",
+    "arena_view.gd:3",
+    "arena_hand.gd:3",
+    "arena_controls.gd:3",
+    "compact_panels.gd:3",
+    "hand_cards.gd:6",
+    "hand_resources.gd:3",
+    "Input/settings_panel.gd:7",
+    "Layout/arena_layout.gd:8",
+    "Layout/layout_panel.gd:4",
+    "Pregame/pregame_panel.gd:6",
+    "（均為 `preload(\"res://src/Godot/widgets.gd\")`；tests/ 無直接引用）"
+   ],
+   "core_state_access": {
+    "reads": [],
+    "writes": []
+   },
+   "nodes": [
+    "L5: parent.add_child(control)",
+    "L9: var b = Button.new()",
+    "L17: var l = Label.new()",
+    "L49: var bar = ProgressBar.new()"
+   ],
+   "sections": [
+    "L3-6 add",
+    "L8-22 button／label",
+    "L24-46 box／theme（顏色表在 theme 內）",
+    "L48-56 meter"
+   ],
+   "notes": [
+    "theme() L38 preload 字型 res://assets/fonts/arena-sans-tc.ttf",
+    "theme 內硬編顏色 L40-45（#223532 等）",
+    "經 arena_view 等以 UI.* 使用，名稱慣例：name = id 字串（add 會設 name）",
+    "tools/subset-ui-font.py:18 以 rglob(\"*.gd\") 掃 src/Godot 全部字元供字型子集"
+   ]
+  }
+ ]
+}

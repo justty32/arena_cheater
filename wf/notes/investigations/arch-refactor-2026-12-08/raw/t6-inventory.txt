@@ -1,0 +1,37 @@
+$ git ls-files | sed "s|/[^/]*$||" | sort | uniq -c | sort -rn | head -12
+     51 tests/GodotCore
+     46 addons/godot_mcp/native_mcp
+     34 tests/simulation
+     25 src/Core
+     23 wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics
+     22 src/Godot
+     21 tests/GodotUI
+     18 src/Godot/Field
+     17 src/arena/ui
+     16 wf/org/dev/assets/v3-sandbox-2026-11-25
+     16 wf/org/dev/assets/pd10-2026-11-25
+     16 addons/godot_mcp/tools
+
+$ git ls-tree -r -l HEAD -- wf docs | sort -k4 -rn | head -8   (bytes=$4, path=$5)
+922680 wf/org/dev/assets/pd10-redraw-v1-2026-11-25/comparison-summary.json
+643082 wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/spells300-results.json
+418043 wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/long-results.json
+417105 wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/diagnostic-results.json
+416398 wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/weapon-results.json
+415710 docs/design-sources/game-screen-v2-2026-11-17.pdf
+408497 "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-1440px-\347\224\237\345\221\275\347\262\276\345\272\246\343\200\201\344\270\215\346\217\233\350\241\214\350\210\207\350\261\241\345\212\240\345\200\274\346\226\207\346\241\210\357\274\210\345\267\245\347\250\213fixture\357\274\211-chromium/v3-1440-hp-trait.png"
+391245 wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/hp10-results.json
+
+$ git ls-tree -r -l HEAD -- wf docs | awk "\$4<1024{print \$5}" | sed "s|/[^/]*$||" | sort | uniq -c | sort -rn | head -12
+      8 wf/aos/defs/review
+      8 wf/aos/defs/qa-triage
+      8 wf/aos/defs/kb
+      8 wf/aos/defs/integration
+      8 wf/aos/defs/design
+      7 wf/aos/defs/qa
+      7 wf/aos/defs/dev-items
+      7 wf/aos/defs/dev
+      4 wf/org/dev/assets/pd10-redraw-v1-2026-11-25
+      3 wf/org/dev/assets/pd10-2026-11-25
+      3 wf/aos/tools/arena_e2e
+      3 docs/design-sources

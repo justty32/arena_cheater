@@ -1,0 +1,6097 @@
+{
+"contract": "wf-table/1",
+"source": "files-inventory.md",
+"extracted": "2026-12-08",
+"columns": [
+"path",
+"bytes",
+"lines",
+"kind",
+"area"
+],
+"rows": [
+{
+"path": ".agents/skills/LICENSE.gamedev-skills",
+"bytes": "11395",
+"lines": "201",
+"kind": "other",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/NOTICE.gamedev-skills",
+"bytes": "883",
+"lines": "15",
+"kind": "other",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/README.md",
+"bytes": "1693",
+"lines": "17",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/game-ui-ux/SKILL.md",
+"bytes": "10287",
+"lines": "187",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/game-ui-ux/references/layout-and-flow.md",
+"bytes": "7677",
+"lines": "158",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-animation/SKILL.md",
+"bytes": "7844",
+"lines": "148",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-animation/assets/test_animation_states.gd",
+"bytes": "2328",
+"lines": "56",
+"kind": "gdscript",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-animation/references/animation-tree-and-tween.md",
+"bytes": "5122",
+"lines": "104",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/.gitignore",
+"bytes": "337",
+"lines": "26",
+"kind": "config",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/README.md",
+"bytes": "4818",
+"lines": "136",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/SKILL.md",
+"bytes": "3931",
+"lines": "53",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/agents/openai.yaml",
+"bytes": "334",
+"lines": "7",
+"kind": "config",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references/advanced-risks.md",
+"bytes": "1948",
+"lines": "25",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references/asset-pipeline.md",
+"bytes": "1867",
+"lines": "28",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references/game-design.md",
+"bytes": "3195",
+"lines": "42",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references/godot-implementation.md",
+"bytes": "2774",
+"lines": "38",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references/production-loop.md",
+"bytes": "2747",
+"lines": "47",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references/quality-gates.md",
+"bytes": "2891",
+"lines": "47",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/scripts/check-godot-env.ps1",
+"bytes": "4057",
+"lines": "90",
+"kind": "tool",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/scripts/setup-godot-mcp.ps1",
+"bytes": "5671",
+"lines": "121",
+"kind": "tool",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/scripts/start-godot-project.ps1",
+"bytes": "5435",
+"lines": "194",
+"kind": "tool",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/scripts/validate-godot-project.ps1",
+"bytes": "8936",
+"lines": "148",
+"kind": "tool",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/tests/smoke.ps1",
+"bytes": "12028",
+"lines": "196",
+"kind": "tool",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-gdscript-headless-testing/SKILL.md",
+"bytes": "8010",
+"lines": "175",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-gdscript/SKILL.md",
+"bytes": "7378",
+"lines": "146",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-gdscript/assets/check_scripts_compile.gd",
+"bytes": "1635",
+"lines": "40",
+"kind": "gdscript",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-gdscript/references/annotations-and-typing.md",
+"bytes": "4343",
+"lines": "93",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-nodes-scenes/SKILL.md",
+"bytes": "8998",
+"lines": "180",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-nodes-scenes/references/tree-and-instancing.md",
+"bytes": "3079",
+"lines": "80",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-nodes-scenes/scripts/check_godot_project.py",
+"bytes": "55388",
+"lines": "1273",
+"kind": "tool",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-resources/SKILL.md",
+"bytes": "7820",
+"lines": "170",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-resources/references/resource-patterns.md",
+"bytes": "3803",
+"lines": "84",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-signals-groups/SKILL.md",
+"bytes": "8420",
+"lines": "188",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-signals-groups/references/signal-patterns.md",
+"bytes": "5250",
+"lines": "130",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-ui-control/SKILL.md",
+"bytes": "9567",
+"lines": "198",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/godot-ui-control/references/layout-and-theming.md",
+"bytes": "5244",
+"lines": "126",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/input-systems/SKILL.md",
+"bytes": "13781",
+"lines": "261",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".agents/skills/input-systems/references/buffering-and-accessibility.md",
+"bytes": "4065",
+"lines": "70",
+"kind": "doc",
+"area": "agent-skill:.agents"
+},
+{
+"path": ".codex/config.toml",
+"bytes": "142",
+"lines": "5",
+"kind": "config",
+"area": ".codex"
+},
+{
+"path": ".gitattributes",
+"bytes": "63",
+"lines": "4",
+"kind": "config",
+"area": "root"
+},
+{
+"path": ".github/workflows/pages.yml",
+"bytes": "4516",
+"lines": "111",
+"kind": "config",
+"area": ".github"
+},
+{
+"path": ".gitignore",
+"bytes": "546",
+"lines": "38",
+"kind": "config",
+"area": "root"
+},
+{
+"path": "AGENTS.md",
+"bytes": "2003",
+"lines": "23",
+"kind": "doc",
+"area": "root"
+},
+{
+"path": "CLAUDE.md",
+"bytes": "275",
+"lines": "3",
+"kind": "doc",
+"area": "root"
+},
+{
+"path": "PROJECT.md",
+"bytes": "12497",
+"lines": "133",
+"kind": "doc",
+"area": "root"
+},
+{
+"path": "README.md",
+"bytes": "2012",
+"lines": "22",
+"kind": "doc",
+"area": "root"
+},
+{
+"path": "addons/godot_mcp/LICENSE",
+"bytes": "1067",
+"lines": "21",
+"kind": "other",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/LOCAL-CHANGES.md",
+"bytes": "1119",
+"lines": "15",
+"kind": "doc",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/README.md",
+"bytes": "16465",
+"lines": "395",
+"kind": "doc",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/README.zh.md",
+"bytes": "15628",
+"lines": "396",
+"kind": "doc",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/cli_release.json",
+"bytes": "709",
+"lines": "18",
+"kind": "data",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/icon.png",
+"bytes": "580",
+"lines": "",
+"kind": "binary",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/icon.png.import",
+"bytes": "933",
+"lines": "40",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/icon.svg",
+"bytes": "831",
+"lines": "16",
+"kind": "other",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/icon.svg.import",
+"bytes": "1030",
+"lines": "43",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/mcp_server_native.gd",
+"bytes": "33243",
+"lines": "1014",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/mcp_server_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/cli_api_handler.gd",
+"bytes": "7878",
+"lines": "176",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/cli_api_handler.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/cli_result_limiter.gd",
+"bytes": "4960",
+"lines": "136",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/cli_result_limiter.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/config_manager.gd",
+"bytes": "2128",
+"lines": "63",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/config_manager.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_auth_manager.gd",
+"bytes": "2913",
+"lines": "97",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_auth_manager.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_debugger_bridge.gd",
+"bytes": "34107",
+"lines": "910",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_debugger_bridge.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_http_server.gd",
+"bytes": "3650",
+"lines": "90",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_http_server.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_http_server_legacy.gd",
+"bytes": "23828",
+"lines": "709",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_http_server_legacy.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_resource_manager.gd",
+"bytes": "3471",
+"lines": "131",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_resource_manager.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_server_core.gd",
+"bytes": "5278",
+"lines": "124",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_server_core.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_server_core_legacy.gd",
+"bytes": "32666",
+"lines": "986",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_server_core_legacy.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_stdio_server.gd",
+"bytes": "5940",
+"lines": "207",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_stdio_server.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_tool_classifier.gd",
+"bytes": "16163",
+"lines": "233",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_tool_classifier.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_transport_base.gd",
+"bytes": "2657",
+"lines": "71",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_transport_base.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_types.gd",
+"bytes": "8577",
+"lines": "295",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/mcp_types.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/settings_manager.gd",
+"bytes": "902",
+"lines": "35",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/settings_manager.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_definition.gd",
+"bytes": "2957",
+"lines": "97",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_definition.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_execution_context.gd",
+"bytes": "344",
+"lines": "13",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_execution_context.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_execution_result.gd",
+"bytes": "1433",
+"lines": "52",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_execution_result.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_executor.gd",
+"bytes": "2958",
+"lines": "58",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_executor.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_policy.gd",
+"bytes": "1044",
+"lines": "33",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_policy.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_registry.gd",
+"bytes": "4167",
+"lines": "121",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_registry.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_state_manager.gd",
+"bytes": "1632",
+"lines": "49",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/tool_state_manager.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/translation_manager.gd",
+"bytes": "4049",
+"lines": "130",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/native_mcp/translation_manager.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/plugin.cfg",
+"bytes": "386",
+"lines": "14",
+"kind": "config",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/runtime/mcp_runtime_probe.gd",
+"bytes": "61611",
+"lines": "1510",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/runtime/mcp_runtime_probe.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/debug_tools_native.gd",
+"bytes": "163757",
+"lines": "3865",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/debug_tools_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/editor_tools_native.gd",
+"bytes": "49202",
+"lines": "1519",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/editor_tools_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/node_tools_native.gd",
+"bytes": "73857",
+"lines": "2189",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/node_tools_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/project_tools_native.gd",
+"bytes": "111379",
+"lines": "3174",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/project_tools_native.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/resource_tools_native.gd",
+"bytes": "9844",
+"lines": "338",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/resource_tools_native.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/scene_tools_native.gd",
+"bytes": "24641",
+"lines": "790",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/scene_tools_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/script_tools_native.gd",
+"bytes": "83987",
+"lines": "2426",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/script_tools_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/script_tools_native_backup.gd",
+"bytes": "97",
+"lines": "2",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/tools/script_tools_native_backup.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/translations/mcp_panel.csv",
+"bytes": "3591",
+"lines": "49",
+"kind": "data",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/translations/mcp_panel.csv.import",
+"bytes": "25",
+"lines": "3",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/translations/tool_descriptions.csv",
+"bytes": "23288",
+"lines": "156",
+"kind": "data",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/translations/tool_descriptions.csv.import",
+"bytes": "25",
+"lines": "3",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/translations/tool_descriptions.json",
+"bytes": "14783",
+"lines": "157",
+"kind": "data",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_cli_installer.gd",
+"bytes": "11902",
+"lines": "339",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_cli_installer.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_panel_native.gd",
+"bytes": "36165",
+"lines": "1027",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_panel_native.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_panel_native.tscn",
+"bytes": "368",
+"lines": "11",
+"kind": "scene",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_tool_group_item.gd",
+"bytes": "4156",
+"lines": "136",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_tool_group_item.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_tool_item.gd",
+"bytes": "1677",
+"lines": "58",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/ui/mcp_tool_item.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/node_utils.gd",
+"bytes": "1949",
+"lines": "82",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/node_utils.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/path_validator.gd",
+"bytes": "7072",
+"lines": "255",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/path_validator.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/resource_utils.gd",
+"bytes": "2448",
+"lines": "81",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/resource_utils.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/script_utils.gd",
+"bytes": "3112",
+"lines": "113",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/script_utils.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/vibe_coding_policy.gd",
+"bytes": "1244",
+"lines": "32",
+"kind": "gdscript",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "addons/godot_mcp/utils/vibe_coding_policy.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "third-party:addons/godot_mcp"
+},
+{
+"path": "assets/fonts/OFL.txt",
+"bytes": "4388",
+"lines": "93",
+"kind": "doc",
+"area": "assets"
+},
+{
+"path": "assets/fonts/README.md",
+"bytes": "796",
+"lines": "7",
+"kind": "doc",
+"area": "assets"
+},
+{
+"path": "assets/fonts/arena-sans-tc.ttf",
+"bytes": "178128",
+"lines": "",
+"kind": "binary",
+"area": "assets"
+},
+{
+"path": "assets/fonts/arena-sans-tc.ttf.import",
+"bytes": "777",
+"lines": "36",
+"kind": "resource",
+"area": "assets"
+},
+{
+"path": "docs/classic-prototype.md",
+"bytes": "5301",
+"lines": "51",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/combat-prototype.md",
+"bytes": "22496",
+"lines": "127",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/arena-edge-wizards-2026-12-08.txt",
+"bytes": "43",
+"lines": "1",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/cheating-arena-2026-11-11.txt",
+"bytes": "3663",
+"lines": "83",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/cheating-arena-v2-2026-11-17.txt",
+"bytes": "7025",
+"lines": "146",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/cheating-arena-v3-2026-11-23.txt",
+"bytes": "8226",
+"lines": "198",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/customizable-arena-ui-2026-12-08.txt",
+"bytes": "603",
+"lines": "7",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/game-screen-v2-2026-11-17.pdf",
+"bytes": "415710",
+"lines": "",
+"kind": "binary",
+"area": "docs"
+},
+{
+"path": "docs/design-sources/rival-wizard-ai-2026-12-08.txt",
+"bytes": "671",
+"lines": "1",
+"kind": "doc",
+"area": "docs"
+},
+{
+"path": "export_presets.cfg",
+"bytes": "1412",
+"lines": "33",
+"kind": "config",
+"area": "root"
+},
+{
+"path": "index.html",
+"bytes": "507",
+"lines": "14",
+"kind": "legacy-ts",
+"area": "root"
+},
+{
+"path": "package-lock.json",
+"bytes": "49128",
+"lines": "1539",
+"kind": "config",
+"area": "root"
+},
+{
+"path": "package.json",
+"bytes": "464",
+"lines": "20",
+"kind": "config",
+"area": "root"
+},
+{
+"path": "playwright.config.ts",
+"bytes": "820",
+"lines": "26",
+"kind": "legacy-ts",
+"area": "root"
+},
+{
+"path": "project.godot",
+"bytes": "1080",
+"lines": "46",
+"kind": "config",
+"area": "root"
+},
+{
+"path": "scenes/main.tscn",
+"bytes": "435",
+"lines": "15",
+"kind": "scene",
+"area": "scenes"
+},
+{
+"path": "src/Classic/README.md",
+"bytes": "2314",
+"lines": "37",
+"kind": "doc",
+"area": "src/Classic"
+},
+{
+"path": "src/Classic/battle_engine.gd",
+"bytes": "13132",
+"lines": "371",
+"kind": "gdscript",
+"area": "src/Classic"
+},
+{
+"path": "src/Classic/battle_engine.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Classic"
+},
+{
+"path": "src/Core/README.md",
+"bytes": "5704",
+"lines": "59",
+"kind": "doc",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_catalog.gd",
+"bytes": "18559",
+"lines": "228",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_catalog.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_combat.gd",
+"bytes": "6372",
+"lines": "150",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_combat.gd.uid",
+"bytes": "18",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_damage.gd",
+"bytes": "8239",
+"lines": "185",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_damage.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_engine.gd",
+"bytes": "5222",
+"lines": "111",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_engine.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_items.gd",
+"bytes": "16298",
+"lines": "430",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_items.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_geometry.gd",
+"bytes": "3478",
+"lines": "76",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_geometry.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_policy.gd",
+"bytes": "8012",
+"lines": "181",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_policy.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_resources.gd",
+"bytes": "3419",
+"lines": "89",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_resources.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_tactics.gd",
+"bytes": "7334",
+"lines": "159",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponent_tactics.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponents.gd",
+"bytes": "4367",
+"lines": "96",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_opponents.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_shared.gd",
+"bytes": "5814",
+"lines": "143",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_shared.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_throws.gd",
+"bytes": "6596",
+"lines": "157",
+"kind": "gdscript",
+"area": "src/Core"
+},
+{
+"path": "src/Core/arena_throws.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Core"
+},
+{
+"path": "src/Godot/Classic/classic_board.gd",
+"bytes": "6302",
+"lines": "161",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_board.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_display.gd",
+"bytes": "4169",
+"lines": "115",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_display.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_effects.gd",
+"bytes": "5575",
+"lines": "117",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_effects.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_view.gd",
+"bytes": "10226",
+"lines": "299",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Classic/classic_view.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/arena_field.gd",
+"bytes": "9901",
+"lines": "299",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/arena_field.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_aim.gd",
+"bytes": "3383",
+"lines": "91",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_aim.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_effects.gd",
+"bytes": "7650",
+"lines": "174",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_effects.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_equipment.gd",
+"bytes": "2710",
+"lines": "62",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_equipment.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_labels.gd",
+"bytes": "4459",
+"lines": "108",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_labels.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_paint.gd",
+"bytes": "8833",
+"lines": "191",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_paint.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_pointer.gd",
+"bytes": "2653",
+"lines": "84",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_pointer.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_puppet.gd",
+"bytes": "6811",
+"lines": "152",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_puppet.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_wizards.gd",
+"bytes": "7052",
+"lines": "175",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Field/field_wizards.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Input/input_config.gd",
+"bytes": "8446",
+"lines": "248",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Input/input_config.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Input/settings_panel.gd",
+"bytes": "9117",
+"lines": "308",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Input/settings_panel.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/arena_layout.gd",
+"bytes": "8266",
+"lines": "279",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/arena_layout.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_geometry.gd",
+"bytes": "5499",
+"lines": "146",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_geometry.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_gesture.gd",
+"bytes": "4896",
+"lines": "143",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_gesture.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_panel.gd",
+"bytes": "3765",
+"lines": "103",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_panel.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_store.gd",
+"bytes": "3711",
+"lines": "109",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Layout/layout_store.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Pregame/arena_match_setup.gd",
+"bytes": "3231",
+"lines": "99",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Pregame/arena_match_setup.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Pregame/opponent_panel.gd",
+"bytes": "1346",
+"lines": "35",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Pregame/opponent_panel.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Pregame/pregame_panel.gd",
+"bytes": "5561",
+"lines": "167",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/Pregame/pregame_panel.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_controls.gd",
+"bytes": "4790",
+"lines": "131",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_controls.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_hand.gd",
+"bytes": "11004",
+"lines": "293",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_hand.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_text.gd",
+"bytes": "5336",
+"lines": "98",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_text.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_view.gd",
+"bytes": "12390",
+"lines": "328",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/arena_view.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/card_art.gd",
+"bytes": "2207",
+"lines": "32",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/card_art.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/card_button.gd",
+"bytes": "822",
+"lines": "33",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/card_button.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/compact_panels.gd",
+"bytes": "1278",
+"lines": "41",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/compact_panels.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/hand_cards.gd",
+"bytes": "2623",
+"lines": "60",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/hand_cards.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/hand_resources.gd",
+"bytes": "1188",
+"lines": "33",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/hand_resources.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/main.gd",
+"bytes": "2135",
+"lines": "64",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/main.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/widgets.gd",
+"bytes": "1840",
+"lines": "56",
+"kind": "gdscript",
+"area": "src/Godot"
+},
+{
+"path": "src/Godot/widgets.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "src/Godot"
+},
+{
+"path": "src/arena/README.md",
+"bytes": "6933",
+"lines": "61",
+"kind": "doc",
+"area": "src/arena"
+},
+{
+"path": "src/arena/app.ts",
+"bytes": "39",
+"lines": "1",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/data/arena-balance-meta.json",
+"bytes": "86805",
+"lines": "1623",
+"kind": "data",
+"area": "src/arena"
+},
+{
+"path": "src/arena/data/arena-balance.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "src/arena"
+},
+{
+"path": "src/arena/engine.ts",
+"bytes": "371",
+"lines": "2",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/items/engine-cards.ts",
+"bytes": "6880",
+"lines": "133",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/items/engine-items.ts",
+"bytes": "12513",
+"lines": "208",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/items/engine-traps.ts",
+"bytes": "3944",
+"lines": "76",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/items/equipment.ts",
+"bytes": "833",
+"lines": "23",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/model.ts",
+"bytes": "637",
+"lines": "5",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/projection.ts",
+"bytes": "158",
+"lines": "2",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/animation.ts",
+"bytes": "734",
+"lines": "12",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/area-art.ts",
+"bytes": "6967",
+"lines": "123",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/label-layout.ts",
+"bytes": "3298",
+"lines": "56",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/projection.ts",
+"bytes": "806",
+"lines": "13",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/puppet.ts",
+"bytes": "10224",
+"lines": "154",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/thrown-art.ts",
+"bytes": "3839",
+"lines": "55",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/scene/view.ts",
+"bytes": "19564",
+"lines": "268",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/balance-schema.ts",
+"bytes": "12775",
+"lines": "209",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/balance.ts",
+"bytes": "2290",
+"lines": "44",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/card-catalog.ts",
+"bytes": "4642",
+"lines": "23",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/format.ts",
+"bytes": "209",
+"lines": "4",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/resources.ts",
+"bytes": "520",
+"lines": "10",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/rules.ts",
+"bytes": "1436",
+"lines": "15",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/status.ts",
+"bytes": "719",
+"lines": "16",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/targeting.ts",
+"bytes": "1246",
+"lines": "19",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/shared/types.ts",
+"bytes": "3800",
+"lines": "47",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/sim/engine-arrows.ts",
+"bytes": "1955",
+"lines": "36",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/sim/engine-combat.ts",
+"bytes": "6825",
+"lines": "107",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/sim/engine-damage.ts",
+"bytes": "8928",
+"lines": "169",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/sim/engine.ts",
+"bytes": "6641",
+"lines": "91",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/sim/geometry.ts",
+"bytes": "760",
+"lines": "17",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/app.ts",
+"bytes": "4794",
+"lines": "75",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/arena-controls.ts",
+"bytes": "7832",
+"lines": "151",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/arena-hud.ts",
+"bytes": "15027",
+"lines": "155",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/arena-input.ts",
+"bytes": "6781",
+"lines": "119",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/arena-loop.ts",
+"bytes": "1675",
+"lines": "36",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/arena-session.ts",
+"bytes": "2379",
+"lines": "62",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/arena.css",
+"bytes": "13550",
+"lines": "8",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/card-actions.ts",
+"bytes": "8015",
+"lines": "140",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/fighter-details.ts",
+"bytes": "3643",
+"lines": "53",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/hand-view.ts",
+"bytes": "9650",
+"lines": "165",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/hand.css",
+"bytes": "13486",
+"lines": "184",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/layout.ts",
+"bytes": "17154",
+"lines": "151",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/mobile-panels.ts",
+"bytes": "1095",
+"lines": "27",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/mobile.css",
+"bytes": "8438",
+"lines": "133",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/payment-ui.ts",
+"bytes": "3549",
+"lines": "55",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/support-hud.ts",
+"bytes": "2073",
+"lines": "38",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/arena/ui/throw-feedback.ts",
+"bytes": "2683",
+"lines": "48",
+"kind": "legacy-ts",
+"area": "src/arena"
+},
+{
+"path": "src/classic.ts",
+"bytes": "2874",
+"lines": "89",
+"kind": "legacy-ts",
+"area": "src"
+},
+{
+"path": "src/game/attacks.ts",
+"bytes": "2841",
+"lines": "59",
+"kind": "legacy-ts",
+"area": "src/game"
+},
+{
+"path": "src/game/combat.ts",
+"bytes": "2292",
+"lines": "56",
+"kind": "legacy-ts",
+"area": "src/game"
+},
+{
+"path": "src/game/engine.ts",
+"bytes": "3870",
+"lines": "87",
+"kind": "legacy-ts",
+"area": "src/game"
+},
+{
+"path": "src/game/model.ts",
+"bytes": "1932",
+"lines": "83",
+"kind": "legacy-ts",
+"area": "src/game"
+},
+{
+"path": "src/game/pathfinding.ts",
+"bytes": "2012",
+"lines": "45",
+"kind": "legacy-ts",
+"area": "src/game"
+},
+{
+"path": "src/game/rules.ts",
+"bytes": "2047",
+"lines": "49",
+"kind": "legacy-ts",
+"area": "src/game"
+},
+{
+"path": "src/main.ts",
+"bytes": "295",
+"lines": "8",
+"kind": "legacy-ts",
+"area": "src"
+},
+{
+"path": "src/ui/README.md",
+"bytes": "1121",
+"lines": "16",
+"kind": "doc",
+"area": "src/ui"
+},
+{
+"path": "src/ui/base.css",
+"bytes": "158",
+"lines": "5",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/board.css",
+"bytes": "8340",
+"lines": "41",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/board.ts",
+"bytes": "4166",
+"lines": "80",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects.css",
+"bytes": "4155",
+"lines": "42",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects.ts",
+"bytes": "936",
+"lines": "28",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects/README.md",
+"bytes": "723",
+"lines": "12",
+"kind": "doc",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects/impacts.ts",
+"bytes": "3943",
+"lines": "81",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects/projectiles.ts",
+"bytes": "3195",
+"lines": "63",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects/svg.ts",
+"bytes": "631",
+"lines": "16",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/effects/targets.ts",
+"bytes": "1253",
+"lines": "38",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/icons.ts",
+"bytes": "1197",
+"lines": "18",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/layout.ts",
+"bytes": "7340",
+"lines": "38",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/presentation.ts",
+"bytes": "1495",
+"lines": "29",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/render.ts",
+"bytes": "6784",
+"lines": "123",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/styles/README.md",
+"bytes": "671",
+"lines": "11",
+"kind": "doc",
+"area": "src/ui"
+},
+{
+"path": "src/ui/styles/globals.css",
+"bytes": "956",
+"lines": "24",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/styles/panels.css",
+"bytes": "4624",
+"lines": "42",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/styles/responsive.css",
+"bytes": "3023",
+"lines": "5",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/styles/setup.css",
+"bytes": "2431",
+"lines": "30",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "src/ui/styles/shell.css",
+"bytes": "2255",
+"lines": "23",
+"kind": "legacy-ts",
+"area": "src/ui"
+},
+{
+"path": "tests/GodotCore/Fixtures/balance.json",
+"bytes": "4890",
+"lines": "203",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/Fixtures/descriptions.json",
+"bytes": "1450",
+"lines": "20",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/Fixtures/entry.json",
+"bytes": "1545",
+"lines": "90",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/Fixtures/resource.json",
+"bytes": "20423",
+"lines": "186",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/README.md",
+"bytes": "1757",
+"lines": "18",
+"kind": "doc",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/arena.gd",
+"bytes": "13313",
+"lines": "298",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/arena.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/cards.gd",
+"bytes": "14599",
+"lines": "283",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/cards.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/classic.gd",
+"bytes": "12486",
+"lines": "349",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/classic.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/copy.gd",
+"bytes": "5778",
+"lines": "107",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/copy.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/coverage.json",
+"bytes": "60610",
+"lines": "2281",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/coverage.md",
+"bytes": "1110",
+"lines": "9",
+"kind": "doc",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/data.gd",
+"bytes": "3408",
+"lines": "81",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/data.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/effects.gd",
+"bytes": "11877",
+"lines": "265",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/effects.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/equipment.gd",
+"bytes": "27685",
+"lines": "656",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/equipment.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/geometry.gd",
+"bytes": "4017",
+"lines": "103",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/geometry.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/metadata.gd",
+"bytes": "7074",
+"lines": "186",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/metadata.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_cases.gd",
+"bytes": "12991",
+"lines": "293",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_cases.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation.gd",
+"bytes": "9892",
+"lines": "233",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation_observer.gd",
+"bytes": "8919",
+"lines": "218",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation_observer.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_cases.gd",
+"bytes": "1560",
+"lines": "40",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_cases.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_replay.gd",
+"bytes": "3751",
+"lines": "91",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_replay.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_resources.gd",
+"bytes": "11961",
+"lines": "280",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_resources.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_scenarios.gd",
+"bytes": "4324",
+"lines": "130",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_scenarios.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_tactics.gd",
+"bytes": "11736",
+"lines": "278",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_tactics.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/parity.gd",
+"bytes": "3375",
+"lines": "96",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/parity.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/resource_edges.gd",
+"bytes": "6326",
+"lines": "140",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/resource_edges.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/rewards_dung.gd",
+"bytes": "11722",
+"lines": "272",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/rewards_dung.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/run.gd",
+"bytes": "5065",
+"lines": "116",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/run.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/snapshots.gd",
+"bytes": "2617",
+"lines": "66",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/snapshots.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/timing.gd",
+"bytes": "2559",
+"lines": "64",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/timing.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/trap_lifecycle.gd",
+"bytes": "7701",
+"lines": "171",
+"kind": "test",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotCore/trap_lifecycle.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotCore"
+},
+{
+"path": "tests/GodotUI/README.md",
+"bytes": "3348",
+"lines": "24",
+"kind": "doc",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/field_controls_cases.gd",
+"bytes": "9226",
+"lines": "220",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/field_controls_cases.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/font.gd",
+"bytes": "2185",
+"lines": "70",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/font.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/hand_pages_cases.gd",
+"bytes": "8976",
+"lines": "216",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/hand_pages_cases.gd.uid",
+"bytes": "18",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/input_config_cases.gd",
+"bytes": "6466",
+"lines": "132",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/input_config_cases.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/integration_cards.gd",
+"bytes": "11438",
+"lines": "237",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/integration_cards.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/integration_controls.gd",
+"bytes": "13688",
+"lines": "320",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/integration_controls.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/layout_cases.gd",
+"bytes": "13060",
+"lines": "304",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/layout_cases.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/packed.gd",
+"bytes": "1658",
+"lines": "51",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/packed.gd.uid",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/pregame_cases.gd",
+"bytes": "13380",
+"lines": "338",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/pregame_cases.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/run.gd",
+"bytes": "11524",
+"lines": "265",
+"kind": "test",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/GodotUI/run.gd.uid",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"area": "tests/GodotUI"
+},
+{
+"path": "tests/README.md",
+"bytes": "901",
+"lines": "11",
+"kind": "doc",
+"area": "tests"
+},
+{
+"path": "tests/e2e/README.md",
+"bytes": "1585",
+"lines": "20",
+"kind": "doc",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-delivery.spec.ts",
+"bytes": "8403",
+"lines": "144",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-helpers.ts",
+"bytes": "2191",
+"lines": "45",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-mobile.spec.ts",
+"bytes": "9318",
+"lines": "144",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-results.spec.ts",
+"bytes": "9529",
+"lines": "182",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-spells.spec.ts",
+"bytes": "4660",
+"lines": "78",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-traps.spec.ts",
+"bytes": "9147",
+"lines": "160",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-v3-fixture.ts",
+"bytes": "1552",
+"lines": "34",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena-v3.spec.ts",
+"bytes": "9894",
+"lines": "182",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/arena.spec.ts",
+"bytes": "12989",
+"lines": "242",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/battle.spec.ts",
+"bytes": "6173",
+"lines": "112",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/effects.spec.ts",
+"bytes": "2847",
+"lines": "66",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/e2e/helpers.ts",
+"bytes": "989",
+"lines": "26",
+"kind": "legacy-ts",
+"area": "tests/e2e"
+},
+{
+"path": "tests/parity/fixtures.json",
+"bytes": "905485",
+"lines": "1",
+"kind": "test",
+"area": "tests/parity"
+},
+{
+"path": "tests/simulation/README.md",
+"bytes": "5021",
+"lines": "36",
+"kind": "doc",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-area.test.ts",
+"bytes": "8323",
+"lines": "160",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-balance-metadata.test.ts",
+"bytes": "2767",
+"lines": "52",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-balance-metadata.ts",
+"bytes": "2207",
+"lines": "33",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-balance-values.ts",
+"bytes": "5171",
+"lines": "206",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-balance.test.ts",
+"bytes": "3329",
+"lines": "61",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-bear-trap-integration.test.ts",
+"bytes": "3881",
+"lines": "74",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-bear-trap.test.ts",
+"bytes": "3526",
+"lines": "68",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-card-draw.test.ts",
+"bytes": "10200",
+"lines": "188",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-cards.test.ts",
+"bytes": "9201",
+"lines": "122",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-copy-values.ts",
+"bytes": "1550",
+"lines": "21",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-copy.test.ts",
+"bytes": "6725",
+"lines": "105",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-dung.test.ts",
+"bytes": "6046",
+"lines": "136",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-entry-values.ts",
+"bytes": "1639",
+"lines": "91",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-p3.test.ts",
+"bytes": "11689",
+"lines": "248",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-resource-projection.ts",
+"bytes": "726",
+"lines": "20",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-resource-values.ts",
+"bytes": "20741",
+"lines": "189",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-resources.test.ts",
+"bytes": "1988",
+"lines": "42",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-result.test.ts",
+"bytes": "4179",
+"lines": "84",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-rewards.test.ts",
+"bytes": "4520",
+"lines": "66",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-root.test.ts",
+"bytes": "4522",
+"lines": "90",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-throw-feedback.test.ts",
+"bytes": "3646",
+"lines": "52",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-throws.test.ts",
+"bytes": "9379",
+"lines": "144",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-traps.test.ts",
+"bytes": "5239",
+"lines": "106",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-v3-boundaries.test.ts",
+"bytes": "2560",
+"lines": "54",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena-v3.test.ts",
+"bytes": "3781",
+"lines": "81",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/arena.test.ts",
+"bytes": "5637",
+"lines": "117",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/battle.test.ts",
+"bytes": "5888",
+"lines": "153",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/equipment.test.ts",
+"bytes": "6812",
+"lines": "132",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/helpers.ts",
+"bytes": "718",
+"lines": "18",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/label-layout.test.ts",
+"bytes": "3508",
+"lines": "64",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/potion.test.ts",
+"bytes": "1858",
+"lines": "51",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/projectiles.test.ts",
+"bytes": "2504",
+"lines": "62",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tests/simulation/projection.test.ts",
+"bytes": "740",
+"lines": "16",
+"kind": "legacy-ts",
+"area": "tests/simulation"
+},
+{
+"path": "tools/GODOT-TOOLS.md",
+"bytes": "2381",
+"lines": "31",
+"kind": "doc",
+"area": "tools"
+},
+{
+"path": "tools/check-tracked-size.ps1",
+"bytes": "3287",
+"lines": "86",
+"kind": "tool",
+"area": "tools"
+},
+{
+"path": "tools/godot-env.ps1",
+"bytes": "7136",
+"lines": "166",
+"kind": "tool",
+"area": "tools"
+},
+{
+"path": "tools/godot-mcp.ps1",
+"bytes": "10183",
+"lines": "232",
+"kind": "tool",
+"area": "tools"
+},
+{
+"path": "tools/parity-oracle.mjs",
+"bytes": "4587",
+"lines": "88",
+"kind": "tool",
+"area": "tools"
+},
+{
+"path": "tools/subset-ui-font.py",
+"bytes": "1794",
+"lines": "44",
+"kind": "tool",
+"area": "tools"
+},
+{
+"path": "tsconfig.json",
+"bytes": "433",
+"lines": "16",
+"kind": "config",
+"area": "root"
+},
+{
+"path": "vite.config.ts",
+"bytes": "140",
+"lines": "6",
+"kind": "legacy-ts",
+"area": "root"
+},
+{
+"path": "wf/.gdignore",
+"bytes": "1",
+"lines": "1",
+"kind": "other",
+"area": "wf"
+},
+{
+"path": "wf/INDEX.md",
+"bytes": "1792",
+"lines": "33",
+"kind": "wf-doc",
+"area": "wf"
+},
+{
+"path": "wf/SESSION-LOG.md",
+"bytes": "2046",
+"lines": "28",
+"kind": "wf-doc",
+"area": "wf"
+},
+{
+"path": "wf/STRUCTURE.md",
+"bytes": "7110",
+"lines": "80",
+"kind": "wf-doc",
+"area": "wf"
+},
+{
+"path": "wf/WAIT_USER.md",
+"bytes": "1512",
+"lines": "15",
+"kind": "wf-doc",
+"area": "wf"
+},
+{
+"path": "wf/WORKFLOWS.md",
+"bytes": "3943",
+"lines": "49",
+"kind": "wf-doc",
+"area": "wf"
+},
+{
+"path": "wf/aos/README.md",
+"bytes": "2162",
+"lines": "22",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/daemon/README.md",
+"bytes": "5405",
+"lines": "51",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/daemon/_entry",
+"bytes": "166",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/daemon/daemon.json",
+"bytes": "581",
+"lines": "23",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/README.md",
+"bytes": "1104",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/_metainfo.json",
+"bytes": "147",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/llm.json",
+"bytes": "19",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/system.txt",
+"bytes": "2005",
+"lines": "18",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/design/tools.json",
+"bytes": "874",
+"lines": "12",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/README.md",
+"bytes": "1315",
+"lines": "12",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/_metainfo.json",
+"bytes": "166",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/llm.json",
+"bytes": "17",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/system.txt",
+"bytes": "2238",
+"lines": "21",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev-items/tools.json",
+"bytes": "1074",
+"lines": "14",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/README.md",
+"bytes": "1066",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/_metainfo.json",
+"bytes": "144",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/llm.json",
+"bytes": "17",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/system.txt",
+"bytes": "1996",
+"lines": "18",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/dev/tools.json",
+"bytes": "1626",
+"lines": "12",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/README.md",
+"bytes": "1085",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/_metainfo.json",
+"bytes": "152",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/llm.json",
+"bytes": "17",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/system.txt",
+"bytes": "2121",
+"lines": "18",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/integration/tools.json",
+"bytes": "874",
+"lines": "12",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/README.md",
+"bytes": "1094",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/_metainfo.json",
+"bytes": "152",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/llm.json",
+"bytes": "19",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/system.txt",
+"bytes": "2043",
+"lines": "18",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/kb/tools.json",
+"bytes": "874",
+"lines": "12",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/README.md",
+"bytes": "1237",
+"lines": "14",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/_metainfo.json",
+"bytes": "170",
+"lines": "8",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/hookeds.json",
+"bytes": "2026",
+"lines": "36",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/llm.json",
+"bytes": "17",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/system.txt",
+"bytes": "1561",
+"lines": "15",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa-triage/tools.json",
+"bytes": "238",
+"lines": "4",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/README.md",
+"bytes": "1057",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/_metainfo.json",
+"bytes": "143",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/llm.json",
+"bytes": "17",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/system.txt",
+"bytes": "1993",
+"lines": "18",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/qa/tools.json",
+"bytes": "1620",
+"lines": "12",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/README.md",
+"bytes": "1091",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/_entry",
+"bytes": "85",
+"lines": "1",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/_metainfo.json",
+"bytes": "147",
+"lines": "9",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/body.json",
+"bytes": "26",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/fsm.json",
+"bytes": "1363",
+"lines": "74",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/hookeds.json",
+"bytes": "2201",
+"lines": "46",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/interfaces.json",
+"bytes": "490",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/llm.json",
+"bytes": "45",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/loop.json",
+"bytes": "761",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/subagents.json",
+"bytes": "21",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/system.txt",
+"bytes": "2005",
+"lines": "18",
+"kind": "other",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/review/tools.json",
+"bytes": "874",
+"lines": "12",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/README.md",
+"bytes": "5823",
+"lines": "48",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/_entry.json",
+"bytes": "164",
+"lines": "2",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/_metainfo.json",
+"bytes": "311",
+"lines": "14",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/_tooldef.json",
+"bytes": "936",
+"lines": "32",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/cleanup.py",
+"bytes": "2748",
+"lines": "73",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/comparison.py",
+"bytes": "3418",
+"lines": "74",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/runner.py",
+"bytes": "11742",
+"lines": "225",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/test_cleanup.py",
+"bytes": "1865",
+"lines": "40",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/test_comparison.py",
+"bytes": "4628",
+"lines": "94",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/test_startup_cancel.py",
+"bytes": "2208",
+"lines": "48",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_e2e/tool.py",
+"bytes": "2107",
+"lines": "44",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_verify/README.md",
+"bytes": "6555",
+"lines": "43",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_verify/_entry.json",
+"bytes": "164",
+"lines": "2",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_verify/_metainfo.json",
+"bytes": "400",
+"lines": "14",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_verify/_tooldef.json",
+"bytes": "1173",
+"lines": "37",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_verify/test_tool.py",
+"bytes": "7320",
+"lines": "164",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/arena_verify/tool.py",
+"bytes": "12772",
+"lines": "228",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/README.md",
+"bytes": "3980",
+"lines": "31",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/_entry.json",
+"bytes": "39",
+"lines": "1",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/_metainfo.json",
+"bytes": "399",
+"lines": "14",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/_tooldef.json",
+"bytes": "1139",
+"lines": "40",
+"kind": "data",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/check.py",
+"bytes": "5893",
+"lines": "106",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/scan.py",
+"bytes": "6653",
+"lines": "139",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/test_check.py",
+"bytes": "5954",
+"lines": "108",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/tools/review_move_check/tool.py",
+"bytes": "2077",
+"lines": "45",
+"kind": "tool",
+"area": "wf/aos"
+},
+{
+"path": "wf/archive/README.md",
+"bytes": "1737",
+"lines": "13",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/bear-trap-plan-2026-11-23.md",
+"bytes": "6871",
+"lines": "57",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/customizable-arena-ui/plans/customizable-arena-ui.md",
+"bytes": "6046",
+"lines": "49",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/customizable-arena-ui/specs/customizable-arena-ui.md",
+"bytes": "8794",
+"lines": "65",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/rival-wizard-ai/plans/rival-wizard-ai.md",
+"bytes": "4089",
+"lines": "29",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/rival-wizard-ai/specs/rival-wizard-ai.md",
+"bytes": "4022",
+"lines": "29",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/rival-wizards-prebattle/plans/rival-wizards-prebattle.md",
+"bytes": "6395",
+"lines": "41",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/rival-wizards-prebattle/specs/rival-wizards-prebattle.md",
+"bytes": "6692",
+"lines": "49",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/archive/v3-first-slice-plan-2026-11-25.md",
+"bytes": "5562",
+"lines": "39",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/import.md",
+"bytes": "2171",
+"lines": "27",
+"kind": "wf-doc",
+"area": "wf"
+},
+{
+"path": "wf/notes/investigations/aos-feedback.md",
+"bytes": "5071",
+"lines": "53",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/aos-permissions.md",
+"bytes": "8118",
+"lines": "66",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/multi-agent-roles.md",
+"bytes": "16703",
+"lines": "139",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-1/README.md",
+"bytes": "1744",
+"lines": "18",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-1/dev.md",
+"bytes": "9655",
+"lines": "80",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-1/qa.md",
+"bytes": "8139",
+"lines": "71",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/README.md",
+"bytes": "2802",
+"lines": "24",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/dev.md",
+"bytes": "7246",
+"lines": "50",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/qa.md",
+"bytes": "8762",
+"lines": "65",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/review.md",
+"bytes": "4316",
+"lines": "31",
+"kind": "wf-doc",
+"area": "wf/notes"
+},
+{
+"path": "wf/org/README.md",
+"bytes": "11100",
+"lines": "110",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/README.md",
+"bytes": "4147",
+"lines": "62",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/README.md",
+"bytes": "8047",
+"lines": "79",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/README.md",
+"bytes": "3397",
+"lines": "29",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/findings.json",
+"bytes": "2012",
+"lines": "39",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/inverse.json",
+"bytes": "960",
+"lines": "50",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/recheck.md",
+"bytes": "2100",
+"lines": "23",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/rows.json",
+"bytes": "37884",
+"lines": "1798",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/README.md",
+"bytes": "10970",
+"lines": "69",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/numbers-audit-data.json",
+"bytes": "16518",
+"lines": "368",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/source-v2-v3.diff",
+"bytes": "7702",
+"lines": "173",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/pd10-2026-11-25/README.md",
+"bytes": "7333",
+"lines": "49",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/pd10-2026-11-25/conclusions.md",
+"bytes": "8875",
+"lines": "58",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/audits/pd10-2026-11-25/redraw-policy-v1.md",
+"bytes": "4103",
+"lines": "33",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/data/cheating-arena-requirements.json",
+"bytes": "30399",
+"lines": "967",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/data/pending-defaults.json",
+"bytes": "8364",
+"lines": "142",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/data/v3-first-slice-proposal.json",
+"bytes": "26763",
+"lines": "910",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/follow-ups.md",
+"bytes": "1097",
+"lines": "15",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/pending-defaults.md",
+"bytes": "2473",
+"lines": "21",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/plans/cheating-arena.md",
+"bytes": "12838",
+"lines": "103",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/specs/bear-trap.md",
+"bytes": "6376",
+"lines": "61",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/specs/cheating-arena-v2.md",
+"bytes": "15798",
+"lines": "124",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/specs/cheating-arena.md",
+"bytes": "8340",
+"lines": "63",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/specs/v3-first-slice.md",
+"bytes": "14396",
+"lines": "81",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/assets/specs/visuals.md",
+"bytes": "4835",
+"lines": "43",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/design/improvements.md",
+"bytes": "562",
+"lines": "5",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/README.md",
+"bytes": "2782",
+"lines": "43",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/ownership.md",
+"bytes": "9849",
+"lines": "85",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/README.md",
+"bytes": "9375",
+"lines": "68",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/audit.ts",
+"bytes": "493",
+"lines": "8",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/comparisons.json",
+"bytes": "315474",
+"lines": "10072",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/manifest.json",
+"bytes": "14237",
+"lines": "430",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/data/arena-balance.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/items/engine-cards.ts",
+"bytes": "6880",
+"lines": "133",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/shared/balance-schema.ts",
+"bytes": "12775",
+"lines": "209",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/shared/balance.ts",
+"bytes": "2290",
+"lines": "44",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/shared/card-catalog.ts",
+"bytes": "4642",
+"lines": "23",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/shared/resources.ts",
+"bytes": "520",
+"lines": "10",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/shared/rules.ts",
+"bytes": "1436",
+"lines": "15",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/data/arena-balance.json",
+"bytes": "15319",
+"lines": "1002",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/items/engine-cards.ts",
+"bytes": "6880",
+"lines": "133",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/shared/balance-schema.ts",
+"bytes": "12671",
+"lines": "206",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/shared/balance.ts",
+"bytes": "2290",
+"lines": "44",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/shared/card-catalog.ts",
+"bytes": "4642",
+"lines": "23",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/shared/resources.ts",
+"bytes": "520",
+"lines": "10",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/shared/rules.ts",
+"bytes": "1436",
+"lines": "15",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/new-all-blocking-detail.json",
+"bytes": "159374",
+"lines": "5852",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/new-all-summary.json",
+"bytes": "333043",
+"lines": "12536",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/new-direct-summary.json",
+"bytes": "208607",
+"lines": "7943",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/new-instrumentation.patch",
+"bytes": "6708",
+"lines": "125",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/old-all-summary.json",
+"bytes": "265812",
+"lines": "10235",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/old-direct-summary.json",
+"bytes": "203740",
+"lines": "7807",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/old-instrumentation.patch",
+"bytes": "6680",
+"lines": "125",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/prepare.py",
+"bytes": "5297",
+"lines": "64",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/reproduction-check.json",
+"bytes": "465",
+"lines": "16",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/runner-equivalence.json",
+"bytes": "220",
+"lines": "5",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/runner.test.ts",
+"bytes": "10691",
+"lines": "185",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/summarize.py",
+"bytes": "6791",
+"lines": "50",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix/verify-0p9645du/result.json",
+"bytes": "285",
+"lines": "9",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix/verify-ueoe5tj2/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix/verify-ueoe5tj2/result.json",
+"bytes": "1974",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix/verify-ueoe5tj2/test.log",
+"bytes": "749",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all/verify-ggly35mj/result.json",
+"bytes": "274",
+"lines": "9",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all/verify-p9ys3m5y/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all/verify-p9ys3m5y/result.json",
+"bytes": "1946",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all/verify-p9ys3m5y/test.log",
+"bytes": "1822",
+"lines": "35",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct-source-fix/verify-jdkp4wlm/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct-source-fix/verify-jdkp4wlm/result.json",
+"bytes": "1985",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct-source-fix/verify-jdkp4wlm/test.log",
+"bytes": "747",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct/verify-_hdmb_7g/build.log",
+"bytes": "1161",
+"lines": "22",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct/verify-_hdmb_7g/result.json",
+"bytes": "1952",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct/verify-_hdmb_7g/test.log",
+"bytes": "758",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-all/verify-fy5oq_64/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-all/verify-fy5oq_64/result.json",
+"bytes": "1938",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-all/verify-fy5oq_64/test.log",
+"bytes": "759",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix/verify-fajuc6g0/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix/verify-fajuc6g0/result.json",
+"bytes": "1984",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix/verify-fajuc6g0/test.log",
+"bytes": "759",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix/verify-fx5okgu7/result.json",
+"bytes": "288",
+"lines": "9",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct/verify-b7z96j_9/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct/verify-b7z96j_9/result.json",
+"bytes": "1952",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct/verify-b7z96j_9/test.log",
+"bytes": "759",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/README.md",
+"bytes": "5064",
+"lines": "33",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/analyze.py",
+"bytes": "5462",
+"lines": "48",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/audit.ts",
+"bytes": "493",
+"lines": "8",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/comparison-summary.json",
+"bytes": "922680",
+"lines": "38701",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/instrumentation.patch",
+"bytes": "7393",
+"lines": "134",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/manifest.json",
+"bytes": "4114",
+"lines": "141",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/overview.json",
+"bytes": "5519",
+"lines": "243",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/pd10-config.json",
+"bytes": "101",
+"lines": "0",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/policy-check.json",
+"bytes": "489",
+"lines": "14",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/prepare.py",
+"bytes": "1287",
+"lines": "25",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/reproduction-check.json",
+"bytes": "392",
+"lines": "13",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/runner.test.ts",
+"bytes": "11787",
+"lines": "199",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-6jvn8jg1/result.json",
+"bytes": "284",
+"lines": "9",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-f079al6i/build.log",
+"bytes": "750",
+"lines": "16",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-f079al6i/result.json",
+"bytes": "1958",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-f079al6i/test.log",
+"bytes": "759",
+"lines": "14",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-gofj73cq/result.json",
+"bytes": "285",
+"lines": "9",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25/README.md",
+"bytes": "2562",
+"lines": "25",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25/build.log",
+"bytes": "1161",
+"lines": "22",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25/data-check.txt",
+"bytes": "223",
+"lines": "2",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25/proposal-frozen.json",
+"bytes": "26763",
+"lines": "910",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25/result.json",
+"bytes": "1862",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25/test.log",
+"bytes": "3980",
+"lines": "43",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/README.md",
+"bytes": "3945",
+"lines": "34",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/a-candidate.patch",
+"bytes": "46067",
+"lines": "1220",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/a-manifest.json",
+"bytes": "46445",
+"lines": "1890",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/a-results.json",
+"bytes": "311946",
+"lines": "12536",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/b-candidate.patch",
+"bytes": "46069",
+"lines": "1220",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/b-manifest.json",
+"bytes": "46447",
+"lines": "1890",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/b-results.json",
+"bytes": "312332",
+"lines": "12536",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/baseline-candidate.patch",
+"bytes": "0",
+"lines": "0",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/baseline-results.json",
+"bytes": "309742",
+"lines": "12536",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/candidate-contract.test.ts",
+"bytes": "2150",
+"lines": "43",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/checks.json",
+"bytes": "1665",
+"lines": "27",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/README.md",
+"bytes": "4194",
+"lines": "40",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/diagnostic-candidate.patch",
+"bytes": "48282",
+"lines": "1255",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/diagnostic-results.json",
+"bytes": "417105",
+"lines": "16625",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/diagnostic-values.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/diagnostic-verify.json",
+"bytes": "1904",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/diagnostic.test.ts",
+"bytes": "2798",
+"lines": "35",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/hp10-candidate.patch",
+"bytes": "48289",
+"lines": "1255",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/hp10-results.json",
+"bytes": "391245",
+"lines": "16625",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/hp10-values.json",
+"bytes": "15470",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/hp10-verify.json",
+"bytes": "1898",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/hp10.test.ts",
+"bytes": "2792",
+"lines": "35",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/long-candidate.patch",
+"bytes": "48409",
+"lines": "1264",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/long-results.json",
+"bytes": "418043",
+"lines": "16625",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/long-values.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/long-verify.json",
+"bytes": "1898",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/long.test.ts",
+"bytes": "2792",
+"lines": "35",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/prepare-diagnostics.py",
+"bytes": "5129",
+"lines": "74",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/summary.json",
+"bytes": "64104",
+"lines": "2494",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/weapon-candidate.patch",
+"bytes": "48282",
+"lines": "1255",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/weapon-results.json",
+"bytes": "416398",
+"lines": "16625",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/weapon-values.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/weapon-verify.json",
+"bytes": "1905",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/weapon.test.ts",
+"bytes": "2794",
+"lines": "35",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/README.md",
+"bytes": "3133",
+"lines": "21",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/a300-candidate.patch",
+"bytes": "46194",
+"lines": "1229",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/a300-results.json",
+"bytes": "335428",
+"lines": "13441",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/a300-values.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/a300-verify.json",
+"bytes": "1879",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/a300.test.ts",
+"bytes": "3321",
+"lines": "48",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/b-long-candidate.patch",
+"bytes": "46196",
+"lines": "1229",
+"kind": "other",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/b-long-results.json",
+"bytes": "335769",
+"lines": "13441",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/b-long-values.json",
+"bytes": "15465",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/b-long-verify.json",
+"bytes": "1888",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/b-long.test.ts",
+"bytes": "3323",
+"lines": "48",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/spells300-results.json",
+"bytes": "643082",
+"lines": "1",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/spells300-values.json",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/spells300-verify.json",
+"bytes": "1900",
+"lines": "73",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/spells300.test.ts",
+"bytes": "5351",
+"lines": "75",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/prepare-v3.py",
+"bytes": "5809",
+"lines": "74",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/proposal.json",
+"bytes": "26229",
+"lines": "898",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/sandbox-report.test.ts",
+"bytes": "2543",
+"lines": "37",
+"kind": "tool",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/spec.md",
+"bytes": "6517",
+"lines": "47",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/summary.json",
+"bytes": "2592",
+"lines": "104",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/integration/README.md",
+"bytes": "3985",
+"lines": "48",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/integration/assets/release-checklist.md",
+"bytes": "1253",
+"lines": "24",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/integration/improvements.md",
+"bytes": "950",
+"lines": "6",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/kb/README.md",
+"bytes": "2768",
+"lines": "41",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/kb/assets/big-lists-baseline.csv",
+"bytes": "1708",
+"lines": "29",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/kb/improvements.md",
+"bytes": "176",
+"lines": "3",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/letters.md",
+"bytes": "2229",
+"lines": "31",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/README.md",
+"bytes": "7572",
+"lines": "73",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/baselines/e2e-193affd.json",
+"bytes": "8695",
+"lines": "245",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/baselines/e2e-v3-22b5368.json",
+"bytes": "13981",
+"lines": "427",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/baselines/e2e-v3-f3c62ac.json",
+"bytes": "13342",
+"lines": "382",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/opponent-evaluation-baseline.json",
+"bytes": "12558",
+"lines": "655",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/opponent-evaluation-comparison.json",
+"bytes": "22510",
+"lines": "1094",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/opponent-evaluation-perf-recheck.json",
+"bytes": "5089",
+"lines": "309",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/opponent-evaluation.md",
+"bytes": "6885",
+"lines": "50",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/README.md",
+"bytes": "10350",
+"lines": "79",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-playwright.json",
+"bytes": "45248",
+"lines": "1497",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-result.json",
+"bytes": "13981",
+"lines": "427",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots-manifest.json",
+"bytes": "23568",
+"lines": "288",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-1440px-生命精度、不換行與象加值文案（工程fixture）-chromium/v3-1440-hp-trait.png",
+"bytes": "408497",
+"lines": "",
+"kind": "binary",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-320px-生命精度、不換行與象加值文案（工程fixture）-chromium/v3-320-hp-trait.png",
+"bytes": "168232",
+"lines": "",
+"kind": "binary",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-390px-生命精度、不換行與象加值文案（工程fixture）-chromium/v3-390-hp-trait.png",
+"bytes": "182712",
+"lines": "",
+"kind": "binary",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-draw-終局理由與戰報（工程fixture）-chromium/v3-result-draw.png",
+"bytes": "257554",
+"lines": "",
+"kind": "binary",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-hp-ratio-終局理由與戰報（工程fixture）-chromium/v3-result-hp-ratio.png",
+"bytes": "258775",
+"lines": "",
+"kind": "binary",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-last-survivor-終局理由與戰報（工程fixture）-chromium/v3-result-last-survivor.png",
+"bytes": "258696",
+"lines": "",
+"kind": "binary",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/result.json",
+"bytes": "17147",
+"lines": "348",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/shots-manifest.json",
+"bytes": "10292",
+"lines": "169",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/trace-errors.json",
+"bytes": "515",
+"lines": "17",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/README.md",
+"bytes": "4977",
+"lines": "34",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/comparison.json",
+"bytes": "883",
+"lines": "34",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/final-comparison.json",
+"bytes": "1079",
+"lines": "46",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/final-playwright.json",
+"bytes": "50558",
+"lines": "1667",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/final-result.json",
+"bytes": "13342",
+"lines": "382",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/playwright.json",
+"bytes": "58585",
+"lines": "1747",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/result.json",
+"bytes": "16599",
+"lines": "415",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25/trace-errors.json",
+"bytes": "3734",
+"lines": "120",
+"kind": "data",
+"area": "wf/org"
+},
+{
+"path": "wf/org/qa/improvements.md",
+"bytes": "10468",
+"lines": "69",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/README.md",
+"bytes": "1684",
+"lines": "36",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/assets/review-checklist.md",
+"bytes": "1550",
+"lines": "20",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/improvements.md",
+"bytes": "777",
+"lines": "5",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/tool-rereview-2026-11-23.md",
+"bytes": "3048",
+"lines": "25",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/tool-review-2026-11-23.md",
+"bytes": "3858",
+"lines": "29",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/tool-review-final-2026-11-23.md",
+"bytes": "1803",
+"lines": "16",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/v3-e2e-followups-review-2026-11-25.md",
+"bytes": "4968",
+"lines": "41",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/v3-e2e-review-2026-11-25.md",
+"bytes": "5410",
+"lines": "49",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/v3-first-slice-review-2026-11-25.md",
+"bytes": "5807",
+"lines": "43",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/workspace-tool-final-2026-11-25.md",
+"bytes": "2429",
+"lines": "17",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/workspace-tool-rereview-2026-11-25.md",
+"bytes": "2725",
+"lines": "21",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/workspace-tool-review-2026-11-25.md",
+"bytes": "4092",
+"lines": "33",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/tools/check_anchors.py",
+"bytes": "7664",
+"lines": "225",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/find_big_lists.py",
+"bytes": "5170",
+"lines": "124",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fix_moved_links.py",
+"bytes": "5373",
+"lines": "142",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fix_moved_links_fmt.py",
+"bytes": "4745",
+"lines": "105",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fix_moved_links_scan.py",
+"bytes": "3486",
+"lines": "93",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fmt-vars.json",
+"bytes": "647",
+"lines": "8",
+"kind": "data",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb.py",
+"bytes": "5249",
+"lines": "113",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_fmt.py",
+"bytes": "6061",
+"lines": "138",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_fmt_expand.py",
+"bytes": "2452",
+"lines": "76",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_fmt_vars.py",
+"bytes": "4068",
+"lines": "105",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_links.py",
+"bytes": "4372",
+"lines": "115",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_table.py",
+"bytes": "3303",
+"lines": "92",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/workflows/TEMPLATE.workflow.md",
+"bytes": "1159",
+"lines": "30",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/analysis.md",
+"bytes": "2733",
+"lines": "59",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/README.md",
+"bytes": "1206",
+"lines": "20",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/code-map.md",
+"bytes": "5288",
+"lines": "29",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/conventions.md",
+"bytes": "1286",
+"lines": "18",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/data-files-fmt.md",
+"bytes": "6647",
+"lines": "74",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/data-files.md",
+"bytes": "6002",
+"lines": "66",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/gotchas.md",
+"bytes": "794",
+"lines": "23",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/reply-style.md",
+"bytes": "3354",
+"lines": "41",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/user.md",
+"bytes": "7159",
+"lines": "78",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/decisions.md",
+"bytes": "5317",
+"lines": "27",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/dev-env.md",
+"bytes": "2019",
+"lines": "30",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/feature-dev/README.md",
+"bytes": "2536",
+"lines": "43",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/investigation.md",
+"bytes": "1568",
+"lines": "34",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/patch.md",
+"bytes": "3113",
+"lines": "89",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/planning.md",
+"bytes": "364",
+"lines": "5",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/refactor/README.md",
+"bytes": "1213",
+"lines": "30",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/refactor/moving-things.md",
+"bytes": "3760",
+"lines": "91",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/testing-rival-wizard-ai.json",
+"bytes": "6017",
+"lines": "176",
+"kind": "data",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/testing-rival-wizards-prebattle.json",
+"bytes": "6172",
+"lines": "191",
+"kind": "data",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/testing.md",
+"bytes": "3871",
+"lines": "40",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/tidy/README.md",
+"bytes": "6787",
+"lines": "59",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/tidy/content-trim.md",
+"bytes": "4138",
+"lines": "58",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/tidy/gotchas.md",
+"bytes": "3791",
+"lines": "39",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/tidy/manager-brief.md",
+"bytes": "1707",
+"lines": "21",
+"kind": "wf-doc",
+"area": "wf/workflows"
+}
+]
+}

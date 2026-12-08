@@ -1,0 +1,772 @@
+{
+"contract": "wf-table/1",
+"source": "docs-inventory-legacy.md",
+"extracted": "2026-12-08",
+"columns": [
+"file",
+"role",
+"premise_legacy",
+"premise",
+"hit_lines",
+"by_tag",
+"active_counterpart"
+],
+"rows": [
+{
+"file": "PROJECT.md",
+"role": "產品文件",
+"premise_legacy": "部分",
+"premise": ":127 「新切片保留 TypeScript＋Vite…套件版本鎖定於 package 與 lockfile」仍寫舊技術；:17 使用者原文含 /mnt/c 路徑（原文）；:5 已改寫為 Godot 現役",
+"hit_lines": "5,17,127",
+"by_tag": "NODE:5,127; WSL:17",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "docs/combat-prototype.md",
+"role": "產品文件",
+"premise_legacy": "部分",
+"premise": ":105、:111 驗收紀錄寫 arena_verify／Node 測試／E2E（歷史驗收句）；:127 起為 Godot 驗證",
+"hit_lines": "105,111",
+"by_tag": "AOS:105; NODE:111",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/INDEX.md",
+"role": "wf 頂層文件",
+"premise_legacy": "部分",
+"premise": ":3「目前有可試玩的網頁戰鬥原型」、:30 aos/README 列為入口、:33「核心與瀏覽器測試在 tests/」；現役為 Godot（dev-env.md:7）",
+"hit_lines": "30",
+"by_tag": "AOS:30",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/SESSION-LOG.md",
+"role": "wf 頂層文件",
+"premise_legacy": "否（敘述）",
+"premise": "已把 AOS／Node 標成舊環境、適用性待確認（:16、:23、:24）；為 open 項",
+"hit_lines": "16,22,23,24",
+"by_tag": "NODE:16,23; AOS:16,22,24",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/WAIT_USER.md",
+"role": "wf 頂層文件",
+"premise_legacy": "否（敘述）",
+"premise": ":15 舊環境 Node 鎖公平性待使用者選",
+"hit_lines": "15",
+"by_tag": "NODE:15",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/WORKFLOWS.md",
+"role": "wf 頂層文件",
+"premise_legacy": "部分",
+"premise": ":49「信件軸：multi-agent 包提供」；整份派發表以舊 kernel 流程為底，未逐列判讀",
+"hit_lines": "49",
+"by_tag": "MAIL:49",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/aos/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份描述 aos daemon 與部門定義；:17-18 arena_verify／arena_e2e 說明（Node 鎖、systemd scope）；:20 agent_def／aos-agent；:21 mem_mb 與 Node／Chromium",
+"hit_lines": "1,5,9,10,11,12,13,14,17,18,20,21",
+"by_tag": "AOS:1,5,9,10,11,12,13,14,17,18,20,21; NODE:17,18,21",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/daemon/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": ":5 ws＝/mnt/c/code/mine/arena_cheater、~/aos-home/.stack；整份為 aos daemon 掛法",
+"hit_lines": "3,5,7,13,21,28,29,30,31,34,43,44,49,50",
+"by_tag": "AOS:3,5,7,13,21,28,29,30,31,34,43,44,49,50; WSL:5",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/design/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/dev-items/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "3,7,10,11,12",
+"by_tag": "AOS:3,7,10,11,12; NODE:10",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/dev/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/integration/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/kb/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/qa-triage/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "3,5,7,11,14",
+"by_tag": "AOS:3,14; MAIL:5,7; NODE:11",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/qa/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/defs/review/README.md",
+"role": "aos 設定／定義說明",
+"premise_legacy": "是",
+"premise": "整份規矩以 aos 部門 agent（main 外皆 agent-fsm）、aos 信件（REQUEST／DONE／BLOCKED）、/tmp/aos 暫存、Node 一次一個鎖、arena_verify（npm test＋build）／arena_e2e（Playwright）為前提",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/tools/arena_e2e/README.md",
+"role": "aos 工具說明",
+"premise_legacy": "是",
+"premise": ":3、:23 /tmp/aos/arena_cheater/ 與 node.lock；:7 Node 預檢；:23 npm/node、Playwright 依賴、Chromium ldd；:31 Vite config、npm scripts",
+"hit_lines": "1,3,7,9,17,19,23,25,27,31,34,35,37,38,42,44,48",
+"by_tag": "AOS:1,3,7,19,23,25,34,44,48; TMP:3,23,48; WSL:3; NODE:7,17,19,23,27,31,35,37,38,44; MAIL:9,17,25,38,42",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/tools/arena_verify/README.md",
+"role": "aos 工具說明",
+"premise_legacy": "是",
+"premise": ":9、:13、:15 /tmp/aos/arena_cheater/ 與 node.lock；:15 依序 `npm test`、`npm run build`；:19 要求 package.json／vite.config.ts／src/main.ts 與專案逐 byte 相同",
+"hit_lines": "1,7,9,13,15,19,21,23,29,31,37,41,43",
+"by_tag": "AOS:1,7,9,13,15,21,23,31,37,41,43; TMP:9,13,15,21; NODE:13,15,19,21,29,37,41",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/tools/review_move_check/README.md",
+"role": "aos 工具說明",
+"premise_legacy": "部分",
+"premise": ":3 針對 TypeScript 搬移審查；:29 /tmp；工具本身為 python3 唯讀掃描，未依賴 Node 執行",
+"hit_lines": "3,7,27,29,31",
+"by_tag": "NODE:3; AOS:7,27,29,31; TMP:29",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/import.md",
+"role": "wf 頂層文件",
+"premise_legacy": "是（歷史導入記錄）",
+"premise": ":5、:11、:17 /mnt/c WSL 路徑；:13 「尚無遊戲程式及 npm 指令」；:9 `.claude/commands/`（repo 無 .claude/ 目錄）",
+"hit_lines": "5,11,13,17",
+"by_tag": "WSL:5,11,17; NODE:13",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/notes/investigations/aos-feedback.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,5,11,12,13,17,21,25,29,30,31,36,38,40,44,46,48,51,52,53",
+"by_tag": "AOS:1,3,5,11,12,13,17,21,25,29,36,38,40,44,46,48,51,52,53; MAIL:5,30,31,52; NODE:13,17,25; TMP:21",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/aos-permissions.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,5,10,13,19,22,26,31,32,33,35,39,45,49,50,54,56,57,58,59,60,61,62",
+"by_tag": "AOS:1,5,10,13,19,26,31,32,33,35,39,45,49,50,54,57,58,59,60,61; MAIL:5,62; WSL:22,61; NODE:50,56",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "3,14,28,29,102,139",
+"by_tag": "AOS:3,29; NODE:14,28,102,139",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-1/README.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "5,9,14,16,18",
+"by_tag": "AOS:5,9,14,16; MAIL:18",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-1/dev.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "7,11,17,28,34,38,50,52,64,66,68,70,72,76,79,80",
+"by_tag": "MAIL:7,17,28,76,79; NODE:11,34,70,72,80; AOS:38,50,52,64,66,68,70,72,80",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-1/qa.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "7,9,17,21,27,29,37,43,45,59,61,63,69",
+"by_tag": "MAIL:7,17,21,27,29; NODE:9,27,37,59,61,63,69; AOS:37,43,45,61,63",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/README.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "3,5,9,19,20,21,22,23",
+"by_tag": "AOS:3,5,9,19,20,22,23; NODE:5; MAIL:21",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/dev.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,5,7,13,15,19,22,23,24,25,27,31,35,43,48,50",
+"by_tag": "AOS:1,5,13,15,19,22,23,27,31,43,50; NODE:5,7,15,25,31,35; TMP:13; MAIL:24; WSL:48",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/qa.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "5,9,17,25,27,33,35,39,41,47,51,53,55,57,62,65",
+"by_tag": "NODE:5,9,25,27,41,47; AOS:5,17,25,33,35,39,41,47,51,53,57,62,65; MAIL:55",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/review.md",
+"role": "調查筆記（歷史）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "7,15,17,23,25,31",
+"by_tag": "AOS:7,15,17,23,25; MAIL:7,31; NODE:17,23",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": "部門表（:19-25）列 main＝eca＋design／dev／qa／review／integration／kb；:47 mem_mb 規矩；:64、:77、:79 /tmp/aos/arena_cheater/ 暫存與留言板；:83、:85 Node.js 一次一個、全機共用 flock /tmp/aos/arena_cheater/locks/node.lock；:97-105 agent 形態（agent-fsm、aos-llm、eca-aos 窗口）；:41、:50、:59-62 信件與 DONE／BLOCKED／NEEDS-USER／FAILED",
+"hit_lines": "5,8,19,41,43,46,47,50,58,59,60,61,62,64,77,79,81,83,85,87,93,97,99,101,103,104,105",
+"by_tag": "AOS:5,8,19,43,46,47,50,58,61,62,64,77,79,83,85,97,99,101,103,104,105; MAIL:41,50,59,60,62,81,87,93,103; NODE:47,83,85; TMP:64,77,79,83,85",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/design/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": ":13、:50-55 以 aos 信件請 design 同步產品文件；:45 暫存 /tmp/aos/arena_cheater/design/",
+"hit_lines": "13,45,50,52,53,55,57",
+"by_tag": "MAIL:13,50,52,53,55,57; TMP:45; AOS:45",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/design/assets/audits/balance-step5-2026-11-24/README.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "11",
+"by_tag": "NODE:11",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/audits/balance-step5-2026-11-24/recheck.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "23",
+"by_tag": "NODE:23",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/audits/numbers-2026-11-24/README.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "9,23,41",
+"by_tag": "NODE:9,41; TMP:23; AOS:23",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/audits/pd10-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "15",
+"by_tag": "AOS:15",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/audits/pd10-2026-11-25/conclusions.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "49,51,58",
+"by_tag": "TMP:49,58; AOS:49,58; NODE:51,58",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/audits/pd10-2026-11-25/redraw-policy-v1.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "27",
+"by_tag": "NODE:27; AOS:27",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/pending-defaults.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "21",
+"by_tag": "MAIL:21",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/design/assets/plans/cheating-arena.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "13,17,23,33,99",
+"by_tag": "NODE:13,17,23,33,99",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": ":18 驗證一律 aos 工具 arena_verify（Node 鎖、systemd scope、4G／400%／256）；:19 Done when＝`npm test` 與 `npm run build` 回傳 0；:27 暫存 /tmp/aos/arena_cheater/dev/；:28 不能跑 Playwright；:32-38 信件表",
+"hit_lines": "16,18,19,27,28,32,34,35,36,38",
+"by_tag": "MAIL:16,32,34,35,36,38; NODE:18,19,28; AOS:18,27; TMP:27",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/dev/assets/ownership.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "53,57,59,63,79",
+"by_tag": "NODE:53,57,63,79; AOS:53,57,59,63; TMP:57",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/assets/pd10-2026-11-25/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "58,66",
+"by_tag": "TMP:58,66; AOS:58,66; NODE:66",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "29,31,33",
+"by_tag": "NODE:29; AOS:29,31,33; TMP:31",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/assets/v3-implementation-2026-11-25/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "17,25",
+"by_tag": "AOS:17; NODE:25",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "25,27,30,31,32,34",
+"by_tag": "TMP:25,30,31,32,34; AOS:25,27,30,31,32,34",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "40",
+"by_tag": "AOS:40",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "9,21",
+"by_tag": "AOS:9,21; TMP:21",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/integration/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": ":20 aos 工具批次；:36 暫存 /tmp/aos；:16-17 授權由 main 轉達於信；:40-42 信件表",
+"hit_lines": "16,17,20,25,36,40,42",
+"by_tag": "MAIL:16,17,20,25,40,42; AOS:20,36; TMP:36",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/integration/assets/release-checklist.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "8,9",
+"by_tag": "AOS:8; MAIL:9",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/integration/improvements.md",
+"role": "部門改進清單",
+"premise_legacy": "是",
+"premise": "提案與工具皆針對 aos 工具／agent-fsm／arena_e2e（Playwright）的改進",
+"hit_lines": "6",
+"by_tag": "MAIL:6",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/kb/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": ":13-16 管 wf/aos 與 wf/tools；:30 暫存 /tmp/aos；:34-37 信件表",
+"hit_lines": "13,14,16,24,30,34,36,37",
+"by_tag": "AOS:13,14,16,30; MAIL:24,34,36,37; TMP:30",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/kb/improvements.md",
+"role": "部門改進清單",
+"premise_legacy": "是",
+"premise": "提案與工具皆針對 aos 工具／agent-fsm／arena_e2e（Playwright）的改進",
+"hit_lines": "3",
+"by_tag": "AOS:3",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/letters.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": "整份定義 aos 信件的開工信與回信格式；:14 「資源規矩：要不要拿 Node 鎖」",
+"hit_lines": "1,5,7,14,16,18,20,26,28,30",
+"by_tag": "MAIL:1,5,7,16,18,20,26,28,30; NODE:14",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/qa/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": ":10 `npm run test:e2e`；:18 arena_e2e（預檢、乾淨副本、Node 鎖、systemd scope）；:23 Playwright 寫 test-results/；:26 暫存 /tmp/aos；:30-38 信件表；:42-44 e2e 基準 json",
+"hit_lines": "10,16,18,23,26,30,32,33,36,38,44,46",
+"by_tag": "NODE:10,18,23,44; MAIL:16,30,32,33,36,38; AOS:18,26,46; TMP:26",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/qa/assets/v3-first-slice-2026-11-25/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "11,13,24,42,49,51,64,68,72",
+"by_tag": "NODE:11,13,24,49,51,64,72; TMP:11,13,68; AOS:11,13,42,68; MAIL:13,64",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/qa/assets/v3-followups-2026-11-25/README.md",
+"role": "部門長期產出（規格／計畫／證據）",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "7,28",
+"by_tag": "NODE:7,28",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/qa/improvements.md",
+"role": "部門改進清單",
+"premise_legacy": "是",
+"premise": "提案與工具皆針對 aos 工具／agent-fsm／arena_e2e（Playwright）的改進",
+"hit_lines": "5,9,24,27,31,35,39,45,51,62",
+"by_tag": "AOS:5,9,24,31,35,39,45,51; NODE:9,31,39,45,62; MAIL:27,39; TMP:35",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/review/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"premise_legacy": "是",
+"premise": ":20 可寫 wf/aos/tools/review_*/；:23 暫存 /tmp/aos；:27-29 信件表",
+"hit_lines": "20,23,27,29",
+"by_tag": "AOS:20,23; TMP:23; MAIL:27,29",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/review/assets/review-checklist.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "5,11,20",
+"by_tag": "MAIL:5; NODE:11; AOS:20",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/improvements.md",
+"role": "部門改進清單",
+"premise_legacy": "是",
+"premise": "提案與工具皆針對 aos 工具／agent-fsm／arena_e2e（Playwright）的改進",
+"hit_lines": "5",
+"by_tag": "AOS:5",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/org/review/tool-rereview-2026-11-23.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,5,7,9,13,15,21,23,25",
+"by_tag": "AOS:1,3,5,7,9,13,15,21,23,25; NODE:3,7,13,15; TMP:23",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/tool-review-2026-11-23.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,7,9,13,19,25,29",
+"by_tag": "AOS:1,3,7,13,19,25,29; NODE:3,7,9,29; MAIL:7; TMP:25",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/tool-review-final-2026-11-23.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,9,13,14,16",
+"by_tag": "AOS:1,9,13,14,16; NODE:3,9,13",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/v3-e2e-followups-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "5,33,35",
+"by_tag": "NODE:5,33,35",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/v3-e2e-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "5,13,15,41,43",
+"by_tag": "NODE:5,13,15,41,43",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/v3-first-slice-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "7,41,43",
+"by_tag": "NODE:7,43; TMP:41; AOS:41",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/workspace-tool-final-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,7,9,13,15,17",
+"by_tag": "AOS:1,3,13,15,17; NODE:7,9,13; TMP:15,17",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/workspace-tool-rereview-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,7,15,17,21",
+"by_tag": "AOS:1,7,17,21; NODE:3,15; TMP:17,21; WSL:21",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/org/review/workspace-tool-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"premise_legacy": "記錄性質",
+"premise": "記錄當時（2026-11）舊環境的驗證與流程：npm test／build、Playwright E2E、arena_verify／arena_e2e、/tmp/aos 暫存；非現役規範，但內含的路徑與指令在現役環境不可重現",
+"hit_lines": "1,3,5,7,9,11,13,17,25,27,31",
+"by_tag": "AOS:1,3,7,17,25,31; NODE:3,5,9,11,13,25,27,31; WSL:9; TMP:31",
+"active_counterpart": "現役驗證見 testing.md、dev-env.md（Godot headless）"
+},
+{
+"file": "wf/workflows/common/code-map.md",
+"role": "現役工作流文件",
+"premise_legacy": "否",
+"premise": ":25 舊版對照列：src/arena、src/game、tests/README、tools/parity-oracle.mjs",
+"hit_lines": "25",
+"by_tag": "NODE:25",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/common/conventions.md",
+"role": "現役工作流文件",
+"premise_legacy": "否",
+"premise": ":12 「現有 npm lockfile 隨舊版保留」",
+"hit_lines": "12",
+"by_tag": "NODE:12",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/common/data-files-fmt.md",
+"role": "現役工作流文件",
+"premise_legacy": "否",
+"premise": ":54-71 與 aos `$env`／`$ref` 的設計對照（外部專案 ~/repo/simple_tools/aos），非執行前提",
+"hit_lines": "54,56,58,68,71",
+"by_tag": "AOS:54,56,58,68,71",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/common/user.md",
+"role": "現役工作流文件",
+"premise_legacy": "否（敘述）",
+"premise": ":38、:48 WSL git 設定（現役：commit 身分 fallback）；:74 Godot 與 Node 一律主 agent 串行；:82 2026-11-18 歷史輪次",
+"hit_lines": "38,48,74,82",
+"by_tag": "WSL:38,48; NODE:74,82",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/decisions.md",
+"role": "現役工作流文件",
+"premise_legacy": "是（歷史決策列）",
+"premise": ":21-24 決策列：kb 為 agent-fsm、Node 一次一件（arena_verify／arena_e2e／flock／systemd）、aos 多 agent 協作；表中無「已作廢」標記",
+"hit_lines": "21,22,23,24",
+"by_tag": "AOS:21,22,23,24; NODE:23",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/dev-env.md",
+"role": "現役工作流文件",
+"premise_legacy": "否",
+"premise": ":7 無需 Node／npm；:20 舊 TS／Vite 保留供對照",
+"hit_lines": "7,20",
+"by_tag": "NODE:7,20",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/testing.md",
+"role": "現役工作流文件",
+"premise_legacy": "否",
+"premise": ":5、:20 舊 Node 工作與 Vitest／Playwright 案例保留供盤點",
+"hit_lines": "5,20",
+"by_tag": "NODE:5,20",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/workflows/tidy/gotchas.md",
+"role": "現役工作流文件",
+"premise_legacy": "否",
+"premise": ":39 CRLF 在 Linux／WSL 的 .sh 問題（工具提示，非流程前提）",
+"hit_lines": "39",
+"by_tag": "WSL:39",
+"active_counterpart": "dev-env.md:7、testing.md:5、tools/GODOT-TOOLS.md、.github/workflows/pages.yml（Godot headless 匯入＋runner）"
+},
+{
+"file": "wf/aos/defs/*（8 個子資料夾，非 md 檔）",
+"role": "aos agent 定義檔",
+"premise_legacy": "是",
+"premise": "_entry／body.json／fsm.json／interfaces.json／loop.json／system.txt 皆為 aos agent-fsm 定義（design、dev、dev-items、integration、kb、qa、qa-triage、review，另 daemon/_entry、daemon.json）；非 md 定義檔共 90 個，git grep 命中 50 個（各 1 行）",
+"hit_lines": "每檔 1 行",
+"by_tag": "AOS",
+"active_counterpart": "現役：user.md「2026-12-08 本輪最新要求」（主 agent 派 sub agent、無 aos 部門）；dev-env.md:7（無需 Node／npm）；user.md:74（Godot headless 由主 agent 串行、暫存導向 .tools/）；testing.md:5"
+},
+{
+"file": "wf/aos/tools/arena_e2e/*.py、_tooldef.json、_entry.json",
+"role": "aos 工具程式",
+"premise_legacy": "是",
+"premise": "runner.py 啟動 Node／Playwright E2E；tool.py、test_*.py、_tooldef.json 命中共 8 檔",
+"hit_lines": "runner.py 12 行等",
+"by_tag": "NODE,TMP,AOS",
+"active_counterpart": "現役 E2E 不存在；Godot 場景測試見 testing.md、tests/GodotUI/"
+},
+{
+"file": "wf/aos/tools/arena_verify/*.py、_tooldef.json、_metainfo.json",
+"role": "aos 工具程式",
+"premise_legacy": "是",
+"premise": "tool.py 依序跑 npm test／npm run build，flock /tmp/aos/arena_cheater/locks/node.lock",
+"hit_lines": "tool.py 11 行、test_tool.py 7 行、_tooldef.json 4 行",
+"by_tag": "NODE,TMP,AOS",
+"active_counterpart": "tools/godot-env.ps1 Invoke-GodotHeadless（dev-env.md:11-14）"
+},
+{
+"file": "wf/aos/tools/review_move_check/scan.py、test_check.py",
+"role": "aos 工具程式",
+"premise_legacy": "部分",
+"premise": "審查 TypeScript 純搬移（命中為說明字串）",
+"hit_lines": "scan.py 3 行",
+"by_tag": "NODE,AOS,TMP",
+"active_counterpart": "—"
+},
+{
+"file": "wf/org/dev/assets、wf/org/qa/assets 的 json／log／patch 證據",
+"role": "部門歷史證據（資料）",
+"premise_legacy": "記錄性質",
+"premise": "verify／manifest／result／build.log／test.log 記錄當時 npm test／build、Playwright 的實跑輸出與 /tmp/aos 路徑（清單見 raw/t6-nonmd-hits.txt）",
+"hit_lines": "73 檔共 380 行命中",
+"by_tag": "NODE,AOS,TMP",
+"active_counterpart": "—"
+},
+{
+"file": "wf/org/kb/assets/big-lists-baseline.csv",
+"role": "部門歷史證據（資料）",
+"premise_legacy": "記錄性質",
+"premise": "大清單基準快照，內含 aos 相關路徑字串",
+"hit_lines": "2 行",
+"by_tag": "AOS",
+"active_counterpart": "—"
+}
+]
+}

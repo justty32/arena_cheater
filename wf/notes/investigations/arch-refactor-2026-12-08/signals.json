@@ -1,0 +1,1181 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "kind",
+  "file",
+  "line",
+  "signal",
+  "emitter",
+  "receiver",
+  "scope",
+  "note"
+ ],
+ "rows": [
+  {
+   "kind": "declare",
+   "file": "src/Godot/Classic/classic_board.gd",
+   "line": "3",
+   "signal": "unit_selected(id: String)",
+   "emitter": "classic_board.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_board.gd",
+   "line": "22",
+   "signal": "resized",
+   "emitter": "resized",
+   "receiver": "_place_buttons",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_board.gd",
+   "line": "48",
+   "signal": "pressed",
+   "emitter": "button.pressed",
+   "receiver": "_pick.bind(unit.id",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_board.gd",
+   "line": "49",
+   "signal": "focus_entered",
+   "emitter": "button.focus_entered",
+   "receiver": "queue_redraw",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_board.gd",
+   "line": "50",
+   "signal": "focus_exited",
+   "emitter": "button.focus_exited",
+   "receiver": "queue_redraw",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Classic/classic_board.gd",
+   "line": "60",
+   "signal": "unit_selected",
+   "emitter": "classic_board.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Classic/classic_view.gd",
+   "line": "3",
+   "signal": "mode_requested(mode: String, seed: int, speed: float)",
+   "emitter": "classic_view.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_view.gd",
+   "line": "53",
+   "signal": "resized",
+   "emitter": "resized",
+   "receiver": "_layout_body",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_view.gd",
+   "line": "98",
+   "signal": "unit_selected",
+   "emitter": "classic_board.gd",
+   "receiver": "_select_unit",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_view.gd",
+   "line": "100",
+   "signal": "toggled",
+   "emitter": "motion.toggled",
+   "receiver": "_board.set_reduced_motion",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Classic/classic_view.gd",
+   "line": "174",
+   "signal": "mode_requested",
+   "emitter": "classic_view.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Classic/classic_view.gd",
+   "line": "286",
+   "signal": "pressed",
+   "emitter": "button.pressed",
+   "receiver": "callback",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "4",
+   "signal": "cast_requested(target: Dictionary)",
+   "emitter": "arena_field.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "5",
+   "signal": "targeted(target: Dictionary)",
+   "emitter": "arena_field.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "6",
+   "signal": "card_dropped(hand_id: int, target: Dictionary)",
+   "emitter": "arena_field.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": "全 src 搜尋未發現 emit；僅 arena_view.gd:73 連線（接收函式 drop_card 為空操作 pass，arena_view.gd:245）"
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "53",
+   "signal": "draw",
+   "emitter": "_venue.draw",
+   "receiver": "_draw_venue",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "56",
+   "signal": "mouse_exited",
+   "emitter": "mouse_exited",
+   "receiver": "leave_field",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "57",
+   "signal": "resized",
+   "emitter": "resized",
+   "receiver": "func():",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "60",
+   "signal": "visibility_changed",
+   "emitter": "visibility_changed",
+   "receiver": "clear_interaction",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "173",
+   "signal": "targeted",
+   "emitter": "arena_field.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Field/arena_field.gd",
+   "line": "209",
+   "signal": "cast_requested",
+   "emitter": "arena_field.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "3",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "4",
+   "signal": "save_failed(message: String)",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "104",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "110",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "148",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "199",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/input_config.gd",
+   "line": "247",
+   "signal": "save_failed",
+   "emitter": "input_config.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "3",
+   "signal": "ui_scale_requested(value: float)",
+   "emitter": "settings_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "4",
+   "signal": "layout_reset_requested",
+   "emitter": "settings_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "disconnect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "42",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "_config.changed.disconnect(_refresh)",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "disconnect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "43",
+   "signal": "save_failed",
+   "emitter": "input_config.gd",
+   "receiver": "_config.save_failed.disconnect(_show_save_error)",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "45",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "_refresh",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "46",
+   "signal": "save_failed",
+   "emitter": "input_config.gd",
+   "receiver": "_show_save_error",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "100",
+   "signal": "value_changed",
+   "emitter": "spin.value_changed",
+   "receiver": "_set_option.bind(key",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "105",
+   "signal": "toggled",
+   "emitter": "toggle.toggled",
+   "receiver": "_set_option.bind(key",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "113",
+   "signal": "value_changed",
+   "emitter": "_layout_scale.value_changed",
+   "receiver": "_request_layout_scale",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "115",
+   "signal": "layout_reset_requested",
+   "emitter": "settings_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": "Widgets.button(layout, \"ResetLayout\", \"還原全部布局\", func(): layout_reset_requested.e"
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "123",
+   "signal": "tab_changed",
+   "emitter": "tabs.tab_changed",
+   "receiver": "func(_index: int): _clear_capture(",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "130",
+   "signal": "close_requested",
+   "emitter": "close_requested",
+   "receiver": "hide",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "131",
+   "signal": "visibility_changed",
+   "emitter": "visibility_changed",
+   "receiver": "_on_visibility_changed",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Input/settings_panel.gd",
+   "line": "280",
+   "signal": "ui_scale_requested",
+   "emitter": "settings_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "4",
+   "signal": "editing_changed(enabled: bool)",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "5",
+   "signal": "message(text: String)",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "6",
+   "signal": "ui_scale_changed(value: float)",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "62",
+   "signal": "resized",
+   "emitter": "_surface.resized",
+   "receiver": "_arrange",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "134",
+   "signal": "gui_input",
+   "emitter": "panel.title_handle.gui_input",
+   "receiver": "_gesture.begin.bind(id, false",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "135",
+   "signal": "gui_input",
+   "emitter": "panel.grip.gui_input",
+   "receiver": "_gesture.begin.bind(id, true",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "136",
+   "signal": "pressed",
+   "emitter": "panel.collapse_button.pressed",
+   "receiver": "_toggle_collapsed.bind(id",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "144",
+   "signal": "about_to_popup",
+   "emitter": "panel.options.about_to_popup",
+   "receiver": "_update_menu.bind(id",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "145",
+   "signal": "id_pressed",
+   "emitter": "menu.id_pressed",
+   "receiver": "_choose_option.bind(id",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "186",
+   "signal": "editing_changed",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "209",
+   "signal": "ui_scale_changed",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "224",
+   "signal": "ui_scale_changed",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Layout/arena_layout.gd",
+   "line": "263",
+   "signal": "message",
+   "emitter": "arena_layout.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Layout/layout_panel.gd",
+   "line": "63",
+   "signal": "resized",
+   "emitter": "resized",
+   "receiver": "_fit",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/arena_match_setup.gd",
+   "line": "21",
+   "signal": "draft_changed",
+   "emitter": "pregame_panel.gd",
+   "receiver": "_preview",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/arena_match_setup.gd",
+   "line": "22",
+   "signal": "start_requested",
+   "emitter": "pregame_panel.gd",
+   "receiver": "_commit",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/arena_match_setup.gd",
+   "line": "23",
+   "signal": "visibility_changed",
+   "emitter": "_panel.visibility_changed",
+   "receiver": "_visibility_changed",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "3",
+   "signal": "draft_changed",
+   "emitter": "pregame_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "4",
+   "signal": "start_requested",
+   "emitter": "pregame_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "76",
+   "signal": "start_requested",
+   "emitter": "pregame_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "78",
+   "signal": "text_changed",
+   "emitter": "seed_input.text_changed",
+   "receiver": "func(_text: String): draft_changed.emit(",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "79",
+   "signal": "value_changed",
+   "emitter": "opponent_count.value_changed",
+   "receiver": "_opponent_count_changed",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "80",
+   "signal": "item_selected",
+   "emitter": "difficulty.item_selected",
+   "receiver": "func(_index: int): draft_changed.emit(",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "81",
+   "signal": "item_selected",
+   "emitter": "supporter.item_selected",
+   "receiver": "func(_index: int): draft_changed.emit(",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "82",
+   "signal": "close_requested",
+   "emitter": "close_requested",
+   "receiver": "hide",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "83",
+   "signal": "visibility_changed",
+   "emitter": "visibility_changed",
+   "receiver": "_restore_focus",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "84",
+   "signal": "size_changed",
+   "emitter": ".size_changed",
+   "receiver": "_fit_open_window, CONNECT_DEFERRED",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "101",
+   "signal": "draft_changed",
+   "emitter": "pregame_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/Pregame/pregame_panel.gd",
+   "line": "135",
+   "signal": "draft_changed",
+   "emitter": "pregame_panel.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_controls.gd",
+   "line": "19",
+   "signal": "visibility_changed",
+   "emitter": "settings.visibility_changed",
+   "receiver": "_settings_changed",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_controls.gd",
+   "line": "24",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "_bindings_changed",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_controls.gd",
+   "line": "25",
+   "signal": "save_failed",
+   "emitter": "input_config.gd",
+   "receiver": "_save_failed",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "disconnect",
+   "file": "src/Godot/arena_controls.gd",
+   "line": "34",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "config.changed.disconnect(_bindings_changed)",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "disconnect",
+   "file": "src/Godot/arena_controls.gd",
+   "line": "35",
+   "signal": "save_failed",
+   "emitter": "input_config.gd",
+   "receiver": "config.save_failed.disconnect(_save_failed)",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "8",
+   "signal": "changed",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "9",
+   "signal": "cast_committed(card_id: String, target: Dictionary)",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "10",
+   "signal": "confirm_requested",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "11",
+   "signal": "feedback(message: String)",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "disconnect",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "27",
+   "signal": "changed",
+   "emitter": "arena_hand.gd",
+   "receiver": "input_config.disconnect(\"changed\", _refresh_bindings)",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "30",
+   "signal": "changed",
+   "emitter": "input_config.gd (untyped var, 字串連線)",
+   "receiver": "_refresh_bindings (arena_hand.gd:92)",
+   "scope": "custom",
+   "note": "input_config.connect(\"changed\", _refresh_bindings)；setter 內重連"
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "85",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "90",
+   "signal": "changed",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "117",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "132",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "137",
+   "signal": "confirm_requested",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "163",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "170",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "181",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "189",
+   "signal": "cast_committed",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "200",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/arena_hand.gd",
+   "line": "210",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "71",
+   "signal": "targeted",
+   "emitter": "arena_field.gd",
+   "receiver": "inspect_target",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "72",
+   "signal": "cast_requested",
+   "emitter": "arena_field.gd",
+   "receiver": "aim_at",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "73",
+   "signal": "card_dropped",
+   "emitter": "arena_field.gd",
+   "receiver": "drop_card",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "77",
+   "signal": "button_down",
+   "emitter": "toggle.button_down",
+   "receiver": "func(): status_before_press = state.status",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "90",
+   "signal": "feedback",
+   "emitter": "arena_hand.gd",
+   "receiver": "func(message): feedback.text = message",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "91",
+   "signal": "changed",
+   "emitter": "input_config.gd",
+   "receiver": "refresh",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "92",
+   "signal": "cast_committed",
+   "emitter": "arena_hand.gd",
+   "receiver": "field.notice_cast",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "93",
+   "signal": "confirm_requested",
+   "emitter": "arena_hand.gd",
+   "receiver": "func(): field.confirm_saved_target(",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "109",
+   "signal": "resized",
+   "emitter": "resized",
+   "receiver": "_layout",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "117",
+   "signal": "editing_changed",
+   "emitter": "arena_layout.gd",
+   "receiver": "controls.on_layout_editing",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "118",
+   "signal": "message",
+   "emitter": "arena_layout.gd",
+   "receiver": "func(message): feedback.text = message",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "119",
+   "signal": "ui_scale_requested",
+   "emitter": "settings_panel.gd",
+   "receiver": "layout_host.set_ui_scale",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "120",
+   "signal": "layout_reset_requested",
+   "emitter": "settings_panel.gd",
+   "receiver": "layout_host.reset_layout",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/arena_view.gd",
+   "line": "121",
+   "signal": "ui_scale_changed",
+   "emitter": "arena_layout.gd",
+   "receiver": "controls.settings.set_layout_scale",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/card_button.gd",
+   "line": "3",
+   "signal": "drag_started(hand_id: int)",
+   "emitter": "card_button.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": "有 emit（card_button.gd:22,32,33），src 內全搜 .connect 無接收者"
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/card_button.gd",
+   "line": "4",
+   "signal": "drag_cancelled",
+   "emitter": "card_button.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": "有 emit（card_button.gd:22,32,33），src 內全搜 .connect 無接收者"
+  },
+  {
+   "kind": "declare",
+   "file": "src/Godot/card_button.gd",
+   "line": "5",
+   "signal": "drag_finished",
+   "emitter": "card_button.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": "有 emit（card_button.gd:22,32,33），src 內全搜 .connect 無接收者"
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/card_button.gd",
+   "line": "22",
+   "signal": "drag_started",
+   "emitter": "card_button.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/card_button.gd",
+   "line": "32",
+   "signal": "drag_cancelled",
+   "emitter": "card_button.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "emit",
+   "file": "src/Godot/card_button.gd",
+   "line": "33",
+   "signal": "drag_finished",
+   "emitter": "card_button.gd",
+   "receiver": "",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/hand_cards.gd",
+   "line": "20",
+   "signal": "pressed",
+   "emitter": "button.pressed",
+   "receiver": "hand.select_card.bind(instance.id",
+   "scope": "builtin",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/main.gd",
+   "line": "56",
+   "signal": "mode_requested",
+   "emitter": "classic_view.gd",
+   "receiver": "_mount_classic",
+   "scope": "custom",
+   "note": ""
+  },
+  {
+   "kind": "connect",
+   "file": "src/Godot/widgets.gd",
+   "line": "13",
+   "signal": "pressed",
+   "emitter": "b.pressed",
+   "receiver": "action",
+   "scope": "builtin",
+   "note": ""
+  }
+ ],
+ "meta": {
+  "emit_signal_calls": "0 (grep emit_signal over src)",
+  "method": "regex 掃 src/**/*.gd 的 `signal `、`.connect(`、`.disconnect(`、`.emit(`；scope=custom 為專案宣告的 signal，builtin 為 Godot 節點內建 signal；builtin 的 emit 僅 pressed.emit 之類不在 src（只在 tests）。emitter 欄對 custom 為宣告檔。"
+ }
+}

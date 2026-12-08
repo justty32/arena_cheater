@@ -1,0 +1,20 @@
+{"contract": "wf-table/1", "source": "open-questions.md", "extracted": "2026-12-08",
+ "columns": ["id", "question", "decider", "options", "scope"],
+ "rows": [
+  {"id": "Q01", "question": "舊 TS／網頁原型留在 src/ 還是移走", "decider": "使用者", "options": "A 原地保留；B 移到 legacy/web/src（oracle :10 已預留）；C 刪除（需授權）", "scope": "A：無；B：metadata.gd :6,:38,:170、meta 141 列、src/Classic/README.md 連結、code-map；C：另失去 parity 重產能力與 Vitest／Playwright 對照，conventions C11 要改"},
+  {"id": "Q02", "question": "執行期 balance 資料是否搬離 src/arena/data", "decider": "設計者", "options": "A 不動；B 搬到新資料夾（data/ 或 src 內新位置）", "scope": "B：src 2、export 2、tests 4、tools 1、文件 4（legacy-ts.md 末節）"},
+  {"id": "Q03", "question": "Classic 與 Core 是否共用模擬基礎", "decider": "設計者", "options": "A 各自獨立；B 抽共用小件（STEP、LCG、seed 正規化、累積器）；C 統一引擎框架", "scope": "B：battle_engine、arena_engine、arena_shared，parity classic 4 case 與 arena 22 case 要求 RNG 次序與 state 鍵不變；distance 同名異義要改名；C：另牽動 classic_view／main 的掛載與 2 支 UI 測試"},
+  {"id": "Q04", "question": "是否引入 class_name", "decider": "設計者", "options": "A 不引入，維持路徑 preload；B 只給核心與公開模組；C 全面", "scope": "B／C：class_name 進全域命名空間，須避開 addons/godot_mcp 的 42 支腳本與內建類名；可減少 tests 30 處路徑與 src 81 條邊的搬檔成本；conventions C02「保留資源路徑」要重新解讀"},
+  {"id": "Q05", "question": "核心 7 層 extends 鏈的去留", "decider": "設計者", "options": "A 保留鏈；B 保留鏈但按領域重切層；C 改組合（子系統物件＋engine facade）", "scope": "B／C：Core 7 檔＋AI 4 檔；只要 facade 方法名不變，介面 4 檔與 Core 測試只受私有函式影響（opponent_cases 6 處）；C 須處理共用欄位（arena_shared.gd:8-15）與 combat:103、damage:147-155 的跨層點"},
+  {"id": "Q06", "question": "AI 對 engine 私有函式的依賴怎麼處理", "decider": "設計者", "options": "A 維持；B 公開化 _card_fighter／_position_at；C 給 AI 一個窄的唯讀查詢介面", "scope": "B：2 個函式改名＋geometry 3 處＋opponents:58＋opponent_cases 6 處；C：AI 4 檔 98 處 engine.* 引用"},
+  {"id": "Q07", "question": "介面寫 state.speed 等 7 處是否收回核心", "decider": "設計者", "options": "A 維持（Classic 已文件化）；B 加核心 setter（set_speed、set_supported、暫停旗標）", "scope": "B：arena_view 4 處、match_setup 1、classic_view 2；src/Classic/README.md:11；UI 測試對 speed 的用法另計"},
+  {"id": "Q08", "question": "parity 測試是否保留", "decider": "使用者", "options": "A 保留凍結 fixtures；B 保留但允許改 state 形狀時以 Godot 輸出重錄；C 退役", "scope": "A：新架構不得改 state 鍵、RNG 次序與 log 文案；B：需定重錄程序，失去與舊 TS 的獨立對照；C：刪 parity.gd 引用與 905,485 B fixture，testing.md、code-map 要改"},
+  {"id": "Q09", "question": "metadata.gd 對舊 TS 與 wf spec 的斷言怎麼處理", "decider": "使用者", "options": "A 維持；B 改為只驗 meta 欄位形狀、不驗檔案存在；C 把 meta 的 source_path 改指新位置", "scope": "metadata.gd :6,:38,:50-58,:167-172；meta 201 列；影響 Q01 與 v3-first-slice spec 能否封存"},
+  {"id": "Q10", "question": "UI 測試的私有成員耦合是否在本輪處理", "decider": "使用者", "options": "A 不處理，介面拆檔時跟著改名；B 給介面加測試用公開查詢；C 重寫受影響測試", "scope": "私有 75 處／8 檔、view／hand 成員約 201 處；與「codex 少寫少跑測試」直接相關"},
+  {"id": "Q11", "question": "arena_layout 以 view.get 反射取控制項的方式", "decider": "設計者", "options": "A 維持；B view／hand 提供具名控制項清單；C layout 自建或由組裝者注入", "scope": "arena_layout.gd:48-107 的 23 處、arena_view、arena_hand；layout_cases 26 處私有存取"},
+  {"id": "Q12", "question": "CI runner 清單的維護方式", "decider": "設計者", "options": "A 維持 pages.yml 寫死 10 條；B 單一聚合 runner；C 維持寫死但文件改為連到 pages.yml", "scope": "pages.yml:64-74、dev-env.md、testing.md、tests/README.md、code-map.md"},
+  {"id": "Q13", "question": "aos／org 部門文件整份封存與否", "decider": "使用者", "options": "A 全部封存（wf/aos、org 規範與部門 README）；B 只封存 aos，保留 org 的 assets 當資料庫；C 保留但加過時標記", "scope": "整份過時 24 md＋wf/aos defs 99 檔、tools 3 組；wf/org 全部 208 檔約 9.5 MB；SESSION-LOG 3 條、WAIT_USER 1 條 org 項；INDEX:30、WORKFLOWS:49"},
+  {"id": "Q14", "question": "已實作的 spec 是否現在封存", "decider": "使用者", "options": "A 封存 bear-trap.md、v3-first-slice.md、v3-sandbox spec；B 等 V3 策劃確認後再封存", "scope": "v3-first-slice.md 封存前須先處理 Q09；另修 2 處直連封存檔、補 archive/README 一列"},
+  {"id": "Q15", "question": "src/Godot 子資料夾是否依新架構重排", "decider": "設計者", "options": "A 維持 Field／Layout／Input／Pregame／Classic；B 重排", "scope": "B：被搬檔的 preload 字串、tests 路徑；匯出靠 main.tscn 相依閉包不必改，但若 include_filter 要精確也得改"},
+  {"id": "Q16", "question": "規矩衝突的裁定：搬完就跑驗證、清舊前須 push", "decider": "使用者", "options": "A 本輪改為批次末由主控跑一次驗證；B 照 refactor 每塊驗證；另定清舊是否須 push", "scope": "refactor/README.md:19、moving-things.md:13-14、user.md:44,74；決定 codex 任務書的驗證段"}
+ ]}

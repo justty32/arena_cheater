@@ -1,0 +1,247 @@
+{
+"contract": "wf-table/1",
+"source": "docs-inventory-top.md",
+"extracted": "2026-12-08",
+"columns": [
+"file",
+"line",
+"level",
+"heading"
+],
+"rows": [
+{
+"file": "README.md",
+"line": "1",
+"level": "1",
+"heading": "arena_cheater"
+},
+{
+"file": "README.md",
+"line": "5",
+"level": "2",
+"heading": "本機入口"
+},
+{
+"file": "README.md",
+"line": "13",
+"level": "2",
+"heading": "開發與發布狀態"
+},
+{
+"file": "README.md",
+"line": "17",
+"level": "2",
+"heading": "專案文件"
+},
+{
+"file": "PROJECT.md",
+"line": "1",
+"level": "1",
+"heading": "PROJECT — arena_cheater"
+},
+{
+"file": "PROJECT.md",
+"line": "3",
+"level": "2",
+"heading": "現況（2026-12-08）"
+},
+{
+"file": "PROJECT.md",
+"line": "13",
+"level": "2",
+"heading": "原始需求"
+},
+{
+"file": "PROJECT.md",
+"line": "19",
+"level": "2",
+"heading": "最新來源與捕獸夾切片（2026-11-23）"
+},
+{
+"file": "PROJECT.md",
+"line": "25",
+"level": "2",
+"heading": "V3 戰鬥第一切片（2026-11-25）"
+},
+{
+"file": "PROJECT.md",
+"line": "31",
+"level": "2",
+"heading": "V2 需求方向（2026-11-17）"
+},
+{
+"file": "PROJECT.md",
+"line": "39",
+"level": "2",
+"heading": "前版規劃方向（2026-11-11，資源與固定卡列由 V2 取代）"
+},
+{
+"file": "PROJECT.md",
+"line": "59",
+"level": "2",
+"heading": "快版試玩回饋與暫停出牌"
+},
+{
+"file": "PROJECT.md",
+"line": "69",
+"level": "2",
+"heading": "原型階段已確認方向（2026-10-29）"
+},
+{
+"file": "PROJECT.md",
+"line": "81",
+"level": "2",
+"heading": "使用者戰鬥需求原文"
+},
+{
+"file": "PROJECT.md",
+"line": "119",
+"level": "2",
+"heading": "舊原型與尚未定案的玩法"
+},
+{
+"file": "PROJECT.md",
+"line": "125",
+"level": "2",
+"heading": "技術與參考範圍"
+},
+{
+"file": "PROJECT.md",
+"line": "131",
+"level": "2",
+"heading": "現況與下一階段"
+},
+{
+"file": "AGENTS.md",
+"line": "1",
+"level": "1",
+"heading": "arena_cheater — AI agent 專案備忘"
+},
+{
+"file": "AGENTS.md",
+"line": "5",
+"level": "2",
+"heading": "開場與入口"
+},
+{
+"file": "AGENTS.md",
+"line": "15",
+"level": "2",
+"heading": "鐵律（always-on，隨時適用）"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "1",
+"level": "1",
+"heading": "經典戰鬥原型"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "5",
+"level": "2",
+"heading": "已確認的戰鬥基礎"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "13",
+"level": "2",
+"heading": "試玩操作"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "19",
+"level": "2",
+"heading": "目前的試玩設定"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "33",
+"level": "2",
+"heading": "戰鬥演出"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "41",
+"level": "2",
+"heading": "邏輯與畫面邊界"
+},
+{
+"file": "docs/classic-prototype.md",
+"line": "47",
+"level": "2",
+"heading": "驗證與後續調整"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "1",
+"level": "1",
+"heading": "詐賭競技場原型"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "5",
+"level": "2",
+"heading": "試玩操作"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "49",
+"level": "2",
+"heading": "圓場與戰鬥"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "63",
+"level": "3",
+"heading": "時限與勝負"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "71",
+"level": "3",
+"heading": "現值與暫定範圍"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "75",
+"level": "2",
+"heading": "卡牌與資源設定"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "87",
+"level": "2",
+"heading": "畫面與模擬邊界"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "93",
+"level": "2",
+"heading": "尚未完成的內容"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "103",
+"level": "2",
+"heading": "捕獸夾驗證與已知限制"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "109",
+"level": "2",
+"heading": "V3 驗收與已知限制"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "113",
+"level": "2",
+"heading": "對手巫師策略"
+},
+{
+"file": "docs/combat-prototype.md",
+"line": "121",
+"level": "2",
+"heading": "驗證"
+}
+]
+}

@@ -1,0 +1,1817 @@
+{
+"contract": "wf-table/1",
+"source": "files-inventory.md",
+"extracted": "2026-12-08",
+"columns": [
+"path",
+"depth",
+"direct",
+"total",
+"direct_small",
+"total_small",
+"direct_bytes",
+"total_bytes"
+],
+"rows": [
+{
+"path": ".",
+"depth": "0",
+"direct": "14",
+"total": "869",
+"direct_small": "8",
+"total_small": "287",
+"direct_bytes": "71380",
+"total_bytes": "14203904"
+},
+{
+"path": ".agents",
+"depth": "1",
+"direct": "0",
+"total": "38",
+"direct_small": "0",
+"total_small": "3",
+"direct_bytes": "0",
+"total_bytes": "254979"
+},
+{
+"path": ".agents/skills",
+"depth": "2",
+"direct": "3",
+"total": "38",
+"direct_small": "1",
+"total_small": "3",
+"direct_bytes": "13971",
+"total_bytes": "254979"
+},
+{
+"path": ".agents/skills/game-ui-ux",
+"depth": "3",
+"direct": "1",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "10287",
+"total_bytes": "17964"
+},
+{
+"path": ".agents/skills/game-ui-ux/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "7677",
+"total_bytes": "7677"
+},
+{
+"path": ".agents/skills/godot-animation",
+"depth": "3",
+"direct": "1",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "7844",
+"total_bytes": "15294"
+},
+{
+"path": ".agents/skills/godot-animation/assets",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "2328",
+"total_bytes": "2328"
+},
+{
+"path": ".agents/skills/godot-animation/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "5122",
+"total_bytes": "5122"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent",
+"depth": "3",
+"direct": "3",
+"total": "15",
+"direct_small": "1",
+"total_small": "2",
+"direct_bytes": "9086",
+"total_bytes": "60969"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/agents",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "334",
+"total_bytes": "334"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/references",
+"depth": "4",
+"direct": "6",
+"total": "6",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "15422",
+"total_bytes": "15422"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/scripts",
+"depth": "4",
+"direct": "4",
+"total": "4",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "24099",
+"total_bytes": "24099"
+},
+{
+"path": ".agents/skills/godot-game-studio-agent/tests",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "12028",
+"total_bytes": "12028"
+},
+{
+"path": ".agents/skills/godot-gdscript",
+"depth": "3",
+"direct": "1",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "7378",
+"total_bytes": "13356"
+},
+{
+"path": ".agents/skills/godot-gdscript-headless-testing",
+"depth": "3",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "8010",
+"total_bytes": "8010"
+},
+{
+"path": ".agents/skills/godot-gdscript/assets",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "1635",
+"total_bytes": "1635"
+},
+{
+"path": ".agents/skills/godot-gdscript/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "4343",
+"total_bytes": "4343"
+},
+{
+"path": ".agents/skills/godot-nodes-scenes",
+"depth": "3",
+"direct": "1",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "8998",
+"total_bytes": "67465"
+},
+{
+"path": ".agents/skills/godot-nodes-scenes/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "3079",
+"total_bytes": "3079"
+},
+{
+"path": ".agents/skills/godot-nodes-scenes/scripts",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "55388",
+"total_bytes": "55388"
+},
+{
+"path": ".agents/skills/godot-resources",
+"depth": "3",
+"direct": "1",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "7820",
+"total_bytes": "11623"
+},
+{
+"path": ".agents/skills/godot-resources/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "3803",
+"total_bytes": "3803"
+},
+{
+"path": ".agents/skills/godot-signals-groups",
+"depth": "3",
+"direct": "1",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "8420",
+"total_bytes": "13670"
+},
+{
+"path": ".agents/skills/godot-signals-groups/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "5250",
+"total_bytes": "5250"
+},
+{
+"path": ".agents/skills/godot-ui-control",
+"depth": "3",
+"direct": "1",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "9567",
+"total_bytes": "14811"
+},
+{
+"path": ".agents/skills/godot-ui-control/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "5244",
+"total_bytes": "5244"
+},
+{
+"path": ".agents/skills/input-systems",
+"depth": "3",
+"direct": "1",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "13781",
+"total_bytes": "17846"
+},
+{
+"path": ".agents/skills/input-systems/references",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "4065",
+"total_bytes": "4065"
+},
+{
+"path": ".codex",
+"depth": "1",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "142",
+"total_bytes": "142"
+},
+{
+"path": ".github",
+"depth": "1",
+"direct": "0",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "4516"
+},
+{
+"path": ".github/workflows",
+"depth": "2",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "4516",
+"total_bytes": "4516"
+},
+{
+"path": "addons",
+"depth": "1",
+"direct": "0",
+"total": "100",
+"direct_small": "0",
+"total_small": "53",
+"direct_bytes": "0",
+"total_bytes": "936703"
+},
+{
+"path": "addons/godot_mcp",
+"depth": "2",
+"direct": "12",
+"total": "100",
+"direct_small": "6",
+"total_small": "53",
+"direct_bytes": "72011",
+"total_bytes": "936703"
+},
+{
+"path": "addons/godot_mcp/native_mcp",
+"depth": "3",
+"direct": "46",
+"total": "46",
+"direct_small": "25",
+"total_small": "25",
+"direct_bytes": "174157",
+"total_bytes": "174157"
+},
+{
+"path": "addons/godot_mcp/runtime",
+"depth": "3",
+"direct": "2",
+"total": "2",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "61631",
+"total_bytes": "61631"
+},
+{
+"path": "addons/godot_mcp/tools",
+"depth": "3",
+"direct": "16",
+"total": "16",
+"direct_small": "9",
+"total_small": "9",
+"direct_bytes": "516922",
+"total_bytes": "516922"
+},
+{
+"path": "addons/godot_mcp/translations",
+"depth": "3",
+"direct": "5",
+"total": "5",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "41712",
+"total_bytes": "41712"
+},
+{
+"path": "addons/godot_mcp/ui",
+"depth": "3",
+"direct": "9",
+"total": "9",
+"direct_small": "5",
+"total_small": "5",
+"direct_bytes": "54348",
+"total_bytes": "54348"
+},
+{
+"path": "addons/godot_mcp/utils",
+"depth": "3",
+"direct": "10",
+"total": "10",
+"direct_small": "5",
+"total_small": "5",
+"direct_bytes": "15922",
+"total_bytes": "15922"
+},
+{
+"path": "assets",
+"depth": "1",
+"direct": "0",
+"total": "4",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "0",
+"total_bytes": "184089"
+},
+{
+"path": "assets/fonts",
+"depth": "2",
+"direct": "4",
+"total": "4",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "184089",
+"total_bytes": "184089"
+},
+{
+"path": "docs",
+"depth": "1",
+"direct": "2",
+"total": "9",
+"direct_small": "0",
+"total_small": "3",
+"direct_bytes": "27797",
+"total_bytes": "463738"
+},
+{
+"path": "docs/design-sources",
+"depth": "2",
+"direct": "7",
+"total": "7",
+"direct_small": "3",
+"total_small": "3",
+"direct_bytes": "435941",
+"total_bytes": "435941"
+},
+{
+"path": "scenes",
+"depth": "1",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "435",
+"total_bytes": "435"
+},
+{
+"path": "src",
+"depth": "1",
+"direct": "2",
+"total": "174",
+"direct_small": "1",
+"total_small": "66",
+"direct_bytes": "3169",
+"total_bytes": "727099"
+},
+{
+"path": "src/Classic",
+"depth": "2",
+"direct": "3",
+"total": "3",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "15465",
+"total_bytes": "15465"
+},
+{
+"path": "src/Core",
+"depth": "2",
+"direct": "25",
+"total": "25",
+"direct_small": "12",
+"total_small": "12",
+"direct_bytes": "99651",
+"total_bytes": "99651"
+},
+{
+"path": "src/Godot",
+"depth": "2",
+"direct": "22",
+"total": "68",
+"direct_small": "12",
+"total_small": "35",
+"direct_bytes": "45831",
+"total_bytes": "179845"
+},
+{
+"path": "src/Godot/Classic",
+"depth": "3",
+"direct": "8",
+"total": "8",
+"direct_small": "4",
+"total_small": "4",
+"direct_bytes": "26350",
+"total_bytes": "26350"
+},
+{
+"path": "src/Godot/Field",
+"depth": "3",
+"direct": "18",
+"total": "18",
+"direct_small": "9",
+"total_small": "9",
+"direct_bytes": "53628",
+"total_bytes": "53628"
+},
+{
+"path": "src/Godot/Input",
+"depth": "3",
+"direct": "4",
+"total": "4",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "17603",
+"total_bytes": "17603"
+},
+{
+"path": "src/Godot/Layout",
+"depth": "3",
+"direct": "10",
+"total": "10",
+"direct_small": "5",
+"total_small": "5",
+"direct_bytes": "26236",
+"total_bytes": "26236"
+},
+{
+"path": "src/Godot/Pregame",
+"depth": "3",
+"direct": "6",
+"total": "6",
+"direct_small": "3",
+"total_small": "3",
+"direct_bytes": "10197",
+"total_bytes": "10197"
+},
+{
+"path": "src/arena",
+"depth": "2",
+"direct": "5",
+"total": "49",
+"direct_small": "4",
+"total_small": "11",
+"direct_bytes": "8138",
+"total_bytes": "354578"
+},
+{
+"path": "src/arena/data",
+"depth": "3",
+"direct": "2",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "102268",
+"total_bytes": "102268"
+},
+{
+"path": "src/arena/items",
+"depth": "3",
+"direct": "4",
+"total": "4",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "24170",
+"total_bytes": "24170"
+},
+{
+"path": "src/arena/scene",
+"depth": "3",
+"direct": "7",
+"total": "7",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "45432",
+"total_bytes": "45432"
+},
+{
+"path": "src/arena/shared",
+"depth": "3",
+"direct": "9",
+"total": "9",
+"direct_small": "3",
+"total_small": "3",
+"direct_bytes": "27637",
+"total_bytes": "27637"
+},
+{
+"path": "src/arena/sim",
+"depth": "3",
+"direct": "5",
+"total": "5",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "25109",
+"total_bytes": "25109"
+},
+{
+"path": "src/arena/ui",
+"depth": "3",
+"direct": "17",
+"total": "17",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "121824",
+"total_bytes": "121824"
+},
+{
+"path": "src/game",
+"depth": "2",
+"direct": "6",
+"total": "6",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "14994",
+"total_bytes": "14994"
+},
+{
+"path": "src/ui",
+"depth": "2",
+"direct": "10",
+"total": "21",
+"direct_small": "2",
+"total_small": "6",
+"direct_bytes": "35692",
+"total_bytes": "59397"
+},
+{
+"path": "src/ui/effects",
+"depth": "3",
+"direct": "5",
+"total": "5",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "9745",
+"total_bytes": "9745"
+},
+{
+"path": "src/ui/styles",
+"depth": "3",
+"direct": "6",
+"total": "6",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "13960",
+"total_bytes": "13960"
+},
+{
+"path": "tests",
+"depth": "1",
+"direct": "1",
+"total": "125",
+"direct_small": "1",
+"total_small": "39",
+"direct_bytes": "901",
+"total_bytes": "1548020"
+},
+{
+"path": "tests/GodotCore",
+"depth": "2",
+"direct": "51",
+"total": "55",
+"direct_small": "24",
+"total_small": "24",
+"direct_bytes": "268684",
+"total_bytes": "296992"
+},
+{
+"path": "tests/GodotCore/Fixtures",
+"depth": "3",
+"direct": "4",
+"total": "4",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "28308",
+"total_bytes": "28308"
+},
+{
+"path": "tests/GodotUI",
+"depth": "2",
+"direct": "21",
+"total": "21",
+"direct_small": "10",
+"total_small": "10",
+"direct_bytes": "95144",
+"total_bytes": "95144"
+},
+{
+"path": "tests/e2e",
+"depth": "2",
+"direct": "13",
+"total": "13",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "79277",
+"total_bytes": "79277"
+},
+{
+"path": "tests/parity",
+"depth": "2",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "905485",
+"total_bytes": "905485"
+},
+{
+"path": "tests/simulation",
+"depth": "2",
+"direct": "34",
+"total": "34",
+"direct_small": "3",
+"total_small": "3",
+"direct_bytes": "170221",
+"total_bytes": "170221"
+},
+{
+"path": "tools",
+"depth": "1",
+"direct": "6",
+"total": "6",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "29368",
+"total_bytes": "29368"
+},
+{
+"path": "wf",
+"depth": "1",
+"direct": "7",
+"total": "396",
+"direct_small": "1",
+"total_small": "111",
+"direct_bytes": "18575",
+"total_bytes": "9983435"
+},
+{
+"path": "wf/aos",
+"depth": "2",
+"direct": "1",
+"total": "125",
+"direct_small": "0",
+"total_small": "70",
+"direct_bytes": "2162",
+"total_bytes": "172637"
+},
+{
+"path": "wf/aos/defs",
+"depth": "3",
+"direct": "0",
+"total": "99",
+"direct_small": "0",
+"total_small": "63",
+"direct_bytes": "0",
+"total_bytes": "80007"
+},
+{
+"path": "wf/aos/defs/daemon",
+"depth": "4",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "6152",
+"total_bytes": "6152"
+},
+{
+"path": "wf/aos/defs/design",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "8",
+"total_small": "8",
+"direct_bytes": "9096",
+"total_bytes": "9096"
+},
+{
+"path": "wf/aos/defs/dev",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "7",
+"total_small": "7",
+"direct_bytes": "9796",
+"total_bytes": "9796"
+},
+{
+"path": "wf/aos/defs/dev-items",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "7",
+"total_small": "7",
+"direct_bytes": "9757",
+"total_bytes": "9757"
+},
+{
+"path": "wf/aos/defs/integration",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "8",
+"total_small": "8",
+"direct_bytes": "9196",
+"total_bytes": "9196"
+},
+{
+"path": "wf/aos/defs/kb",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "8",
+"total_small": "8",
+"direct_bytes": "9129",
+"total_bytes": "9129"
+},
+{
+"path": "wf/aos/defs/qa",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "7",
+"total_small": "7",
+"direct_bytes": "9777",
+"total_bytes": "9777"
+},
+{
+"path": "wf/aos/defs/qa-triage",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "8",
+"total_small": "8",
+"direct_bytes": "7995",
+"total_bytes": "7995"
+},
+{
+"path": "wf/aos/defs/review",
+"depth": "4",
+"direct": "12",
+"total": "12",
+"direct_small": "8",
+"total_small": "8",
+"direct_bytes": "9109",
+"total_bytes": "9109"
+},
+{
+"path": "wf/aos/tools",
+"depth": "3",
+"direct": "0",
+"total": "25",
+"direct_small": "0",
+"total_small": "7",
+"direct_bytes": "0",
+"total_bytes": "90468"
+},
+{
+"path": "wf/aos/tools/arena_e2e",
+"depth": "4",
+"direct": "11",
+"total": "11",
+"direct_small": "3",
+"total_small": "3",
+"direct_bytes": "35950",
+"total_bytes": "35950"
+},
+{
+"path": "wf/aos/tools/arena_verify",
+"depth": "4",
+"direct": "6",
+"total": "6",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "28384",
+"total_bytes": "28384"
+},
+{
+"path": "wf/aos/tools/review_move_check",
+"depth": "4",
+"direct": "8",
+"total": "8",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "26134",
+"total_bytes": "26134"
+},
+{
+"path": "wf/archive",
+"depth": "2",
+"direct": "3",
+"total": "9",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "14170",
+"total_bytes": "50208"
+},
+{
+"path": "wf/archive/customizable-arena-ui",
+"depth": "3",
+"direct": "0",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "14840"
+},
+{
+"path": "wf/archive/customizable-arena-ui/plans",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "6046",
+"total_bytes": "6046"
+},
+{
+"path": "wf/archive/customizable-arena-ui/specs",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "8794",
+"total_bytes": "8794"
+},
+{
+"path": "wf/archive/rival-wizard-ai",
+"depth": "3",
+"direct": "0",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "8111"
+},
+{
+"path": "wf/archive/rival-wizard-ai/plans",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "4089",
+"total_bytes": "4089"
+},
+{
+"path": "wf/archive/rival-wizard-ai/specs",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "4022",
+"total_bytes": "4022"
+},
+{
+"path": "wf/archive/rival-wizards-prebattle",
+"depth": "3",
+"direct": "0",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "13087"
+},
+{
+"path": "wf/archive/rival-wizards-prebattle/plans",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "6395",
+"total_bytes": "6395"
+},
+{
+"path": "wf/archive/rival-wizards-prebattle/specs",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "6692",
+"total_bytes": "6692"
+},
+{
+"path": "wf/notes",
+"depth": "2",
+"direct": "0",
+"total": "10",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "72556"
+},
+{
+"path": "wf/notes/investigations",
+"depth": "3",
+"direct": "3",
+"total": "10",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "29892",
+"total_bytes": "72556"
+},
+{
+"path": "wf/notes/investigations/org-retro-1",
+"depth": "4",
+"direct": "3",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "19538",
+"total_bytes": "19538"
+},
+{
+"path": "wf/notes/investigations/org-retro-2",
+"depth": "4",
+"direct": "4",
+"total": "4",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "23126",
+"total_bytes": "23126"
+},
+{
+"path": "wf/org",
+"depth": "2",
+"direct": "2",
+"total": "208",
+"direct_small": "0",
+"total_small": "37",
+"direct_bytes": "13329",
+"total_bytes": "9528868"
+},
+{
+"path": "wf/org/design",
+"depth": "3",
+"direct": "2",
+"total": "25",
+"direct_small": "1",
+"total_small": "2",
+"direct_bytes": "4709",
+"total_bytes": "246289"
+},
+{
+"path": "wf/org/design/assets",
+"depth": "4",
+"direct": "3",
+"total": "23",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "11617",
+"total_bytes": "241580"
+},
+{
+"path": "wf/org/design/assets/audits",
+"depth": "5",
+"direct": "0",
+"total": "11",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "101854"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24",
+"depth": "6",
+"direct": "5",
+"total": "5",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "46353",
+"total_bytes": "46353"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24",
+"depth": "6",
+"direct": "3",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "35190",
+"total_bytes": "35190"
+},
+{
+"path": "wf/org/design/assets/audits/pd10-2026-11-25",
+"depth": "6",
+"direct": "3",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "20311",
+"total_bytes": "20311"
+},
+{
+"path": "wf/org/design/assets/data",
+"depth": "5",
+"direct": "3",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "65526",
+"total_bytes": "65526"
+},
+{
+"path": "wf/org/design/assets/plans",
+"depth": "5",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "12838",
+"total_bytes": "12838"
+},
+{
+"path": "wf/org/design/assets/specs",
+"depth": "5",
+"direct": "5",
+"total": "5",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "49745",
+"total_bytes": "49745"
+},
+{
+"path": "wf/org/dev",
+"depth": "3",
+"direct": "1",
+"total": "133",
+"direct_small": "0",
+"total_small": "30",
+"direct_bytes": "2782",
+"total_bytes": "7313835"
+},
+{
+"path": "wf/org/dev/assets",
+"depth": "4",
+"direct": "1",
+"total": "132",
+"direct_small": "0",
+"total_small": "30",
+"direct_bytes": "9849",
+"total_bytes": "7311053"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25",
+"depth": "5",
+"direct": "16",
+"total": "54",
+"direct_small": "3",
+"total_small": "20",
+"direct_bytes": "1547007",
+"total_bytes": "1661363"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources",
+"depth": "6",
+"direct": "0",
+"total": "14",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "0",
+"total_bytes": "87764"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new",
+"depth": "7",
+"direct": "0",
+"total": "7",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "44006"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src",
+"depth": "8",
+"direct": "0",
+"total": "7",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "44006"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena",
+"depth": "9",
+"direct": "0",
+"total": "7",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "44006"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/data",
+"depth": "10",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "15463",
+"total_bytes": "15463"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/items",
+"depth": "10",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "6880",
+"total_bytes": "6880"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/new/src/arena/shared",
+"depth": "10",
+"direct": "5",
+"total": "5",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "21663",
+"total_bytes": "21663"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old",
+"depth": "7",
+"direct": "0",
+"total": "7",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "43758"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src",
+"depth": "8",
+"direct": "0",
+"total": "7",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "43758"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena",
+"depth": "9",
+"direct": "0",
+"total": "7",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "43758"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/data",
+"depth": "10",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "15319",
+"total_bytes": "15319"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/items",
+"depth": "10",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "6880",
+"total_bytes": "6880"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/native-sources/old/src/arena/shared",
+"depth": "10",
+"direct": "5",
+"total": "5",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "21559",
+"total_bytes": "21559"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification",
+"depth": "6",
+"direct": "0",
+"total": "24",
+"direct_small": "0",
+"total_small": "15",
+"direct_bytes": "0",
+"total_bytes": "26592"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all",
+"depth": "7",
+"direct": "0",
+"total": "4",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "0",
+"total_bytes": "4792"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix",
+"depth": "7",
+"direct": "0",
+"total": "4",
+"direct_small": "0",
+"total_small": "3",
+"direct_bytes": "0",
+"total_bytes": "3758"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix/verify-0p9645du",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "285",
+"total_bytes": "285"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all-source-fix/verify-ueoe5tj2",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "3473",
+"total_bytes": "3473"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all/verify-ggly35mj",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "274",
+"total_bytes": "274"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-all/verify-p9ys3m5y",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "4518",
+"total_bytes": "4518"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct",
+"depth": "7",
+"direct": "0",
+"total": "3",
+"direct_small": "0",
+"total_small": "1",
+"direct_bytes": "0",
+"total_bytes": "3871"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct-source-fix",
+"depth": "7",
+"direct": "0",
+"total": "3",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "0",
+"total_bytes": "3482"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct-source-fix/verify-jdkp4wlm",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "3482",
+"total_bytes": "3482"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/new-direct/verify-_hdmb_7g",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "3871",
+"total_bytes": "3871"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-all",
+"depth": "7",
+"direct": "0",
+"total": "3",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "0",
+"total_bytes": "3447"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-all/verify-fy5oq_64",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "3447",
+"total_bytes": "3447"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct",
+"depth": "7",
+"direct": "0",
+"total": "3",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "0",
+"total_bytes": "3461"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix",
+"depth": "7",
+"direct": "0",
+"total": "4",
+"direct_small": "0",
+"total_small": "3",
+"direct_bytes": "0",
+"total_bytes": "3781"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix/verify-fajuc6g0",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "3493",
+"total_bytes": "3493"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct-source-fix/verify-fx5okgu7",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "288",
+"total_bytes": "288"
+},
+{
+"path": "wf/org/dev/assets/pd10-2026-11-25/verification/old-direct/verify-b7z96j_9",
+"depth": "8",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "3461",
+"total_bytes": "3461"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25",
+"depth": "5",
+"direct": "12",
+"total": "17",
+"direct_small": "4",
+"total_small": "8",
+"direct_bytes": "964781",
+"total_bytes": "968817"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification",
+"depth": "6",
+"direct": "0",
+"total": "5",
+"direct_small": "0",
+"total_small": "4",
+"direct_bytes": "0",
+"total_bytes": "4036"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-6jvn8jg1",
+"depth": "7",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "284",
+"total_bytes": "284"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-f079al6i",
+"depth": "7",
+"direct": "3",
+"total": "3",
+"direct_small": "2",
+"total_small": "2",
+"direct_bytes": "3467",
+"total_bytes": "3467"
+},
+{
+"path": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/verification/verify-gofj73cq",
+"depth": "7",
+"direct": "1",
+"total": "1",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "285",
+"total_bytes": "285"
+},
+{
+"path": "wf/org/dev/assets/v3-implementation-2026-11-25",
+"depth": "5",
+"direct": "6",
+"total": "6",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "36551",
+"total_bytes": "36551"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25",
+"depth": "5",
+"direct": "16",
+"total": "54",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "1170498",
+"total_bytes": "4634473"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics",
+"depth": "6",
+"direct": "23",
+"total": "23",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "1990120",
+"total_bytes": "1990120"
+},
+{
+"path": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up",
+"depth": "6",
+"direct": "15",
+"total": "15",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "1473855",
+"total_bytes": "1473855"
+},
+{
+"path": "wf/org/integration",
+"depth": "3",
+"direct": "2",
+"total": "3",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "4935",
+"total_bytes": "6188"
+},
+{
+"path": "wf/org/integration/assets",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "1253",
+"total_bytes": "1253"
+},
+{
+"path": "wf/org/kb",
+"depth": "3",
+"direct": "2",
+"total": "3",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "2944",
+"total_bytes": "4652"
+},
+{
+"path": "wf/org/kb/assets",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "1708",
+"total_bytes": "1708"
+},
+{
+"path": "wf/org/qa",
+"depth": "3",
+"direct": "2",
+"total": "30",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "18040",
+"total_bytes": "1906424"
+},
+{
+"path": "wf/org/qa/assets",
+"depth": "4",
+"direct": "4",
+"total": "28",
+"direct_small": "0",
+"total_small": "2",
+"direct_bytes": "47042",
+"total_bytes": "1888384"
+},
+{
+"path": "wf/org/qa/assets/baselines",
+"depth": "5",
+"direct": "3",
+"total": "3",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "36018",
+"total_bytes": "36018"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25",
+"depth": "5",
+"direct": "7",
+"total": "13",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "121101",
+"total_bytes": "1655567"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots",
+"depth": "6",
+"direct": "0",
+"total": "6",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "1534466"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results",
+"depth": "7",
+"direct": "0",
+"total": "6",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "0",
+"total_bytes": "1534466"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-1440px-生命精度、不換行與象加值文案（工程fixture）-chromium",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "408497",
+"total_bytes": "408497"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-320px-生命精度、不換行與象加值文案（工程fixture）-chromium",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "168232",
+"total_bytes": "168232"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-390px-生命精度、不換行與象加值文案（工程fixture）-chromium",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "182712",
+"total_bytes": "182712"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-draw-終局理由與戰報（工程fixture）-chromium",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "257554",
+"total_bytes": "257554"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-hp-ratio-終局理由與戰報（工程fixture）-chromium",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "258775",
+"total_bytes": "258775"
+},
+{
+"path": "wf/org/qa/assets/v3-first-slice-2026-11-25/final-shots/test-results/arena-v3-V3-last-survivor-終局理由與戰報（工程fixture）-chromium",
+"depth": "8",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "258696",
+"total_bytes": "258696"
+},
+{
+"path": "wf/org/qa/assets/v3-followups-2026-11-25",
+"depth": "5",
+"direct": "8",
+"total": "8",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "149757",
+"total_bytes": "149757"
+},
+{
+"path": "wf/org/review",
+"depth": "3",
+"direct": "11",
+"total": "12",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "36601",
+"total_bytes": "38151"
+},
+{
+"path": "wf/org/review/assets",
+"depth": "4",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "1550",
+"total_bytes": "1550"
+},
+{
+"path": "wf/tools",
+"depth": "2",
+"direct": "12",
+"total": "12",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "52590",
+"total_bytes": "52590"
+},
+{
+"path": "wf/workflows",
+"depth": "2",
+"direct": "10",
+"total": "25",
+"direct_small": "1",
+"total_small": "2",
+"direct_bytes": "32333",
+"total_bytes": "88001"
+},
+{
+"path": "wf/workflows/common",
+"depth": "3",
+"direct": "8",
+"total": "8",
+"direct_small": "1",
+"total_small": "1",
+"direct_bytes": "31736",
+"total_bytes": "31736"
+},
+{
+"path": "wf/workflows/feature-dev",
+"depth": "3",
+"direct": "1",
+"total": "1",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "2536",
+"total_bytes": "2536"
+},
+{
+"path": "wf/workflows/refactor",
+"depth": "3",
+"direct": "2",
+"total": "2",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "4973",
+"total_bytes": "4973"
+},
+{
+"path": "wf/workflows/tidy",
+"depth": "3",
+"direct": "4",
+"total": "4",
+"direct_small": "0",
+"total_small": "0",
+"direct_bytes": "16423",
+"total_bytes": "16423"
+}
+]
+}

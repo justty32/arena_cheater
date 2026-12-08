@@ -1,0 +1,8 @@
+links checked 586 files 108
+BROKEN-FILE 3
+wf/org/dev/assets/v3-sandbox-2026-11-25/spec.md 3 ../README.md
+wf/org/dev/assets/v3-sandbox-2026-11-25/spec.md 3 ../plans/v3-first-slice.md
+wf/org/dev/assets/v3-sandbox-2026-11-25/spec.md 3 ../data/v3-first-slice-proposal.json
+DIRECT-TO-ARCHIVED 2
+wf/org/design/assets/README.md 28 ../../../archive/v3-first-slice-plan-2026-11-25.md
+wf/org/design/assets/specs/v3-first-slice.md 3 ../../../../archive/v3-first-slice-plan-2026-11-25.md

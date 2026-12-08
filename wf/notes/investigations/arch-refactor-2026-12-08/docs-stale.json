@@ -1,0 +1,1162 @@
+{
+"contract": "wf-table/1",
+"source": "docs-inventory-specs.md",
+"extracted": "2026-12-08",
+"columns": [
+"path",
+"last_commit",
+"bytes",
+"kind",
+"area"
+],
+"rows": [
+{
+"path": "wf/import.md",
+"last_commit": "2026-10-29",
+"bytes": "2171",
+"kind": "wf-doc",
+"area": "wf/import.md"
+},
+{
+"path": "wf/tools/check_anchors.py",
+"last_commit": "2026-10-29",
+"bytes": "7664",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fix_moved_links.py",
+"last_commit": "2026-10-29",
+"bytes": "5373",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fix_moved_links_fmt.py",
+"last_commit": "2026-10-29",
+"bytes": "4745",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fix_moved_links_scan.py",
+"last_commit": "2026-10-29",
+"bytes": "3486",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/fmt-vars.json",
+"last_commit": "2026-10-29",
+"bytes": "647",
+"kind": "data",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb.py",
+"last_commit": "2026-10-29",
+"bytes": "5249",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_fmt.py",
+"last_commit": "2026-10-29",
+"bytes": "6061",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_fmt_expand.py",
+"last_commit": "2026-10-29",
+"bytes": "2452",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_fmt_vars.py",
+"last_commit": "2026-10-29",
+"bytes": "4068",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_links.py",
+"last_commit": "2026-10-29",
+"bytes": "4372",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/tools/tabledb_table.py",
+"last_commit": "2026-10-29",
+"bytes": "3303",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/workflows/TEMPLATE.workflow.md",
+"last_commit": "2026-10-29",
+"bytes": "1159",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/analysis.md",
+"last_commit": "2026-10-29",
+"bytes": "2733",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/common/README.md",
+"last_commit": "2026-10-29",
+"bytes": "1206",
+"kind": "wf-doc",
+"area": "wf/workflows/common"
+},
+{
+"path": "wf/workflows/common/gotchas.md",
+"last_commit": "2026-10-29",
+"bytes": "794",
+"kind": "wf-doc",
+"area": "wf/workflows/common"
+},
+{
+"path": "wf/workflows/common/reply-style.md",
+"last_commit": "2026-10-29",
+"bytes": "3354",
+"kind": "wf-doc",
+"area": "wf/workflows/common"
+},
+{
+"path": "wf/workflows/feature-dev/README.md",
+"last_commit": "2026-10-29",
+"bytes": "2536",
+"kind": "wf-doc",
+"area": "wf/workflows/feature-dev"
+},
+{
+"path": "wf/workflows/investigation.md",
+"last_commit": "2026-10-29",
+"bytes": "1568",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/patch.md",
+"last_commit": "2026-10-29",
+"bytes": "3113",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/refactor/README.md",
+"last_commit": "2026-10-29",
+"bytes": "1213",
+"kind": "wf-doc",
+"area": "wf/workflows/refactor"
+},
+{
+"path": "wf/workflows/tidy/content-trim.md",
+"last_commit": "2026-10-29",
+"bytes": "4138",
+"kind": "wf-doc",
+"area": "wf/workflows/tidy"
+},
+{
+"path": "docs/classic-prototype.md",
+"last_commit": "2026-11-11",
+"bytes": "5301",
+"kind": "doc",
+"area": "docs/classic-prototype.md"
+},
+{
+"path": "docs/design-sources/cheating-arena-2026-11-11.txt",
+"last_commit": "2026-11-11",
+"bytes": "3663",
+"kind": "doc",
+"area": "docs/design-sources"
+},
+{
+"path": "docs/design-sources/cheating-arena-v2-2026-11-17.txt",
+"last_commit": "2026-11-17",
+"bytes": "7025",
+"kind": "doc",
+"area": "docs/design-sources"
+},
+{
+"path": "docs/design-sources/game-screen-v2-2026-11-17.pdf",
+"last_commit": "2026-11-17",
+"bytes": "415710",
+"kind": "binary",
+"area": "docs/design-sources"
+},
+{
+"path": "docs/design-sources/cheating-arena-v3-2026-11-23.txt",
+"last_commit": "2026-11-23",
+"bytes": "8226",
+"kind": "doc",
+"area": "docs/design-sources"
+},
+{
+"path": "wf/WORKFLOWS.md",
+"last_commit": "2026-11-23",
+"bytes": "3943",
+"kind": "wf-doc",
+"area": "wf/WORKFLOWS.md"
+},
+{
+"path": "wf/aos/README.md",
+"last_commit": "2026-11-23",
+"bytes": "2162",
+"kind": "wf-doc",
+"area": "wf/aos"
+},
+{
+"path": "wf/aos/defs/daemon/_entry",
+"last_commit": "2026-11-23",
+"bytes": "166",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/daemon/daemon.json",
+"last_commit": "2026-11-23",
+"bytes": "581",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "147",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "19",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/system.txt",
+"last_commit": "2026-11-23",
+"bytes": "2005",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/design/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "874",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "166",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "17",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "1074",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "144",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "17",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/system.txt",
+"last_commit": "2026-11-23",
+"bytes": "1996",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "1626",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "152",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "17",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/system.txt",
+"last_commit": "2026-11-23",
+"bytes": "2121",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/integration/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "874",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/README.md",
+"last_commit": "2026-11-23",
+"bytes": "1237",
+"kind": "wf-doc",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "170",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2026",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "17",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/system.txt",
+"last_commit": "2026-11-23",
+"bytes": "1561",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa-triage/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "238",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "143",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "17",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/system.txt",
+"last_commit": "2026-11-23",
+"bytes": "1993",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/qa/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "1620",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/_entry",
+"last_commit": "2026-11-23",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "147",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/body.json",
+"last_commit": "2026-11-23",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/hookeds.json",
+"last_commit": "2026-11-23",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/llm.json",
+"last_commit": "2026-11-23",
+"bytes": "45",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/loop.json",
+"last_commit": "2026-11-23",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/subagents.json",
+"last_commit": "2026-11-23",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/system.txt",
+"last_commit": "2026-11-23",
+"bytes": "2005",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/review/tools.json",
+"last_commit": "2026-11-23",
+"bytes": "874",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/tools/arena_e2e/README.md",
+"last_commit": "2026-11-23",
+"bytes": "5823",
+"kind": "wf-doc",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/_entry.json",
+"last_commit": "2026-11-23",
+"bytes": "164",
+"kind": "data",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "311",
+"kind": "data",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/_tooldef.json",
+"last_commit": "2026-11-23",
+"bytes": "936",
+"kind": "data",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/cleanup.py",
+"last_commit": "2026-11-23",
+"bytes": "2748",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/comparison.py",
+"last_commit": "2026-11-23",
+"bytes": "3418",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/runner.py",
+"last_commit": "2026-11-23",
+"bytes": "11742",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/test_cleanup.py",
+"last_commit": "2026-11-23",
+"bytes": "1865",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/test_comparison.py",
+"last_commit": "2026-11-23",
+"bytes": "4628",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/test_startup_cancel.py",
+"last_commit": "2026-11-23",
+"bytes": "2208",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_e2e/tool.py",
+"last_commit": "2026-11-23",
+"bytes": "2107",
+"kind": "tool",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_verify/_entry.json",
+"last_commit": "2026-11-23",
+"bytes": "164",
+"kind": "data",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/aos/tools/arena_verify/_metainfo.json",
+"last_commit": "2026-11-23",
+"bytes": "400",
+"kind": "data",
+"area": "wf/aos/tools"
+},
+{
+"path": "wf/archive/bear-trap-plan-2026-11-23.md",
+"last_commit": "2026-11-23",
+"bytes": "6871",
+"kind": "wf-doc",
+"area": "wf/archive"
+},
+{
+"path": "wf/notes/investigations/aos-permissions.md",
+"last_commit": "2026-11-23",
+"bytes": "8118",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/multi-agent-roles.md",
+"last_commit": "2026-11-23",
+"bytes": "16703",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-1/README.md",
+"last_commit": "2026-11-23",
+"bytes": "1744",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-1/dev.md",
+"last_commit": "2026-11-23",
+"bytes": "9655",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-1/qa.md",
+"last_commit": "2026-11-23",
+"bytes": "8139",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/README.md",
+"last_commit": "2026-11-23",
+"bytes": "2802",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/dev.md",
+"last_commit": "2026-11-23",
+"bytes": "7246",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/qa.md",
+"last_commit": "2026-11-23",
+"bytes": "8762",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/notes/investigations/org-retro-2/review.md",
+"last_commit": "2026-11-23",
+"bytes": "4316",
+"kind": "wf-doc",
+"area": "wf/notes/investigations"
+},
+{
+"path": "wf/org/design/assets/data/cheating-arena-requirements.json",
+"last_commit": "2026-11-23",
+"bytes": "30399",
+"kind": "data",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/follow-ups.md",
+"last_commit": "2026-11-23",
+"bytes": "1097",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/plans/cheating-arena.md",
+"last_commit": "2026-11-23",
+"bytes": "12838",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/specs/cheating-arena-v2.md",
+"last_commit": "2026-11-23",
+"bytes": "15798",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/specs/cheating-arena.md",
+"last_commit": "2026-11-23",
+"bytes": "8340",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/specs/visuals.md",
+"last_commit": "2026-11-23",
+"bytes": "4835",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/improvements.md",
+"last_commit": "2026-11-23",
+"bytes": "562",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/dev/README.md",
+"last_commit": "2026-11-23",
+"bytes": "2782",
+"kind": "wf-doc",
+"area": "wf/org/dev"
+},
+{
+"path": "wf/org/integration/assets/release-checklist.md",
+"last_commit": "2026-11-23",
+"bytes": "1253",
+"kind": "wf-doc",
+"area": "wf/org/integration"
+},
+{
+"path": "wf/org/integration/improvements.md",
+"last_commit": "2026-11-23",
+"bytes": "950",
+"kind": "wf-doc",
+"area": "wf/org/integration"
+},
+{
+"path": "wf/org/letters.md",
+"last_commit": "2026-11-23",
+"bytes": "2229",
+"kind": "wf-doc",
+"area": "wf/org"
+},
+{
+"path": "wf/org/review/tool-rereview-2026-11-23.md",
+"last_commit": "2026-11-23",
+"bytes": "3048",
+"kind": "wf-doc",
+"area": "wf/org/review"
+},
+{
+"path": "wf/org/review/tool-review-2026-11-23.md",
+"last_commit": "2026-11-23",
+"bytes": "3858",
+"kind": "wf-doc",
+"area": "wf/org/review"
+},
+{
+"path": "wf/tools/find_big_lists.py",
+"last_commit": "2026-11-23",
+"bytes": "5170",
+"kind": "tool",
+"area": "wf/tools"
+},
+{
+"path": "wf/workflows/common/data-files-fmt.md",
+"last_commit": "2026-11-23",
+"bytes": "6647",
+"kind": "wf-doc",
+"area": "wf/workflows/common"
+},
+{
+"path": "wf/workflows/planning.md",
+"last_commit": "2026-11-23",
+"bytes": "364",
+"kind": "wf-doc",
+"area": "wf/workflows"
+},
+{
+"path": "wf/workflows/refactor/moving-things.md",
+"last_commit": "2026-11-23",
+"bytes": "3760",
+"kind": "wf-doc",
+"area": "wf/workflows/refactor"
+},
+{
+"path": "wf/workflows/tidy/manager-brief.md",
+"last_commit": "2026-11-23",
+"bytes": "1707",
+"kind": "wf-doc",
+"area": "wf/workflows/tidy"
+},
+{
+"path": "wf/INDEX.md",
+"last_commit": "2026-11-24",
+"bytes": "1792",
+"kind": "wf-doc",
+"area": "wf/INDEX.md"
+},
+{
+"path": "wf/STRUCTURE.md",
+"last_commit": "2026-11-24",
+"bytes": "7110",
+"kind": "wf-doc",
+"area": "wf/STRUCTURE.md"
+},
+{
+"path": "wf/aos/defs/dev-items/README.md",
+"last_commit": "2026-11-24",
+"bytes": "1315",
+"kind": "wf-doc",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/dev-items/system.txt",
+"last_commit": "2026-11-24",
+"bytes": "2238",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/_entry",
+"last_commit": "2026-11-24",
+"bytes": "85",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/_metainfo.json",
+"last_commit": "2026-11-24",
+"bytes": "152",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/body.json",
+"last_commit": "2026-11-24",
+"bytes": "26",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/hookeds.json",
+"last_commit": "2026-11-24",
+"bytes": "2201",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/llm.json",
+"last_commit": "2026-11-24",
+"bytes": "19",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/loop.json",
+"last_commit": "2026-11-24",
+"bytes": "761",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/subagents.json",
+"last_commit": "2026-11-24",
+"bytes": "21",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/system.txt",
+"last_commit": "2026-11-24",
+"bytes": "2043",
+"kind": "other",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/aos/defs/kb/tools.json",
+"last_commit": "2026-11-24",
+"bytes": "874",
+"kind": "data",
+"area": "wf/aos/defs"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/README.md",
+"last_commit": "2026-11-24",
+"bytes": "3397",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/findings.json",
+"last_commit": "2026-11-24",
+"bytes": "2012",
+"kind": "data",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/inverse.json",
+"last_commit": "2026-11-24",
+"bytes": "960",
+"kind": "data",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/recheck.md",
+"last_commit": "2026-11-24",
+"bytes": "2100",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/balance-step5-2026-11-24/rows.json",
+"last_commit": "2026-11-24",
+"bytes": "37884",
+"kind": "data",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/README.md",
+"last_commit": "2026-11-24",
+"bytes": "10970",
+"kind": "wf-doc",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/numbers-audit-data.json",
+"last_commit": "2026-11-24",
+"bytes": "16518",
+"kind": "data",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/design/assets/audits/numbers-2026-11-24/source-v2-v3.diff",
+"last_commit": "2026-11-24",
+"bytes": "7702",
+"kind": "other",
+"area": "wf/org/design"
+},
+{
+"path": "wf/org/integration/README.md",
+"last_commit": "2026-11-24",
+"bytes": "3985",
+"kind": "wf-doc",
+"area": "wf/org/integration"
+},
+{
+"path": "wf/org/kb/README.md",
+"last_commit": "2026-11-24",
+"bytes": "2768",
+"kind": "wf-doc",
+"area": "wf/org/kb"
+},
+{
+"path": "wf/org/kb/assets/big-lists-baseline.csv",
+"last_commit": "2026-11-24",
+"bytes": "1708",
+"kind": "data",
+"area": "wf/org/kb"
+},
+{
+"path": "wf/org/kb/improvements.md",
+"last_commit": "2026-11-24",
+"bytes": "176",
+"kind": "wf-doc",
+"area": "wf/org/kb"
+},
+{
+"path": "wf/org/qa/assets/baselines/e2e-193affd.json",
+"last_commit": "2026-11-24",
+"bytes": "8695",
+"kind": "data",
+"area": "wf/org/qa"
+},
+{
+"path": "wf/workflows/common/data-files.md",
+"last_commit": "2026-11-24",
+"bytes": "6002",
+"kind": "wf-doc",
+"area": "wf/workflows/common"
+},
+{
+"path": "wf/workflows/tidy/README.md",
+"last_commit": "2026-11-24",
+"bytes": "6787",
+"kind": "wf-doc",
+"area": "wf/workflows/tidy"
+},
+{
+"path": "wf/workflows/tidy/gotchas.md",
+"last_commit": "2026-11-24",
+"bytes": "3791",
+"kind": "wf-doc",
+"area": "wf/workflows/tidy"
+}
+]
+}

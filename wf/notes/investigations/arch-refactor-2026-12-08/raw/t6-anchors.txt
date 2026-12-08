@@ -1,0 +1,2 @@
+# python -B wf/tools/check_anchors.py .   (exit code follows)
+exit=0

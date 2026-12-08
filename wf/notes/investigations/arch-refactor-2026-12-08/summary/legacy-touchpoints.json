@@ -1,0 +1,16 @@
+{"contract": "wf-table/1", "source": "legacy-ts.md", "extracted": "2026-12-08",
+ "columns": ["target", "reader", "kind", "evidence", "if_moved"],
+ "rows": [
+  {"target": "src/arena/data/arena-balance.json", "reader": "核心執行期", "kind": "runtime", "evidence": "src/Core/arena_shared.gd:4 DEFAULT_PATH；src/Godot/arena_view.gd:11 BALANCE_PATH、:55 讀檔後傳字串給 EngineScript.new", "if_moved": "改 2 個常數"},
+  {"target": "src/arena/data/arena-balance.json", "reader": "匯出", "kind": "export", "evidence": "export_presets.cfg:8,23 include_filter（FileAccess 讀的檔不是資源相依，必須明列）", "if_moved": "兩個 preset 各改 1 處"},
+  {"target": "src/arena/data/arena-balance.json", "reader": "Godot 測試", "kind": "test", "evidence": "tests/GodotCore/data.gd:4、metadata.gd:4、tests/GodotUI/font.gd:4", "if_moved": "3 個常數"},
+  {"target": "src/arena/data/arena-balance.json", "reader": "工具", "kind": "tool", "evidence": "tools/subset-ui-font.py:21（字型子集取字）；tools/parity-oracle.mjs:82（以 <source>/arena/data/ 相對路徑算 sha256 寫入 fixtures 的 balanceSha256，Godot 不讀此欄）", "if_moved": "subset 工具 1 處；oracle 只在重產 fixture 時才需要"},
+  {"target": "src/arena/data/arena-balance-meta.json", "reader": "Godot 測試", "kind": "test", "evidence": "tests/GodotCore/metadata.gd:5（未匯出）", "if_moved": "1 個常數"},
+  {"target": "src/arena/shared/balance-schema.ts", "reader": "Godot 測試", "kind": "test", "evidence": "tests/GodotCore/metadata.gd:6,50-58 以 RegEx 解析並與 Catalog.SCHEMA 比對", "if_moved": "改路徑或退役此比對"},
+  {"target": "src/arena/shared/balance.ts", "reader": "Godot 測試", "kind": "test", "evidence": "tests/GodotCore/metadata.gd:38 斷言存在於 res://src 掃描清單", "if_moved": "移出 src 即失敗"},
+  {"target": "meta source_path 指向的 10 個 TS（card-catalog 34 列、rules 30、engine-combat 24、engine-damage 16、engine 9、engine-items 9、engine-cards 8、engine-traps 5、engine-arrows 4、equipment 2）", "reader": "Godot 測試", "kind": "test", "evidence": "tests/GodotCore/metadata.gd:167-172 _valid_source_path：前綴須為 src/arena/ 或 wf/org/design/assets/specs/，且檔案存在", "if_moved": "需同改 meta 201 列中的 141 列與前綴規則"},
+  {"target": "wf/org/design/assets/specs/v3-first-slice.md", "reader": "Godot 測試", "kind": "test", "evidence": "meta 60 列 source_path 指向此檔；metadata.gd:170-172", "if_moved": "tidy 封存此 spec 會讓 core runner 失敗"},
+  {"target": "res://src 下全部 .gd／.ts／.css／.html", "reader": "Godot 測試", "kind": "test", "evidence": "tests/GodotCore/metadata.gd:36-44,179-186 遞迴掃描，要求非空、不含 authoring marker", "if_moved": "移出不會失敗（只有 :38 斷言 balance.ts）"},
+  {"target": "src/arena/sim/engine.ts、src/game/engine.ts、src/arena/shared/card-catalog.ts（遞移載入 24 個 .ts）", "reader": "parity oracle", "kind": "tool", "evidence": "tools/parity-oracle.mjs:19-21；:10 優先讀 legacy/web/src，HEAD 無此目錄", "if_moved": "搬到 legacy/web/src 時 oracle 不必改"},
+  {"target": "src/game/*.ts、src/arena/*.ts", "reader": "文件連結", "kind": "doc", "evidence": "src/Classic/README.md:23,33-37 連 ../game/*.ts；src/Core/README.md:11,34 提 balance-schema、types.ts；wf/workflows/common/code-map.md:23（數值資料列）、:25（舊版對照列）", "if_moved": "改連結文字"}
+ ]}

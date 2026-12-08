@@ -1,0 +1,29 @@
+# python -B wf/tools/find_big_lists.py --min 1024 --exclude-dir archive --exclude-dir arch-refactor-2026-12-08 wf docs AGENTS.md CLAUDE.md PROJECT.md README.md
+# 26 block(s) >= 1024 bytes
+4522	wf\workflows\decisions.md:16-27	table	12	links=4	linked=some
+3391	wf\notes\investigations\multi-agent-roles.md:21-29	list	9	links=0	linked=none
+2828	wf\notes\investigations\multi-agent-roles.md:43-53	list	11	links=0	linked=none
+2558	wf\notes\investigations\aos-permissions.md:56-62	list	7	links=0	linked=none
+2172	wf\org\integration\README.md:9-21	list	13	links=0	linked=none
+2115	wf\org\README.md:56-64	list	9	links=1	linked=some
+1813	wf\notes\investigations\org-retro-2\README.md:15-24	list	10	links=1	linked=some
+1653	wf\notes\investigations\multi-agent-roles.md:59-79	list	21	links=0	linked=none
+1511	wf\org\dev\README.md:9-20	list	12	links=5	linked=some
+1469	wf\org\qa\assets\v3-first-slice-2026-11-25\README.md:55-60	list	6	links=0	linked=none
+1427	wf\org\kb\README.md:11-24	list	14	links=1	linked=some
+1388	wf\org\dev\assets\v3-sandbox-2026-11-25\README.md:13-19	list	7	links=0	linked=none
+1360	wf\WORKFLOWS.md:15-25	table	11	links=9	linked=all
+1349	wf\org\design\assets\README.md:62-73	table	12	links=1	linked=some
+1336	wf\notes\investigations\org-retro-1\dev.md:15-20	list	6	links=0	linked=none
+1255	wf\notes\investigations\aos-permissions.md:9-17	list	9	links=0	linked=none
+1224	wf\aos\README.md:7-18	table	12	links=8	linked=some
+1223	wf\notes\investigations\multi-agent-roles.md:33-40	list	8	links=0	linked=none
+1220	wf\SESSION-LOG.md:18-24	list	7	links=5	linked=some
+1179	wf\org\README.md:40-48	list	9	links=2	linked=some
+1179	wf\aos\tools\arena_e2e\README.md:31-38	list	8	links=0	linked=none
+1144	wf\workflows\common\user.md:14-24	table	11	links=3	linked=some
+1125	wf\notes\investigations\multi-agent-roles.md:11-15	list	5	links=0	linked=none
+1069	wf\notes\investigations\org-retro-1\qa.md:17-21	list	5	links=0	linked=none
+1062	wf\notes\investigations\org-retro-1\README.md:14-18	list	5	links=0	linked=none
+1056	wf\org\qa\assets\opponent-evaluation.md:13-16	list	4	links=0	linked=none
+exit=0

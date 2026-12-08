@@ -1,0 +1,2463 @@
+{
+"contract": "wf-table/1",
+"source": "docs-inventory-codemap.md",
+"extracted": "2026-12-08",
+"columns": [
+"path",
+"status",
+"bytes",
+"lines",
+"kind",
+"ancestor_readme_listed"
+],
+"rows": [
+{
+"path": "scenes/main.tscn",
+"status": "listed",
+"bytes": "435",
+"lines": "15",
+"kind": "scene",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Classic/README.md",
+"status": "not-listed",
+"bytes": "2314",
+"lines": "37",
+"kind": "doc",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Classic/battle_engine.gd",
+"status": "listed",
+"bytes": "13132",
+"lines": "371",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Classic/battle_engine.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Core/README.md",
+"status": "listed",
+"bytes": "5704",
+"lines": "59",
+"kind": "doc",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_catalog.gd",
+"status": "not-listed",
+"bytes": "18559",
+"lines": "228",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_catalog.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_combat.gd",
+"status": "not-listed",
+"bytes": "6372",
+"lines": "150",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_combat.gd.uid",
+"status": "not-listed",
+"bytes": "18",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_damage.gd",
+"status": "not-listed",
+"bytes": "8239",
+"lines": "185",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_damage.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_engine.gd",
+"status": "listed",
+"bytes": "5222",
+"lines": "111",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_engine.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_items.gd",
+"status": "not-listed",
+"bytes": "16298",
+"lines": "430",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_items.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_geometry.gd",
+"status": "listed",
+"bytes": "3478",
+"lines": "76",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_geometry.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_policy.gd",
+"status": "listed",
+"bytes": "8012",
+"lines": "181",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_policy.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_resources.gd",
+"status": "listed",
+"bytes": "3419",
+"lines": "89",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_resources.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_tactics.gd",
+"status": "listed",
+"bytes": "7334",
+"lines": "159",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponent_tactics.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponents.gd",
+"status": "listed",
+"bytes": "4367",
+"lines": "96",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_opponents.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_shared.gd",
+"status": "not-listed",
+"bytes": "5814",
+"lines": "143",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_shared.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_throws.gd",
+"status": "not-listed",
+"bytes": "6596",
+"lines": "157",
+"kind": "gdscript",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Core/arena_throws.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "src/Core/README.md"
+},
+{
+"path": "src/Godot/Classic/classic_board.gd",
+"status": "not-listed",
+"bytes": "6302",
+"lines": "161",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_board.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_display.gd",
+"status": "not-listed",
+"bytes": "4169",
+"lines": "115",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_display.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_effects.gd",
+"status": "not-listed",
+"bytes": "5575",
+"lines": "117",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_effects.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_view.gd",
+"status": "listed",
+"bytes": "10226",
+"lines": "299",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Classic/classic_view.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/arena_field.gd",
+"status": "listed",
+"bytes": "9901",
+"lines": "299",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/arena_field.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_aim.gd",
+"status": "listed",
+"bytes": "3383",
+"lines": "91",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_aim.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_effects.gd",
+"status": "not-listed",
+"bytes": "7650",
+"lines": "174",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_effects.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_equipment.gd",
+"status": "not-listed",
+"bytes": "2710",
+"lines": "62",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_equipment.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_labels.gd",
+"status": "not-listed",
+"bytes": "4459",
+"lines": "108",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_labels.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_paint.gd",
+"status": "not-listed",
+"bytes": "8833",
+"lines": "191",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_paint.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_pointer.gd",
+"status": "listed",
+"bytes": "2653",
+"lines": "84",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_pointer.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_puppet.gd",
+"status": "not-listed",
+"bytes": "6811",
+"lines": "152",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_puppet.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_wizards.gd",
+"status": "listed",
+"bytes": "7052",
+"lines": "175",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Field/field_wizards.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Input/input_config.gd",
+"status": "listed",
+"bytes": "8446",
+"lines": "248",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Input/input_config.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Input/settings_panel.gd",
+"status": "listed",
+"bytes": "9117",
+"lines": "308",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Input/settings_panel.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/arena_layout.gd",
+"status": "listed",
+"bytes": "8266",
+"lines": "279",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/arena_layout.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_geometry.gd",
+"status": "not-listed",
+"bytes": "5499",
+"lines": "146",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_geometry.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_gesture.gd",
+"status": "not-listed",
+"bytes": "4896",
+"lines": "143",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_gesture.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_panel.gd",
+"status": "listed",
+"bytes": "3765",
+"lines": "103",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_panel.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_store.gd",
+"status": "listed",
+"bytes": "3711",
+"lines": "109",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Layout/layout_store.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Pregame/arena_match_setup.gd",
+"status": "listed",
+"bytes": "3231",
+"lines": "99",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Pregame/arena_match_setup.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Pregame/opponent_panel.gd",
+"status": "listed",
+"bytes": "1346",
+"lines": "35",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Pregame/opponent_panel.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Pregame/pregame_panel.gd",
+"status": "listed",
+"bytes": "5561",
+"lines": "167",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/Pregame/pregame_panel.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_controls.gd",
+"status": "listed",
+"bytes": "4790",
+"lines": "131",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_controls.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_hand.gd",
+"status": "listed",
+"bytes": "11004",
+"lines": "293",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_hand.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_text.gd",
+"status": "not-listed",
+"bytes": "5336",
+"lines": "98",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_text.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_view.gd",
+"status": "listed",
+"bytes": "12390",
+"lines": "328",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/arena_view.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/card_art.gd",
+"status": "not-listed",
+"bytes": "2207",
+"lines": "32",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/card_art.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/card_button.gd",
+"status": "not-listed",
+"bytes": "822",
+"lines": "33",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/card_button.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/compact_panels.gd",
+"status": "not-listed",
+"bytes": "1278",
+"lines": "41",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/compact_panels.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/hand_cards.gd",
+"status": "listed",
+"bytes": "2623",
+"lines": "60",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/hand_cards.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/hand_resources.gd",
+"status": "listed",
+"bytes": "1188",
+"lines": "33",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/hand_resources.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/main.gd",
+"status": "listed",
+"bytes": "2135",
+"lines": "64",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/main.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/widgets.gd",
+"status": "listed",
+"bytes": "1840",
+"lines": "56",
+"kind": "gdscript",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/Godot/widgets.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/arena/README.md",
+"status": "listed",
+"bytes": "6933",
+"lines": "61",
+"kind": "doc",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/app.ts",
+"status": "not-listed",
+"bytes": "39",
+"lines": "1",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/data/arena-balance-meta.json",
+"status": "listed",
+"bytes": "86805",
+"lines": "1623",
+"kind": "data",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/data/arena-balance.json",
+"status": "listed",
+"bytes": "15463",
+"lines": "1017",
+"kind": "data",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/engine.ts",
+"status": "not-listed",
+"bytes": "371",
+"lines": "2",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/items/engine-cards.ts",
+"status": "not-listed",
+"bytes": "6880",
+"lines": "133",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/items/engine-items.ts",
+"status": "not-listed",
+"bytes": "12513",
+"lines": "208",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/items/engine-traps.ts",
+"status": "not-listed",
+"bytes": "3944",
+"lines": "76",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/items/equipment.ts",
+"status": "not-listed",
+"bytes": "833",
+"lines": "23",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/model.ts",
+"status": "not-listed",
+"bytes": "637",
+"lines": "5",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/projection.ts",
+"status": "not-listed",
+"bytes": "158",
+"lines": "2",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/animation.ts",
+"status": "not-listed",
+"bytes": "734",
+"lines": "12",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/area-art.ts",
+"status": "not-listed",
+"bytes": "6967",
+"lines": "123",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/label-layout.ts",
+"status": "not-listed",
+"bytes": "3298",
+"lines": "56",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/projection.ts",
+"status": "not-listed",
+"bytes": "806",
+"lines": "13",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/puppet.ts",
+"status": "not-listed",
+"bytes": "10224",
+"lines": "154",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/thrown-art.ts",
+"status": "not-listed",
+"bytes": "3839",
+"lines": "55",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/scene/view.ts",
+"status": "not-listed",
+"bytes": "19564",
+"lines": "268",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/balance-schema.ts",
+"status": "not-listed",
+"bytes": "12775",
+"lines": "209",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/balance.ts",
+"status": "not-listed",
+"bytes": "2290",
+"lines": "44",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/card-catalog.ts",
+"status": "not-listed",
+"bytes": "4642",
+"lines": "23",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/format.ts",
+"status": "not-listed",
+"bytes": "209",
+"lines": "4",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/resources.ts",
+"status": "not-listed",
+"bytes": "520",
+"lines": "10",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/rules.ts",
+"status": "not-listed",
+"bytes": "1436",
+"lines": "15",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/status.ts",
+"status": "not-listed",
+"bytes": "719",
+"lines": "16",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/targeting.ts",
+"status": "not-listed",
+"bytes": "1246",
+"lines": "19",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/shared/types.ts",
+"status": "not-listed",
+"bytes": "3800",
+"lines": "47",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/sim/engine-arrows.ts",
+"status": "not-listed",
+"bytes": "1955",
+"lines": "36",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/sim/engine-combat.ts",
+"status": "not-listed",
+"bytes": "6825",
+"lines": "107",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/sim/engine-damage.ts",
+"status": "not-listed",
+"bytes": "8928",
+"lines": "169",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/sim/engine.ts",
+"status": "not-listed",
+"bytes": "6641",
+"lines": "91",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/sim/geometry.ts",
+"status": "not-listed",
+"bytes": "760",
+"lines": "17",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/app.ts",
+"status": "not-listed",
+"bytes": "4794",
+"lines": "75",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/arena-controls.ts",
+"status": "not-listed",
+"bytes": "7832",
+"lines": "151",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/arena-hud.ts",
+"status": "not-listed",
+"bytes": "15027",
+"lines": "155",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/arena-input.ts",
+"status": "not-listed",
+"bytes": "6781",
+"lines": "119",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/arena-loop.ts",
+"status": "not-listed",
+"bytes": "1675",
+"lines": "36",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/arena-session.ts",
+"status": "not-listed",
+"bytes": "2379",
+"lines": "62",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/arena.css",
+"status": "not-listed",
+"bytes": "13550",
+"lines": "8",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/card-actions.ts",
+"status": "not-listed",
+"bytes": "8015",
+"lines": "140",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/fighter-details.ts",
+"status": "not-listed",
+"bytes": "3643",
+"lines": "53",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/hand-view.ts",
+"status": "not-listed",
+"bytes": "9650",
+"lines": "165",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/hand.css",
+"status": "not-listed",
+"bytes": "13486",
+"lines": "184",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/layout.ts",
+"status": "not-listed",
+"bytes": "17154",
+"lines": "151",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/mobile-panels.ts",
+"status": "not-listed",
+"bytes": "1095",
+"lines": "27",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/mobile.css",
+"status": "not-listed",
+"bytes": "8438",
+"lines": "133",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/payment-ui.ts",
+"status": "not-listed",
+"bytes": "3549",
+"lines": "55",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/support-hud.ts",
+"status": "not-listed",
+"bytes": "2073",
+"lines": "38",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/arena/ui/throw-feedback.ts",
+"status": "not-listed",
+"bytes": "2683",
+"lines": "48",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "src/arena/README.md"
+},
+{
+"path": "src/classic.ts",
+"status": "not-listed",
+"bytes": "2874",
+"lines": "89",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/game/attacks.ts",
+"status": "under-linked-dir",
+"bytes": "2841",
+"lines": "59",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/game/combat.ts",
+"status": "under-linked-dir",
+"bytes": "2292",
+"lines": "56",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/game/engine.ts",
+"status": "under-linked-dir",
+"bytes": "3870",
+"lines": "87",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/game/model.ts",
+"status": "under-linked-dir",
+"bytes": "1932",
+"lines": "83",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/game/pathfinding.ts",
+"status": "under-linked-dir",
+"bytes": "2012",
+"lines": "45",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/game/rules.ts",
+"status": "under-linked-dir",
+"bytes": "2047",
+"lines": "49",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/main.ts",
+"status": "not-listed",
+"bytes": "295",
+"lines": "8",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/README.md",
+"status": "not-listed",
+"bytes": "1121",
+"lines": "16",
+"kind": "doc",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/base.css",
+"status": "not-listed",
+"bytes": "158",
+"lines": "5",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/board.css",
+"status": "not-listed",
+"bytes": "8340",
+"lines": "41",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/board.ts",
+"status": "not-listed",
+"bytes": "4166",
+"lines": "80",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects.css",
+"status": "not-listed",
+"bytes": "4155",
+"lines": "42",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects.ts",
+"status": "not-listed",
+"bytes": "936",
+"lines": "28",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects/README.md",
+"status": "not-listed",
+"bytes": "723",
+"lines": "12",
+"kind": "doc",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects/impacts.ts",
+"status": "not-listed",
+"bytes": "3943",
+"lines": "81",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects/projectiles.ts",
+"status": "not-listed",
+"bytes": "3195",
+"lines": "63",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects/svg.ts",
+"status": "not-listed",
+"bytes": "631",
+"lines": "16",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/effects/targets.ts",
+"status": "not-listed",
+"bytes": "1253",
+"lines": "38",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/icons.ts",
+"status": "not-listed",
+"bytes": "1197",
+"lines": "18",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/layout.ts",
+"status": "not-listed",
+"bytes": "7340",
+"lines": "38",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/presentation.ts",
+"status": "not-listed",
+"bytes": "1495",
+"lines": "29",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/render.ts",
+"status": "not-listed",
+"bytes": "6784",
+"lines": "123",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/styles/README.md",
+"status": "not-listed",
+"bytes": "671",
+"lines": "11",
+"kind": "doc",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/styles/globals.css",
+"status": "not-listed",
+"bytes": "956",
+"lines": "24",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/styles/panels.css",
+"status": "not-listed",
+"bytes": "4624",
+"lines": "42",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/styles/responsive.css",
+"status": "not-listed",
+"bytes": "3023",
+"lines": "5",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/styles/setup.css",
+"status": "not-listed",
+"bytes": "2431",
+"lines": "30",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "src/ui/styles/shell.css",
+"status": "not-listed",
+"bytes": "2255",
+"lines": "23",
+"kind": "legacy-ts",
+"ancestor_readme_listed": ""
+},
+{
+"path": "tests/GodotCore/Fixtures/balance.json",
+"status": "not-listed",
+"bytes": "4890",
+"lines": "203",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/Fixtures/descriptions.json",
+"status": "not-listed",
+"bytes": "1450",
+"lines": "20",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/Fixtures/entry.json",
+"status": "not-listed",
+"bytes": "1545",
+"lines": "90",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/Fixtures/resource.json",
+"status": "not-listed",
+"bytes": "20423",
+"lines": "186",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/README.md",
+"status": "not-listed",
+"bytes": "1757",
+"lines": "18",
+"kind": "doc",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/arena.gd",
+"status": "not-listed",
+"bytes": "13313",
+"lines": "298",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/arena.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/cards.gd",
+"status": "not-listed",
+"bytes": "14599",
+"lines": "283",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/cards.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/classic.gd",
+"status": "not-listed",
+"bytes": "12486",
+"lines": "349",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/classic.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/copy.gd",
+"status": "not-listed",
+"bytes": "5778",
+"lines": "107",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/copy.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/coverage.json",
+"status": "not-listed",
+"bytes": "60610",
+"lines": "2281",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/coverage.md",
+"status": "not-listed",
+"bytes": "1110",
+"lines": "9",
+"kind": "doc",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/data.gd",
+"status": "not-listed",
+"bytes": "3408",
+"lines": "81",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/data.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/effects.gd",
+"status": "not-listed",
+"bytes": "11877",
+"lines": "265",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/effects.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/equipment.gd",
+"status": "not-listed",
+"bytes": "27685",
+"lines": "656",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/equipment.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/geometry.gd",
+"status": "not-listed",
+"bytes": "4017",
+"lines": "103",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/geometry.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/metadata.gd",
+"status": "not-listed",
+"bytes": "7074",
+"lines": "186",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/metadata.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_cases.gd",
+"status": "listed",
+"bytes": "12991",
+"lines": "293",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_cases.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation.gd",
+"status": "not-listed",
+"bytes": "9892",
+"lines": "233",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation_observer.gd",
+"status": "not-listed",
+"bytes": "8919",
+"lines": "218",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_evaluation_observer.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_cases.gd",
+"status": "not-listed",
+"bytes": "1560",
+"lines": "40",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_cases.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_replay.gd",
+"status": "not-listed",
+"bytes": "3751",
+"lines": "91",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_replay.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_resources.gd",
+"status": "not-listed",
+"bytes": "11961",
+"lines": "280",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_resources.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_scenarios.gd",
+"status": "not-listed",
+"bytes": "4324",
+"lines": "130",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_scenarios.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_tactics.gd",
+"status": "not-listed",
+"bytes": "11736",
+"lines": "278",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/opponent_strategy_tactics.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/parity.gd",
+"status": "not-listed",
+"bytes": "3375",
+"lines": "96",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/parity.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/resource_edges.gd",
+"status": "not-listed",
+"bytes": "6326",
+"lines": "140",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/resource_edges.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/rewards_dung.gd",
+"status": "not-listed",
+"bytes": "11722",
+"lines": "272",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/rewards_dung.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/run.gd",
+"status": "listed",
+"bytes": "5065",
+"lines": "116",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/run.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/snapshots.gd",
+"status": "not-listed",
+"bytes": "2617",
+"lines": "66",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/snapshots.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/timing.gd",
+"status": "not-listed",
+"bytes": "2559",
+"lines": "64",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/timing.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/trap_lifecycle.gd",
+"status": "not-listed",
+"bytes": "7701",
+"lines": "171",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotCore/trap_lifecycle.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/GodotUI/README.md",
+"status": "listed",
+"bytes": "3348",
+"lines": "24",
+"kind": "doc",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/field_controls_cases.gd",
+"status": "not-listed",
+"bytes": "9226",
+"lines": "220",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/field_controls_cases.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/font.gd",
+"status": "listed",
+"bytes": "2185",
+"lines": "70",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/font.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/hand_pages_cases.gd",
+"status": "not-listed",
+"bytes": "8976",
+"lines": "216",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/hand_pages_cases.gd.uid",
+"status": "not-listed",
+"bytes": "18",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/input_config_cases.gd",
+"status": "not-listed",
+"bytes": "6466",
+"lines": "132",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/input_config_cases.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/integration_cards.gd",
+"status": "not-listed",
+"bytes": "11438",
+"lines": "237",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/integration_cards.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/integration_controls.gd",
+"status": "not-listed",
+"bytes": "13688",
+"lines": "320",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/integration_controls.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/layout_cases.gd",
+"status": "not-listed",
+"bytes": "13060",
+"lines": "304",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/layout_cases.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/packed.gd",
+"status": "not-listed",
+"bytes": "1658",
+"lines": "51",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/packed.gd.uid",
+"status": "not-listed",
+"bytes": "20",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/pregame_cases.gd",
+"status": "listed",
+"bytes": "13380",
+"lines": "338",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/pregame_cases.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/run.gd",
+"status": "not-listed",
+"bytes": "11524",
+"lines": "265",
+"kind": "test",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/GodotUI/run.gd.uid",
+"status": "not-listed",
+"bytes": "19",
+"lines": "1",
+"kind": "resource",
+"ancestor_readme_listed": "tests/GodotUI/README.md"
+},
+{
+"path": "tests/README.md",
+"status": "listed",
+"bytes": "901",
+"lines": "11",
+"kind": "doc",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/README.md",
+"status": "not-listed",
+"bytes": "1585",
+"lines": "20",
+"kind": "doc",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-delivery.spec.ts",
+"status": "not-listed",
+"bytes": "8403",
+"lines": "144",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-helpers.ts",
+"status": "not-listed",
+"bytes": "2191",
+"lines": "45",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-mobile.spec.ts",
+"status": "not-listed",
+"bytes": "9318",
+"lines": "144",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-results.spec.ts",
+"status": "not-listed",
+"bytes": "9529",
+"lines": "182",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-spells.spec.ts",
+"status": "not-listed",
+"bytes": "4660",
+"lines": "78",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-traps.spec.ts",
+"status": "not-listed",
+"bytes": "9147",
+"lines": "160",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-v3-fixture.ts",
+"status": "not-listed",
+"bytes": "1552",
+"lines": "34",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena-v3.spec.ts",
+"status": "not-listed",
+"bytes": "9894",
+"lines": "182",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/arena.spec.ts",
+"status": "not-listed",
+"bytes": "12989",
+"lines": "242",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/battle.spec.ts",
+"status": "not-listed",
+"bytes": "6173",
+"lines": "112",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/effects.spec.ts",
+"status": "not-listed",
+"bytes": "2847",
+"lines": "66",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/e2e/helpers.ts",
+"status": "not-listed",
+"bytes": "989",
+"lines": "26",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/parity/fixtures.json",
+"status": "listed",
+"bytes": "905485",
+"lines": "1",
+"kind": "test",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/README.md",
+"status": "not-listed",
+"bytes": "5021",
+"lines": "36",
+"kind": "doc",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-area.test.ts",
+"status": "not-listed",
+"bytes": "8323",
+"lines": "160",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-balance-metadata.test.ts",
+"status": "not-listed",
+"bytes": "2767",
+"lines": "52",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-balance-metadata.ts",
+"status": "not-listed",
+"bytes": "2207",
+"lines": "33",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-balance-values.ts",
+"status": "not-listed",
+"bytes": "5171",
+"lines": "206",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-balance.test.ts",
+"status": "not-listed",
+"bytes": "3329",
+"lines": "61",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-bear-trap-integration.test.ts",
+"status": "not-listed",
+"bytes": "3881",
+"lines": "74",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-bear-trap.test.ts",
+"status": "not-listed",
+"bytes": "3526",
+"lines": "68",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-card-draw.test.ts",
+"status": "not-listed",
+"bytes": "10200",
+"lines": "188",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-cards.test.ts",
+"status": "not-listed",
+"bytes": "9201",
+"lines": "122",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-copy-values.ts",
+"status": "not-listed",
+"bytes": "1550",
+"lines": "21",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-copy.test.ts",
+"status": "not-listed",
+"bytes": "6725",
+"lines": "105",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-dung.test.ts",
+"status": "not-listed",
+"bytes": "6046",
+"lines": "136",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-entry-values.ts",
+"status": "not-listed",
+"bytes": "1639",
+"lines": "91",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-p3.test.ts",
+"status": "not-listed",
+"bytes": "11689",
+"lines": "248",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-resource-projection.ts",
+"status": "not-listed",
+"bytes": "726",
+"lines": "20",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-resource-values.ts",
+"status": "not-listed",
+"bytes": "20741",
+"lines": "189",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-resources.test.ts",
+"status": "not-listed",
+"bytes": "1988",
+"lines": "42",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-result.test.ts",
+"status": "not-listed",
+"bytes": "4179",
+"lines": "84",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-rewards.test.ts",
+"status": "not-listed",
+"bytes": "4520",
+"lines": "66",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-root.test.ts",
+"status": "not-listed",
+"bytes": "4522",
+"lines": "90",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-throw-feedback.test.ts",
+"status": "not-listed",
+"bytes": "3646",
+"lines": "52",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-throws.test.ts",
+"status": "not-listed",
+"bytes": "9379",
+"lines": "144",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-traps.test.ts",
+"status": "not-listed",
+"bytes": "5239",
+"lines": "106",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-v3-boundaries.test.ts",
+"status": "not-listed",
+"bytes": "2560",
+"lines": "54",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena-v3.test.ts",
+"status": "not-listed",
+"bytes": "3781",
+"lines": "81",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/arena.test.ts",
+"status": "not-listed",
+"bytes": "5637",
+"lines": "117",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/battle.test.ts",
+"status": "not-listed",
+"bytes": "5888",
+"lines": "153",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/equipment.test.ts",
+"status": "not-listed",
+"bytes": "6812",
+"lines": "132",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/helpers.ts",
+"status": "not-listed",
+"bytes": "718",
+"lines": "18",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/label-layout.test.ts",
+"status": "not-listed",
+"bytes": "3508",
+"lines": "64",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/potion.test.ts",
+"status": "not-listed",
+"bytes": "1858",
+"lines": "51",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/projectiles.test.ts",
+"status": "not-listed",
+"bytes": "2504",
+"lines": "62",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tests/simulation/projection.test.ts",
+"status": "not-listed",
+"bytes": "740",
+"lines": "16",
+"kind": "legacy-ts",
+"ancestor_readme_listed": "tests/README.md"
+},
+{
+"path": "tools/GODOT-TOOLS.md",
+"status": "not-listed",
+"bytes": "2381",
+"lines": "31",
+"kind": "doc",
+"ancestor_readme_listed": ""
+},
+{
+"path": "tools/check-tracked-size.ps1",
+"status": "not-listed",
+"bytes": "3287",
+"lines": "86",
+"kind": "tool",
+"ancestor_readme_listed": ""
+},
+{
+"path": "tools/godot-env.ps1",
+"status": "listed",
+"bytes": "7136",
+"lines": "166",
+"kind": "tool",
+"ancestor_readme_listed": ""
+},
+{
+"path": "tools/godot-mcp.ps1",
+"status": "not-listed",
+"bytes": "10183",
+"lines": "232",
+"kind": "tool",
+"ancestor_readme_listed": ""
+},
+{
+"path": "tools/parity-oracle.mjs",
+"status": "listed",
+"bytes": "4587",
+"lines": "88",
+"kind": "tool",
+"ancestor_readme_listed": ""
+},
+{
+"path": "tools/subset-ui-font.py",
+"status": "listed",
+"bytes": "1794",
+"lines": "44",
+"kind": "tool",
+"ancestor_readme_listed": ""
+}
+]
+}

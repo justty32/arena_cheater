@@ -1,0 +1,2550 @@
+{
+ "contract": "wf-table/1",
+ "source": "README.md",
+ "extracted": "2026-12-08",
+ "columns": [
+  "path",
+  "lines",
+  "bytes",
+  "class_name",
+  "extends",
+  "role",
+  "functions",
+  "signals",
+  "constants",
+  "depends_on",
+  "used_by",
+  "state_keys",
+  "sections",
+  "notes"
+ ],
+ "rows": [
+  {
+   "path": "src/Core/arena_shared.gd",
+   "lines": 143,
+   "bytes": 5814,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "繼承鏈最底層：載入並驗證 balance JSON、持有共用欄位、LCG 亂數、距離／掃掠圓幾何、勝負結算判斷與數字格式。",
+   "functions": [
+    {
+     "name": "_init",
+     "line": 17,
+     "static": false,
+     "private": true,
+     "use": "建構子；source 為 JSON 字串或 res:// 路徑，載入 balance、建 cards、算 arena_radius／throw_*／throw_profiles"
+    },
+    {
+     "name": "load_balance",
+     "line": 38,
+     "static": false,
+     "use": "驗證 wf-table/1 schema_version 2 表（columns id/value/unit）並依 Catalog.SCHEMA 轉成 camelCase 字典；失敗回 {}"
+    },
+    {
+     "name": "next_uint",
+     "line": 68,
+     "static": false,
+     "use": "LCG 單步：(v*1664525+1013904223)&0xffffffff"
+    },
+    {
+     "name": "random",
+     "line": 71,
+     "static": false,
+     "use": "推進 state.randomState 並回傳 [0,1) 浮點"
+    },
+    {
+     "name": "draw_stones",
+     "line": 75,
+     "static": false,
+     "use": "用 random 抽 count 顆石並 append 進 state.stones，遞增 state.nextId"
+    },
+    {
+     "name": "distance",
+     "line": 80,
+     "static": false,
+     "use": "兩點歐氏距離（經 hypot2）"
+    },
+    {
+     "name": "hypot2",
+     "line": 84,
+     "static": false,
+     "use": "仿 JS Math.hypot 的縮放式 hypot"
+    },
+    {
+     "name": "_within",
+     "line": 91,
+     "static": false,
+     "private": true,
+     "use": "點是否有限且距原點 <= radius（被 arena_combat.gd:36 在子類別直接呼叫）"
+    },
+    {
+     "name": "is_throwable_target",
+     "line": 94,
+     "static": false,
+     "use": "ground 卡的落點驗證（throw_target_radius 與 throwRange）"
+    },
+    {
+     "name": "is_trap_target",
+     "line": 97,
+     "static": false,
+     "use": "trap 卡落點驗證"
+    },
+    {
+     "name": "is_area_spell_target",
+     "line": 100,
+     "static": false,
+     "use": "area 卡落點驗證（arena_radius 內）"
+    },
+    {
+     "name": "area_spell_targets",
+     "line": 103,
+     "static": false,
+     "use": "回傳範圍內存活鬥士"
+    },
+    {
+     "name": "has_pending_dung_tick",
+     "line": 108,
+     "static": false,
+     "use": "單一鬥士是否仍有未結算的屎持傷 tick"
+    },
+    {
+     "name": "has_pending_dung_damage",
+     "line": 112,
+     "static": false,
+     "use": "任何鬥士有未結算持傷"
+    },
+    {
+     "name": "is_resolving_arena",
+     "line": 115,
+     "static": false,
+     "use": "time >= matchDuration 或存活 <= 1"
+    },
+    {
+     "name": "swept_circle_time",
+     "line": 118,
+     "static": false,
+     "use": "兩移動圓的最早接觸比例 t（0..1）或 null"
+    },
+    {
+     "name": "hundredths",
+     "line": 136,
+     "static": false,
+     "use": "仿 JS 的四捨五入到 0.01（含 JS_EPSILON）"
+    },
+    {
+     "name": "format_hp",
+     "line": 141,
+     "static": false,
+     "use": "HP 數字字串，去尾零"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "Catalog",
+     "line": 3,
+     "kind": "preload",
+     "summary": "preload arena_catalog.gd"
+    },
+    {
+     "name": "DEFAULT_PATH",
+     "line": 4,
+     "summary": "res://src/arena/data/arena-balance.json"
+    },
+    {
+     "name": "COLORS",
+     "line": 5,
+     "summary": "['yellow','blue','green','black','red'] 五色石順序"
+    },
+    {
+     "name": "DUNG_TICK_EPSILON",
+     "line": 6,
+     "summary": "1e-9"
+    },
+    {
+     "name": "JS_EPSILON",
+     "line": 7,
+     "summary": "2.220446049250313e-16"
+    }
+   ],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_catalog.gd",
+     "line": 3,
+     "how": "preload 為 Catalog；用 Catalog.build_cards(:28)、Catalog.SCHEMA(:45,47,66)"
+    },
+    {
+     "file": "src/arena/data/arena-balance.json",
+     "line": 4,
+     "how": "DEFAULT_PATH 字串；FileAccess.file_exists／get_file_as_string(:20-23)；實際載入由呼叫端傳入"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_damage.gd:1 (extends 路徑字串)",
+    "tests/GodotCore/metadata.gd:37 (路徑字串，檢查 runtime 掃描清單)",
+    "tools/subset-ui-font.py:18 (掃 src/Core 目錄)",
+    "export_presets.cfg:8,23 (include_filter src/Core/*.gd)",
+    "其方法經 engine 實例被 src/Godot/arena_hand.gd:288(is_resolving_arena)、arena_view.gd:285、Field/field_aim.gd:73(area_spell_targets) 等呼叫"
+   ],
+   "state_keys": [
+    {
+     "key": "randomState",
+     "rw": "rw",
+     "lines": "72-73",
+     "shape": "int uint32"
+    },
+    {
+     "key": "stones",
+     "rw": "w",
+     "lines": "77",
+     "shape": "Array<{id:int,color:String}>"
+    },
+    {
+     "key": "nextId",
+     "rw": "rw",
+     "lines": "77-78",
+     "shape": "int"
+    },
+    {
+     "key": "fighters",
+     "rw": "r",
+     "lines": "106,112,116",
+     "shape": "Array<fighter>"
+    },
+    {
+     "key": "time",
+     "rw": "r",
+     "lines": "116",
+     "shape": "float"
+    },
+    {
+     "key": "dungDamage",
+     "rw": "r",
+     "lines": "109",
+     "shape": "fighter.dungDamage {nextTickAt,until}"
+    },
+    {
+     "key": "balance 鍵(讀)",
+     "rw": "r",
+     "lines": "29-36,116",
+     "shape": "arenaRadius trapRadius throwInset redrawCooldown matchDuration throw<Kind>Damage/Disposable/BypassDefense"
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-16",
+     "what": "常數、成員變數"
+    },
+    {
+     "range": "17-36",
+     "what": "_init：載入 JSON、建立 cards 與投擲設定"
+    },
+    {
+     "range": "38-66",
+     "what": "load_balance：schema 驗證"
+    },
+    {
+     "range": "68-78",
+     "what": "LCG 亂數與抽石"
+    },
+    {
+     "range": "80-116",
+     "what": "距離與目標驗證、持傷／結算判斷"
+    },
+    {
+     "range": "118-143",
+     "what": "swept_circle_time、四捨五入、HP 格式化"
+    }
+   ],
+   "notes": "成員變數：balance(8) cards(9) arena_radius(10) spike_pit_radius(11) throw_target_radius(12) throw_origin(13 {x:0,y:arena_radius}) throw_profiles(14 key=kind -> {damage,disposable,bypassDefense}) redraw_cooldown(15)。無 := 。LCG 常數 1664525／1013904223 與 & 0xffffffff 在 :69；/4294967296.0 在 :73。1e-9 與 1e-12 字面值在 :127,134。JSON 於 _init 以 JSON.parse_string 解析；驗證規則依 unit 欄（count 需整數、scalar 絕對值<=1、s/m/s/rad/s/ratio 不可為 0）(:51-64)。SCHEMA 與 build_cards 在 arena_catalog.gd。"
+  },
+  {
+   "path": "src/Core/arena_catalog.gd",
+   "lines": 228,
+   "bytes": 18559,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "balance 鍵 schema 表（201 筆）與 18 張卡牌定義的建構函式。",
+   "functions": [
+    {
+     "name": "build_cards",
+     "line": 208,
+     "static": true,
+     "use": "以 balance 字典組出 18 張卡牌字典（id 為鍵）"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "SCHEMA",
+     "line": 4,
+     "range": "4-206",
+     "summary": "Dictionary 'a.b.c' 圖表 id -> [camelCase 鍵, unit, 'number'|'boolean']，201 筆（5-205 行）。前綴群：buff/fighter/weapon/throw/card/world/trap/combat/control/arrow/resource/..."
+    }
+   ],
+   "depends_on": [],
+   "used_by": [
+    "src/Core/arena_shared.gd:3 (preload，用 SCHEMA 與 build_cards)",
+    "tests/GodotCore/metadata.gd:3 (preload；:58,69,153,164 讀 Catalog.SCHEMA)"
+   ],
+   "state_keys": [
+    {
+     "key": "balance 鍵(讀)",
+     "rw": "r",
+     "lines": "210-227",
+     "shape": "card<X>Generic、card<X>Red/Blue/Green/Black/Yellow、card<X>AreaRadius/Damage/ThrowRange"
+    },
+    {
+     "key": "card 字典(寫)",
+     "rw": "w",
+     "lines": "210-227",
+     "shape": "{id,name,subtitle,description,cost:{generic,colored:{color:n}},target:'area'|'ground'|'trap'|'fighter'|'self',areaRadius?,damage?,throwRange?,color,icon}"
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-3",
+     "what": "extends 與註解"
+    },
+    {
+     "range": "4-206",
+     "what": "SCHEMA 大表（資料表）"
+    },
+    {
+     "range": "208-228",
+     "what": "build_cards：18 張卡牌字面值（繁中名稱／描述／色碼／圖示）"
+    }
+   ],
+   "notes": "每張卡一行字面值（:210-227）。卡牌描述字串內含數值文字（例：'直徑 3 公尺內…1 點傷害'），與 balance 數值為各自獨立字面值，無由 balance 生成。卡 id 順序：lightning-rain, divine-wrath, stone, pot, dung, spike-pit, bear-trap, sword, spear, hatchet, club, shield, bow, lightning, bloodlust, deliberate, intuition, growth。"
+  },
+  {
+   "path": "src/Core/arena_damage.gd",
+   "lines": 185,
+   "bytes": 8239,
+   "class_name": "",
+   "extends": "res://src/Core/arena_shared.gd",
+   "role": "鬥士傷害／狀態層：日誌與特效、buff、體力同步、屎持傷、攻擊傷害、擊飛、受傷判定（招架／格擋）、擊殺獎勵、姿態控制。",
+   "functions": [
+    {
+     "name": "arena_log",
+     "line": 3,
+     "static": false,
+     "use": "logs.push_front，最多保留 10 筆"
+    },
+    {
+     "name": "effect",
+     "line": 8,
+     "static": false,
+     "use": "append state.effects 一筆特效並遞增 nextId"
+    },
+    {
+     "name": "has_buff",
+     "line": 12,
+     "static": false,
+     "use": "buff 是否存在"
+    },
+    {
+     "name": "clamp_fighter",
+     "line": 15,
+     "static": false,
+     "use": "將鬥士夾回競技場半徑內"
+    },
+    {
+     "name": "sync_stamina",
+     "line": 22,
+     "static": false,
+     "use": "清除過期 buff、重算 maxStamina（weakness 倍率）"
+    },
+    {
+     "name": "apply_dung_status",
+     "line": 27,
+     "static": false,
+     "use": "設定 dungDamage 與 weakness buff"
+    },
+    {
+     "name": "advance_dung_damage",
+     "line": 42,
+     "static": false,
+     "use": "結算屎持傷 tick 並清除"
+    },
+    {
+     "name": "attack_damage",
+     "line": 55,
+     "static": false,
+     "use": "依武器／物種／buff 計算攻擊力"
+    },
+    {
+     "name": "launch_fighter",
+     "line": 69,
+     "static": false,
+     "use": "設定 knockback 與 airborne 姿態"
+    },
+    {
+     "name": "damage_fighter",
+     "line": 77,
+     "static": false,
+     "use": "完整受傷判定：招架、背擊、格擋、破盾、姿態；回傳是否命中"
+    },
+    {
+     "name": "apply_health_damage",
+     "line": 122,
+     "static": false,
+     "use": "扣血到 hundredths、死亡處理、狼狂熱、支持者與對手巫師擊殺獎勵石"
+    },
+    {
+     "name": "advance_control",
+     "line": 157,
+     "static": false,
+     "use": "airborne->fallen->rising->idle 姿態推進；回傳是否仍受控"
+    }
+   ],
+   "signals": [],
+   "constants": [],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_shared.gd",
+     "line": 1,
+     "how": "extends 路徑字串；使用 balance、hypot2、arena_radius、hundredths、format_hp、draw_stones、DUNG_TICK_EPSILON"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_combat.gd:1 (extends 路徑字串)"
+   ],
+   "state_keys": [
+    {
+     "key": "logs",
+     "rw": "rw",
+     "lines": "4-6",
+     "shape": "Array<String> 最多 10"
+    },
+    {
+     "key": "effects",
+     "rw": "w",
+     "lines": "9",
+     "shape": "{id,x,y,text,color,at,kind}"
+    },
+    {
+     "key": "nextId",
+     "rw": "rw",
+     "lines": "9-10,150,152",
+     "shape": "int"
+    },
+    {
+     "key": "time",
+     "rw": "r",
+     "lines": "28,30,31,47,51,84,86 等",
+     "shape": "float"
+    },
+    {
+     "key": "supportedId",
+     "rw": "r",
+     "lines": "142",
+     "shape": "String"
+    },
+    {
+     "key": "supportKillRewardStones",
+     "rw": "w",
+     "lines": "145,153",
+     "shape": "int（state 與 opponent actor 各有一份）"
+    },
+    {
+     "key": "opponents",
+     "rw": "r",
+     "lines": "148",
+     "shape": "Array<actor>；讀 actor.supportedId、寫 actor.nextId(150,152)"
+    },
+    {
+     "key": "fighters",
+     "rw": "r",
+     "lines": "43,134",
+     "shape": "Array<fighter>"
+    },
+    {
+     "key": "fighter.buffs",
+     "rw": "rw",
+     "lines": "13,23,38-39,139-140",
+     "shape": "Array<{kind,until}>"
+    },
+    {
+     "key": "fighter.dungDamage",
+     "rw": "rw",
+     "lines": "29,33,44,52,130",
+     "shape": "{nextTickAt,until}"
+    },
+    {
+     "key": "fighter.knockback",
+     "rw": "rw",
+     "lines": "73,131,160,163,170",
+     "shape": "{fromX,fromY,toX,toY,start,until}"
+    },
+    {
+     "key": "fighter.rootedUntil",
+     "rw": "w(erase)",
+     "lines": "130",
+     "shape": "float"
+    },
+    {
+     "key": "fighter.pose/poseUntil",
+     "rw": "rw",
+     "lines": "74-75,87-88,91-92,114-119,128-129,159-184",
+     "shape": "String / float"
+    },
+    {
+     "key": "fighter.stamina/maxStamina/baseMaxStamina",
+     "rw": "rw",
+     "lines": "24-25,85,99",
+     "shape": "float"
+    },
+    {
+     "key": "fighter.hp/shield/parryUntil/lastAttack/nextAttack",
+     "rw": "rw",
+     "lines": "83-93,106-107,125",
+     "shape": "float/bool"
+    },
+    {
+     "key": "fighter.attack/weapon/species/facing/x/y/radius",
+     "rw": "r(部分 x/y 寫)",
+     "lines": "55-67,82,166-167",
+     "shape": ""
+    }
+   ],
+   "sections": [
+    {
+     "range": "3-20",
+     "what": "日誌、特效、buff、clamp 小工具"
+    },
+    {
+     "range": "22-53",
+     "what": "stamina 同步與屎持傷（apply_dung_status、advance_dung_damage）"
+    },
+    {
+     "range": "55-75",
+     "what": "攻擊力計算與擊飛"
+    },
+    {
+     "range": "77-120",
+     "what": "damage_fighter 受傷判定"
+    },
+    {
+     "range": "122-155",
+     "what": "apply_health_damage：死亡、狼狂熱、支持者與對手巫師擊殺獎勵"
+    },
+    {
+     "range": "157-185",
+     "what": "advance_control 姿態狀態機"
+    }
+   ],
+   "notes": "無 :=。擊殺獎勵邏輯在 :142-155 同時處理玩家 supportedId（:142-146）與 state.opponents 巫師（:147-155），後者以 actor.nextId=state.nextId 借用共用 id 序列再寫回(:150-152)。魔法數字：0.01 最小傷害(:102)、色碼字面值 '#e7d29c' '#f0a393' '#ad907a' '#df776a'。"
+  },
+  {
+   "path": "src/Core/arena_combat.gd",
+   "lines": 150,
+   "bytes": 6372,
+   "class_name": "",
+   "extends": "res://src/Core/arena_damage.gd",
+   "role": "鬥士戰鬥層：箭矢發射與飛行、近戰命中、每步 AI 行為 act、鬥士互推分離。",
+   "functions": [
+    {
+     "name": "fire_arrow",
+     "line": 3,
+     "static": false,
+     "use": "發射箭矢並扣 ammo，射完回徒手"
+    },
+    {
+     "name": "advance_arrows",
+     "line": 17,
+     "static": false,
+     "use": "推進箭矢、掃掠命中最早鬥士、過期／出界移除"
+    },
+    {
+     "name": "hit",
+     "line": 40,
+     "static": false,
+     "use": "攻擊姿態結束時的實際命中判定（bow 走 fire_arrow、club 耐久）"
+    },
+    {
+     "name": "act",
+     "line": 63,
+     "static": false,
+     "use": "單一鬥士每 tick 行動：回體、控制、鎖定最近目標、招架、取武器、轉向、攻擊或移動"
+    },
+    {
+     "name": "separate_fighters",
+     "line": 132,
+     "static": false,
+     "use": "三輪互推分離重疊鬥士並夾回邊界"
+    }
+   ],
+   "signals": [],
+   "constants": [],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_damage.gd",
+     "line": 1,
+     "how": "extends 路徑字串；用 damage_fighter、attack_damage、arena_log、advance_control、sync_stamina、clamp_fighter、has_buff"
+    },
+    {
+     "file": "src/Core/arena_shared.gd",
+     "line": null,
+     "how": "經繼承：swept_circle_time(:27)、_within(:36 私有)、distance、hypot2、throw_profiles(:103)"
+    },
+    {
+     "file": "src/Core/arena_items.gd",
+     "line": 103,
+     "how": "call('can_equip', ...) 動態呼叫子類別方法（combat 在 items 之上）"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_items.gd:1 (extends 路徑字串)"
+   ],
+   "state_keys": [
+    {
+     "key": "arrows",
+     "rw": "rw",
+     "lines": "8,19,38",
+     "shape": "Array<{id,ownerId,x,y,vx,vy,damage,expiresAt}>"
+    },
+    {
+     "key": "nextId",
+     "rw": "rw",
+     "lines": "8,11",
+     "shape": "int"
+    },
+    {
+     "key": "time",
+     "rw": "r",
+     "lines": "10,20,36,67-130",
+     "shape": "float"
+    },
+    {
+     "key": "fighters",
+     "rw": "r",
+     "lines": "24,44,82,101",
+     "shape": "Array<fighter>"
+    },
+    {
+     "key": "items",
+     "rw": "r",
+     "lines": "102-103",
+     "shape": "item.landed/item.weapon/x/y"
+    },
+    {
+     "key": "fighter.ammo/durability/weapon",
+     "rw": "rw",
+     "lines": "4,12-14,50,58-60,113",
+     "shape": "int / String"
+    },
+    {
+     "key": "fighter.targetId",
+     "rw": "rw",
+     "lines": "45,90",
+     "shape": "String"
+    },
+    {
+     "key": "fighter.pose/poseUntil",
+     "rw": "rw",
+     "lines": "73-79,97-98,119-120,129",
+     "shape": ""
+    },
+    {
+     "key": "fighter.stamina/maxStamina",
+     "rw": "rw",
+     "lines": "70,93,117",
+     "shape": "float"
+    },
+    {
+     "key": "fighter.lastAttack/lastMoved/nextAttack/nextParry/parryUntil",
+     "rw": "rw",
+     "lines": "68-69,95-96,118,121,130",
+     "shape": "float"
+    },
+    {
+     "key": "fighter.rootedUntil",
+     "rw": "r",
+     "lines": "123",
+     "shape": "float，預設 -INF"
+    },
+    {
+     "key": "fighter.facing/x/y",
+     "rw": "rw",
+     "lines": "112,127-128,145-148",
+     "shape": "float"
+    }
+   ],
+   "sections": [
+    {
+     "range": "3-38",
+     "what": "箭矢：fire_arrow、advance_arrows"
+    },
+    {
+     "range": "40-61",
+     "what": "hit：近戰命中與棍棒耐久"
+    },
+    {
+     "range": "63-130",
+     "what": "act：回體→姿態→最近目標→招架→撿武器→轉向→攻擊／移動（單一函式約 68 行）"
+    },
+    {
+     "range": "132-150",
+     "what": "separate_fighters"
+    }
+   ],
+   "notes": "無 :=。weapon 讀取模式 balance[weapon + 'HitGap'/'StartGap'/'Windup'/'Cooldown']（:53,113,120,121）與 balance.get(weapon+'StaminaCost', attackStamina)(:115)，鍵由武器名動態組字串。:103 用 call('can_equip',…) 因 can_equip 定義於下游 arena_items.gd。最近目標選取迴圈 (:80-87) 與 arena_opponent_tactics.gd:24-34 有同模式重複。"
+  },
+  {
+   "path": "src/Core/arena_items.gd",
+   "lines": 430,
+   "bytes": 16298,
+   "class_name": "",
+   "extends": "res://src/Core/arena_combat.gd",
+   "role": "裝備規則、牌庫／手牌／魔法石付款、謹慎思考、換石、出牌驗證與執行、陷阱放置與每步判定。",
+   "functions": [
+    {
+     "name": "is_two_handed",
+     "line": 6,
+     "static": false,
+     "use": "club／bow 為雙手"
+    },
+    {
+     "name": "can_equip",
+     "line": 10,
+     "static": false,
+     "use": "鬥士能否裝備某武器"
+    },
+    {
+     "name": "equip",
+     "line": 18,
+     "static": false,
+     "use": "裝備武器或盾；設 ammo／durability"
+    },
+    {
+     "name": "_shuffle_cards",
+     "line": 29,
+     "static": false,
+     "private": true,
+     "use": "以 random(state) 做 Fisher-Yates 洗牌（opponents／engine 也用）"
+    },
+    {
+     "name": "_take_top_card",
+     "line": 37,
+     "static": false,
+     "private": true,
+     "use": "自牌庫頂抽牌，牌庫空時洗回棄牌堆"
+    },
+    {
+     "name": "_add_hand_card",
+     "line": 50,
+     "static": false,
+     "private": true,
+     "use": "手牌 append {id,cardId}"
+    },
+    {
+     "name": "draw_card",
+     "line": 55,
+     "static": false,
+     "use": "抽一張牌到手牌"
+    },
+    {
+     "name": "reveal_upcoming_cards",
+     "line": 61,
+     "static": false,
+     "use": "直覺：揭示牌庫頂若干張，必要時回收棄牌堆"
+    },
+    {
+     "name": "known_upcoming_cards",
+     "line": 72,
+     "static": false,
+     "use": "回傳已揭示的下幾張卡 id"
+    },
+    {
+     "name": "initialize_cards",
+     "line": 80,
+     "static": false,
+     "use": "建牌庫、洗牌、起手牌、起手石（對 state 與 opponent actor 通用）"
+    },
+    {
+     "name": "can_use_cards",
+     "line": 91,
+     "static": false,
+     "use": "status 與結算／pendingDeliberation 檢查"
+    },
+    {
+     "name": "find_payment",
+     "line": 95,
+     "static": false,
+     "use": "自動挑選付款石 id 或 null"
+    },
+    {
+     "name": "payment_status",
+     "line": 117,
+     "static": false,
+     "use": "手選石頭的付款狀態詳情（valid／missing／excess）"
+    },
+    {
+     "name": "can_pay_cost",
+     "line": 147,
+     "static": false,
+     "use": "payment_status(...).valid"
+    },
+    {
+     "name": "_hand_card_index",
+     "line": 151,
+     "static": false,
+     "private": true,
+     "use": "手牌 id 轉索引"
+    },
+    {
+     "name": "_spend_card",
+     "line": 160,
+     "static": false,
+     "private": true,
+     "use": "從手牌取走一張並移除付款石"
+    },
+    {
+     "name": "consume_card",
+     "line": 169,
+     "static": false,
+     "use": "用掉牌並放入棄牌堆"
+    },
+    {
+     "name": "begin_deliberation",
+     "line": 173,
+     "static": false,
+     "use": "謹慎思考：抽候選、設 pendingDeliberation、暫停"
+    },
+    {
+     "name": "choose_deliberation",
+     "line": 188,
+     "static": false,
+     "use": "選擇候選牌並結束謹慎思考"
+    },
+    {
+     "name": "keep_deliberation_paused",
+     "line": 205,
+     "static": false,
+     "use": "設 resumeOnChoice=false"
+    },
+    {
+     "name": "redraw_stones",
+     "line": 210,
+     "static": false,
+     "use": "換石：丟牌與石，抽石與一張牌，設冷卻"
+    },
+    {
+     "name": "_card_rejection",
+     "line": 228,
+     "static": false,
+     "private": true,
+     "use": "{ok:false,reason}"
+    },
+    {
+     "name": "_card_fighter",
+     "line": 232,
+     "static": false,
+     "private": true,
+     "use": "以 fighterId 找鬥士（被 opponents、geometry、tests 外部呼叫）"
+    },
+    {
+     "name": "validate_card_play",
+     "line": 239,
+     "static": false,
+     "use": "出牌前驗證，回傳 {ok,reason}"
+    },
+    {
+     "name": "play_card",
+     "line": 290,
+     "static": false,
+     "use": "驗證後執行出牌（法術、範圍、陷阱、投擲）"
+    },
+    {
+     "name": "_launch_item",
+     "line": 334,
+     "static": false,
+     "private": true,
+     "use": "建立飛行中 item 與 latestThrow"
+    },
+    {
+     "name": "place_trap",
+     "line": 353,
+     "static": false,
+     "use": "建立 trap"
+    },
+    {
+     "name": "trap_movement_start",
+     "line": 363,
+     "static": false,
+     "use": "若有武裝陷阱則記錄本步起始位置，否則 null"
+    },
+    {
+     "name": "_trap_step_point",
+     "line": 374,
+     "static": false,
+     "private": true,
+     "use": "起點到終點線性內插"
+    },
+    {
+     "name": "advance_traps",
+     "line": 381,
+     "static": false,
+     "use": "依放置順序判定首位踩中者並觸發或保留"
+    },
+    {
+     "name": "_trigger_trap",
+     "line": 420,
+     "static": false,
+     "private": true,
+     "use": "傷害、定身、特效與日誌"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "TRAP_CLOCK_EPSILON",
+     "line": 3,
+     "summary": "1e-9"
+    }
+   ],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_combat.gd",
+     "line": 1,
+     "how": "extends 路徑字串；用 random、draw_stones、COLORS、cards、balance、throw_profiles、apply_health_damage、effect、arena_log、format_hp、swept_circle_time、hypot2、is_*_target、area_spell_targets、is_resolving_arena"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_throws.gd:1 (extends 路徑字串)",
+    "src/Core/arena_opponents.gd:29,40,77,82,87,89 (經繼承呼叫 _shuffle_cards、initialize_cards、redraw_stones、play_card、choose_deliberation)",
+    "src/Core/arena_opponent_geometry.gd:12 (engine._card_fighter)",
+    "src/Core/arena_opponent_policy.gd (engine.can_equip:148,175、validate_card_play:64)、arena_opponent_resources.gd:26 (engine.known_upcoming_cards)",
+    "src/Godot/arena_hand.gd:130,136,148,168,179,187,209,230,260,290 (find_payment、can_use_cards、redraw_stones、validate_card_play、play_card、choose_deliberation、payment_status、known_upcoming_cards)；Field/field_aim.gd:53 (validate_card_play)；hand_cards.gd:34 (find_payment)",
+    "tests/GodotCore/opponent_cases.gd:89,117,180,249,276,278 (engine._card_fighter)"
+   ],
+   "state_keys": [
+    {
+     "key": "deck",
+     "rw": "rw",
+     "lines": "38-47,62-68,81-85,256",
+     "shape": "Array<card id String>，抽牌自末端 pop_back"
+    },
+    {
+     "key": "discard",
+     "rw": "rw",
+     "lines": "38-41,62-67,170,183,198,256",
+     "shape": "Array<card id>"
+    },
+    {
+     "key": "hand",
+     "rw": "rw",
+     "lines": "51,154-155,161,249,293",
+     "shape": "Array<{id:int,cardId:String}>"
+    },
+    {
+     "key": "stones",
+     "rw": "rw",
+     "lines": "99,108,121,165,216",
+     "shape": "Array<{id,color}>"
+    },
+    {
+     "key": "knownUpcomingCount",
+     "rw": "rw",
+     "lines": "42,45-46,69,73-75",
+     "shape": "int"
+    },
+    {
+     "key": "nextId",
+     "rw": "rw",
+     "lines": "51-52,317-321,335-336,359",
+     "shape": "int"
+    },
+    {
+     "key": "status",
+     "rw": "rw",
+     "lines": "92,184,201,240-243",
+     "shape": "'ready'|'running'|'paused'|'finished'"
+    },
+    {
+     "key": "pendingDeliberation",
+     "rw": "rw",
+     "lines": "92,184,189,199,206-207,244",
+     "shape": "{candidates:Array<String>,resumeOnChoice:bool}"
+    },
+    {
+     "key": "redrawAvailableAt",
+     "rw": "rw",
+     "lines": "211,224",
+     "shape": "float"
+    },
+    {
+     "key": "time",
+     "rw": "r",
+     "lines": "211,224,337-341,354-357,365-392",
+     "shape": "float"
+    },
+    {
+     "key": "latestThrow",
+     "rw": "w",
+     "lines": "344-346",
+     "shape": "{itemId,handCardId,itemKind,launchedAt}"
+    },
+    {
+     "key": "items",
+     "rw": "w",
+     "lines": "337-343",
+     "shape": "Array<{id,weapon,x,y,fromX,fromY,toX,toY,launched,landsAt,landed}>"
+    },
+    {
+     "key": "traps",
+     "rw": "rw",
+     "lines": "355-358,364,385,417",
+     "shape": "Array<{id,kind,x,y,armedAt,expiresAt}>"
+    },
+    {
+     "key": "effects",
+     "rw": "w",
+     "lines": "316-321",
+     "shape": "{id,x,y,at,kind:'area',areaRadius,cardId,text,color}"
+    },
+    {
+     "key": "fighters",
+     "rw": "r",
+     "lines": "233,367,394",
+     "shape": ""
+    },
+    {
+     "key": "fighter.shield/weapon/ammo/durability",
+     "rw": "rw",
+     "lines": "11-26",
+     "shape": ""
+    },
+    {
+     "key": "fighter.buffs",
+     "rw": "rw",
+     "lines": "305-306",
+     "shape": "{kind:'bloodlust',until}"
+    },
+    {
+     "key": "fighter.rootedUntil",
+     "rw": "w",
+     "lines": "427",
+     "shape": "float"
+    },
+    {
+     "key": "fighter.hp",
+     "rw": "rw",
+     "lines": "308",
+     "shape": ""
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-27",
+     "what": "常數與裝備規則（is_two_handed、can_equip、equip）"
+    },
+    {
+     "range": "29-89",
+     "what": "牌庫與手牌：洗牌、抽牌、直覺揭示、初始化"
+    },
+    {
+     "range": "91-148",
+     "what": "可用判斷與付款（find_payment、payment_status、can_pay_cost）"
+    },
+    {
+     "range": "151-225",
+     "what": "手牌索引、消耗、謹慎思考、換石"
+    },
+    {
+     "range": "228-287",
+     "what": "validate_card_play（卡面 target 分支驗證與拒絕理由字串）"
+    },
+    {
+     "range": "290-350",
+     "what": "play_card 與 _launch_item（法術／範圍／陷阱／投擲分支）"
+    },
+    {
+     "range": "353-430",
+     "what": "陷阱：place_trap、trap_movement_start、advance_traps、_trigger_trap"
+    }
+   ],
+   "notes": "無 := 。reasons 字串 'not-started','finished','deliberation-pending','resolving','card-missing','invalid-point','empty-deck','target-required','target-missing','target-dead','target-full-health','outside-arena','empty-area','out-of-range','insufficient-stones','invalid-payment'(:241-286)。出牌 ids 以 float(id) 做 Dictionary 鍵（:120-121,164-165,217-219）。牌庫洗牌用 state.randomState（與 state、actor 各自 RNG 共用 random(state)）。「謹慎思考」硬編 card.id=='deliberate'(:294)、'intuition'(:329)、'growth'(:266)；法術效果硬編在 play_card 的 match（:301-310）。"
+  },
+  {
+   "path": "src/Core/arena_throws.gd",
+   "lines": 157,
+   "bytes": 6596,
+   "class_name": "",
+   "extends": "res://src/Core/arena_items.gd",
+   "role": "投擲物飛行：落點預覽、半空相撞與鬥士命中接觸排序、落地、命中結算與拾取。",
+   "functions": [
+    {
+     "name": "_throw_hit_time",
+     "line": 3,
+     "static": false,
+     "private": true,
+     "use": "投擲物與鬥士的掃掠接觸時間"
+    },
+    {
+     "name": "preview_throw_contact",
+     "line": 6,
+     "static": false,
+     "use": "預覽直線投擲首個接觸的鬥士（UI 瞄準用）"
+    },
+    {
+     "name": "_position_at",
+     "line": 20,
+     "static": false,
+     "private": true,
+     "use": "item 在時間 t 的插值位置（geometry:72 外部呼叫）"
+    },
+    {
+     "name": "_previous_time",
+     "line": 25,
+     "static": false,
+     "private": true,
+     "use": "由目前位置反推上一次的飛行時間"
+    },
+    {
+     "name": "_throw_record",
+     "line": 32,
+     "static": false,
+     "private": true,
+     "use": "取 owner（state 或對手 actor）的 latestThrow 紀錄"
+    },
+    {
+     "name": "_land_item",
+     "line": 42,
+     "static": false,
+     "private": true,
+     "use": "item 落地、寫 impact 紀錄、特效與日誌"
+    },
+    {
+     "name": "_contact_before",
+     "line": 59,
+     "static": false,
+     "private": true,
+     "use": "接觸事件排序比較函式"
+    },
+    {
+     "name": "_flight_contacts",
+     "line": 70,
+     "static": false,
+     "private": true,
+     "use": "收集 item-item 與 item-鬥士接觸並排序"
+    },
+    {
+     "name": "_hit_with_item",
+     "line": 96,
+     "static": false,
+     "private": true,
+     "use": "item 命中鬥士：傷害、屎狀態、日誌、落地"
+    },
+    {
+     "name": "advance_items",
+     "line": 114,
+     "static": false,
+     "use": "推進飛行中 item，處理接觸、落地與拾取"
+    },
+    {
+     "name": "_try_pickup",
+     "line": 138,
+     "static": false,
+     "private": true,
+     "use": "最近且可裝備的鬥士撿起落地 item"
+    }
+   ],
+   "signals": [],
+   "constants": [],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_items.gd",
+     "line": 1,
+     "how": "extends 路徑字串；用 can_equip、equip、cards、throw_profiles、throw_origin、apply_health_damage、damage_fighter、apply_dung_status"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_opponents.gd:1 (extends 路徑字串)",
+    "src/Core/arena_opponent_geometry.gd:72 (engine._position_at)",
+    "src/Godot/Field/field_aim.gd:77 (engine.preview_throw_contact)"
+   ],
+   "state_keys": [
+    {
+     "key": "items",
+     "rw": "rw",
+     "lines": "43-47,115,126-136",
+     "shape": "item {id,weapon,x,y,fromX,fromY,toX,toY,launched,landsAt,landed,casterId?}；寫入 landed/toX/toY/landsAt/x/y"
+    },
+    {
+     "key": "effects",
+     "rw": "w",
+     "lines": "55-57",
+     "shape": "{id,x,y,at,kind:'impact',itemKind,text,color}"
+    },
+    {
+     "key": "nextId",
+     "rw": "rw",
+     "lines": "55,57",
+     "shape": "int"
+    },
+    {
+     "key": "time",
+     "rw": "r",
+     "lines": "78,128,131,153",
+     "shape": ""
+    },
+    {
+     "key": "opponents",
+     "rw": "r",
+     "lines": "35",
+     "shape": "找 actor.id==item.casterId"
+    },
+    {
+     "key": "latestThrow",
+     "rw": "r",
+     "lines": "39",
+     "shape": "owner.latestThrow {itemId}"
+    },
+    {
+     "key": "latestThrow.impact",
+     "rw": "w",
+     "lines": "51",
+     "shape": "{reason,at,x,y,fighterId?,damage?,dungApplied?,otherItemId?}"
+    },
+    {
+     "key": "latestThrow.pickup",
+     "rw": "w",
+     "lines": "153",
+     "shape": "{at,fighterId}"
+    },
+    {
+     "key": "fighters",
+     "rw": "r",
+     "lines": "11,88,141",
+     "shape": ""
+    }
+   ],
+   "sections": [
+    {
+     "range": "3-18",
+     "what": "preview_throw_contact（UI 預覽）"
+    },
+    {
+     "range": "20-40",
+     "what": "位置與時間插值、throw 紀錄查找"
+    },
+    {
+     "range": "42-57",
+     "what": "_land_item"
+    },
+    {
+     "range": "59-94",
+     "what": "接觸排序與收集（_contact_before、_flight_contacts）"
+    },
+    {
+     "range": "96-136",
+     "what": "_hit_with_item、advance_items"
+    },
+    {
+     "range": "138-157",
+     "what": "_try_pickup"
+    }
+   ],
+   "notes": "無 :=。接觸排序用 sort_custom（unstable）搭配確定性 tie-break(:59-68)。命中紀錄 impact.damage 以 roundf(...*100)/100.0(:105)。casterId 由 arena_opponents.gd:89 寫入 item。"
+  },
+  {
+   "path": "src/Core/arena_opponents.gd",
+   "lines": 96,
+   "bytes": 4367,
+   "class_name": "",
+   "extends": "res://src/Core/arena_throws.gd",
+   "role": "對手巫師：配置組局（支持者與牌石 RNG）、固定間隔排程、以 session 隔離資源後交給 Policy 決策並提交出牌／換石。",
+   "functions": [
+    {
+     "name": "match_options",
+     "line": 9,
+     "static": false,
+     "use": "回傳目前配置 {supportedId,opponentCount,difficulty}"
+    },
+    {
+     "name": "configure_match",
+     "line": 13,
+     "static": false,
+     "use": "ready 狀態下建立 N 位對手巫師（獨立 RNG、牌庫、石）並設定 supportedId／difficulty"
+    },
+    {
+     "name": "advance_opponents",
+     "line": 50,
+     "static": false,
+     "use": "依 nextActionAt 與 INTERVAL 觸發對手回合"
+    },
+    {
+     "name": "_opponent_turn",
+     "line": 64,
+     "static": false,
+     "private": true,
+     "use": "複製 actor 為 session、掛接 WORLD 集合、Policy.plan、play_card／redraw、寫回 RESOURCES"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "Policy",
+     "line": 3,
+     "kind": "preload",
+     "summary": "preload arena_opponent_policy.gd"
+    },
+    {
+     "name": "INTERVAL",
+     "line": 4,
+     "summary": "{easy:6.0,normal:4.0,hard:2.0} 對手行動間隔秒"
+    },
+    {
+     "name": "RESOURCES",
+     "line": 5,
+     "summary": "['hand','stones','deck','discard','randomState','knownUpcomingCount','redrawAvailableAt','latestThrow','nextId'] session 寫回 actor 的鍵"
+    },
+    {
+     "name": "WORLD",
+     "line": 7,
+     "summary": "['fighters','items','traps','arrows','effects','logs','time','status','nextId'] 自 state 掛入 session 的鍵"
+    }
+   ],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_throws.gd",
+     "line": 1,
+     "how": "extends 路徑字串"
+    },
+    {
+     "file": "src/Core/arena_opponent_policy.gd",
+     "line": 3,
+     "how": "preload 為 Policy；Policy.plan(:70)、Policy.choose_offer(:86)"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_engine.gd:1 (extends 路徑字串)",
+    "src/Godot/Pregame/arena_match_setup.gd:75 (engine.configure_match)",
+    "tests/GodotCore/opponent_cases.gd:261,264 (engine.Policy.choose_offer，經引擎常數 Policy)；opponent_strategy_replay.gd:45 (engine.Policy.choose)"
+   ],
+   "state_keys": [
+    {
+     "key": "supportedId",
+     "rw": "rw",
+     "lines": "10,47",
+     "shape": "String（玩家支持者）"
+    },
+    {
+     "key": "opponents",
+     "rw": "rw",
+     "lines": "10,43,53,80(engine),",
+     "shape": "Array<actor>"
+    },
+    {
+     "key": "difficulty",
+     "rw": "rw",
+     "lines": "11,46,61",
+     "shape": "'easy'|'normal'|'hard'，預設 'normal'"
+    },
+    {
+     "key": "status",
+     "rw": "r",
+     "lines": "14,51",
+     "shape": ""
+    },
+    {
+     "key": "seed",
+     "rw": "r",
+     "lines": "27",
+     "shape": "原始 seed 值"
+    },
+    {
+     "key": "nextId",
+     "rw": "rw",
+     "lines": "31,44,93",
+     "shape": "int"
+    },
+    {
+     "key": "opponentOpeningId",
+     "rw": "rw",
+     "lines": "31,45",
+     "shape": "int（重新配置時的起始 id）"
+    },
+    {
+     "key": "fighters",
+     "rw": "r",
+     "lines": "22-25",
+     "shape": ""
+    },
+    {
+     "key": "pendingDeliberation",
+     "rw": "r",
+     "lines": "51,84",
+     "shape": ""
+    },
+    {
+     "key": "time",
+     "rw": "r",
+     "lines": "54,61,95",
+     "shape": ""
+    },
+    {
+     "key": "items",
+     "rw": "rw",
+     "lines": "89",
+     "shape": "session.items.back().casterId = actor.id"
+    },
+    {
+     "key": "actor{}",
+     "rw": "w",
+     "lines": "35-39,95",
+     "shape": "{id:'wizard-N',name:'巫師N',supportedId,nextActionAt,lastAction:{kind:'cast'|'redraw',time,cardId,target,text},randomState,hand,stones,deck,discard,knownUpcomingCount,supportKillRewardStones,redrawAvailableAt,nextId}"
+    },
+    {
+     "key": "actor.latestThrow",
+     "rw": "w(經 RESOURCES)",
+     "lines": "90-92",
+     "shape": "{itemId,handCardId,itemKind,launchedAt,impact?,pickup?}"
+    },
+    {
+     "key": "logs",
+     "rw": "w",
+     "lines": "96",
+     "shape": "經 arena_log"
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-7",
+     "what": "常數"
+    },
+    {
+     "range": "9-48",
+     "what": "match_options、configure_match（驗證與資源初始化）"
+    },
+    {
+     "range": "50-62",
+     "what": "advance_opponents 排程"
+    },
+    {
+     "range": "64-96",
+     "what": "_opponent_turn：session 隔離、Policy 決策、提交、寫回"
+    }
+   ],
+   "notes": "無 :=。每位 actor 的 randomState=(seed_bits ^ ((i+1)*0x85ebca6b)) & 0xffffffff(:37)；assignment 洗牌用 seed_bits ^ 0x51ed270b(:28)。seed_bits 計算 int(fmod(float(seed),4294967296.0))(:27) 與 arena_engine.gd:16、battle_engine.gd:44 同模式。session = actor.duplicate(true) 後把 WORLD 的集合以參考掛入(:67-69)，結束時依 RESOURCES 寫回；state.nextId 同步(:93)。1e-9 字面值在 :54。Policy 常數在引擎上被測試以 engine.Policy 存取。"
+  },
+  {
+   "path": "src/Core/arena_engine.gd",
+   "lines": 111,
+   "bytes": 5222,
+   "class_name": "",
+   "extends": "res://src/Core/arena_opponents.gd",
+   "role": "繼承鏈頂層對外入口：開局建 state（七鬥士、入場洗位、RNG 分流）、開關暫停、固定步長推進、單步流程與結束裁決。",
+   "functions": [
+    {
+     "name": "create_arena",
+     "line": 11,
+     "static": false,
+     "use": "以 seed 建立初始 state 並 initialize_cards"
+    },
+    {
+     "name": "toggle_arena",
+     "line": 47,
+     "static": false,
+     "use": "ready／paused 與 running 切換（結束或 pendingDeliberation 時不動）"
+    },
+    {
+     "name": "advance_arena",
+     "line": 51,
+     "static": false,
+     "use": "以 accumulator 與 STEP 推進多個 _step"
+    },
+    {
+     "name": "_step",
+     "line": 61,
+     "static": false,
+     "private": true,
+     "use": "單步：items、arrows、dung、鬥士 act、分離、traps、對手、特效清理、結束判斷"
+    },
+    {
+     "name": "_compare_hp",
+     "line": 91,
+     "static": false,
+     "private": true,
+     "use": "以 hp/maxHp 比例做整數交叉比較"
+    },
+    {
+     "name": "_finish",
+     "line": 94,
+     "static": false,
+     "private": true,
+     "use": "設 finished、winnerId、resultReason 與日誌"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "STEP",
+     "line": 3,
+     "summary": "1.0/30.0 固定步長（tests 與 UI 以 engine.STEP 存取）"
+    },
+    {
+     "name": "SPECIES",
+     "line": 4,
+     "range": "4-9",
+     "summary": "7 筆 [kind, 繁中名, 色碼]：wolf bear elephant bull porcupine snake deer"
+    }
+   ],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_opponents.gd",
+     "line": 1,
+     "how": "extends 路徑字串；用 advance_opponents、initialize_cards、is_resolving_arena、advance_items/arrows/dung_damage、act、sync_stamina、advance_control、separate_fighters、trap_movement_start、advance_traps、has_pending_dung_damage、arena_log、random"
+    }
+   ],
+   "used_by": [
+    "src/Godot/arena_view.gd:5 (preload EngineScript)、:55 (EngineScript.new(JSON 字串))",
+    "src/Godot/Pregame/arena_match_setup.gd:70,75 (engine.create_arena／configure_match)",
+    "tests/GodotCore/run.gd:3、opponent_cases.gd:3、opponent_evaluation.gd:4(core.STEP:94,157,165,172)、opponent_strategy_cases.gd:3、tests/GodotUI/field_controls_cases.gd:3、hand_pages_cases.gd:4 (preload；經 engine 實例呼叫)",
+    "tests/GodotCore/opponent_strategy_resources.gd:98,134、opponent_strategy_tactics.gd:92,99,175,180,205,228 (engine.STEP)",
+    "src/Core/arena_opponent_tactics.gd:61,75 (engine.STEP)",
+    "export_presets.cfg:8,23；tools/subset-ui-font.py:18"
+   ],
+   "state_keys": [
+    {
+     "key": "seed",
+     "rw": "w",
+     "lines": "38",
+     "shape": "原始 seed_value（可為非整數 Variant）"
+    },
+    {
+     "key": "time",
+     "rw": "rw",
+     "lines": "38,62-63,82,86",
+     "shape": "float"
+    },
+    {
+     "key": "accumulator",
+     "rw": "rw",
+     "lines": "38,54-59",
+     "shape": "float"
+    },
+    {
+     "key": "status",
+     "rw": "rw",
+     "lines": "38,48-49,52,55,58,95",
+     "shape": "'ready'|'running'|'paused'|'finished'"
+    },
+    {
+     "key": "speed",
+     "rw": "r(init 1.0)",
+     "lines": "38,52,54",
+     "shape": "float"
+    },
+    {
+     "key": "fighters",
+     "rw": "w(init)",
+     "lines": "31-37,38",
+     "shape": "fighter {id:'fighter-N',species,name,color,hp,maxHp,stamina,baseMaxStamina,maxStamina,speed,attack,radius,x,y,facing,weapon:'fists',shield,pose,poseUntil,lastAttack,lastMoved,nextAttack,buffs,ammo,durability,parryUntil,nextParry}"
+    },
+    {
+     "key": "items/traps/arrows/effects",
+     "rw": "w(init)+rw",
+     "lines": "38-39,68,78-85,88",
+     "shape": "[]"
+    },
+    {
+     "key": "logs",
+     "rw": "w(init)",
+     "lines": "40",
+     "shape": "初始日誌一筆"
+    },
+    {
+     "key": "hand/stones/deck/discard",
+     "rw": "w(init)",
+     "lines": "40-41",
+     "shape": "[]"
+    },
+    {
+     "key": "randomState",
+     "rw": "w(init)",
+     "lines": "41",
+     "shape": "seed_bits ^ 0x9e3779b9"
+    },
+    {
+     "key": "redrawAvailableAt",
+     "rw": "w(init)",
+     "lines": "42",
+     "shape": "0.0"
+    },
+    {
+     "key": "knownUpcomingCount",
+     "rw": "w(init)",
+     "lines": "42",
+     "shape": "0"
+    },
+    {
+     "key": "supportedId",
+     "rw": "w(init)",
+     "lines": "42",
+     "shape": "fighters[0].id"
+    },
+    {
+     "key": "supportKillRewardStones",
+     "rw": "w(init)",
+     "lines": "43",
+     "shape": "0"
+    },
+    {
+     "key": "nextId",
+     "rw": "w(init)",
+     "lines": "43",
+     "shape": "1"
+    },
+    {
+     "key": "pendingDeliberation",
+     "rw": "r",
+     "lines": "48",
+     "shape": ""
+    },
+    {
+     "key": "opponents",
+     "rw": "r",
+     "lines": "80",
+     "shape": "空則略過 advance_opponents"
+    },
+    {
+     "key": "winnerId",
+     "rw": "w",
+     "lines": "104,109",
+     "shape": "String，平局時 erase"
+    },
+    {
+     "key": "resultReason",
+     "rw": "w",
+     "lines": "105,110",
+     "shape": "'draw'|'last-survivor'|'hp-ratio'"
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-9",
+     "what": "extends 與 STEP／SPECIES"
+    },
+    {
+     "range": "11-45",
+     "what": "create_arena：入場位置洗牌（entry RNG）、鬥士建立、state 字典"
+    },
+    {
+     "range": "47-59",
+     "what": "toggle_arena、advance_arena"
+    },
+    {
+     "range": "61-89",
+     "what": "_step 單步"
+    },
+    {
+     "range": "91-111",
+     "what": "_compare_hp、_finish"
+    }
+   ],
+   "notes": "無 :=。state 最上層鍵在此建立（:38-43）。兩條 RNG：entry={randomState:seed_bits}（入場洗位與 nextAttack 抖動，:17,20,36）與 state.randomState=seed_bits ^ 0x9e3779b9（牌庫／抽石，:41）。seed_bits = int(fmod(float,4294967296.0)) & 0xffffffff 且非有限值為 0(:15-16)。1e-9 字面值 :55。位置洗牌為 Fisher-Yates（:19-23），與 arena_items.gd:29-34 同形。_step 內 hard-code 特效存活 1.8 秒(:82)。"
+  },
+  {
+   "path": "src/Core/arena_opponent_policy.gd",
+   "lines": 181,
+   "bytes": 8012,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "對手巫師決策器：對手牌之候選選項產生、評分比較與選擇、謹慎思考候選選擇、無牌可出時決定是否換石。",
+   "functions": [
+    {
+     "name": "choose_offer",
+     "line": 7,
+     "static": true,
+     "use": "謹慎思考時於候選牌中選一張（回傳索引）"
+    },
+    {
+     "name": "choose",
+     "line": 26,
+     "static": true,
+     "use": "plan(...,false) 的 play 部分"
+    },
+    {
+     "name": "plan",
+     "line": 29,
+     "static": true,
+     "use": "評估手牌所有選項，回傳 {play}、{exchange} 或 {}"
+    },
+    {
+     "name": "_option",
+     "line": 73,
+     "static": true,
+     "private": true,
+     "use": "建 {target,label,score} 選項"
+    },
+    {
+     "name": "_options",
+     "line": 76,
+     "static": true,
+     "private": true,
+     "use": "依卡牌 target 種類（self、growth、bloodlust、裝備、area、fighter、trap、ground）產生選項"
+    },
+    {
+     "name": "_pickup_delay",
+     "line": 137,
+     "static": true,
+     "private": true,
+     "use": "支持者倒地／起身需要的時間"
+    },
+    {
+     "name": "_equipment",
+     "line": 147,
+     "static": true,
+     "private": true,
+     "use": "裝備投送的落點選項（五個偏移、避免競爭）"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "Resources",
+     "line": 3,
+     "kind": "preload",
+     "summary": "preload arena_opponent_resources.gd（相對路徑）"
+    },
+    {
+     "name": "Geometry",
+     "line": 4,
+     "kind": "preload",
+     "summary": "preload arena_opponent_geometry.gd（相對路徑）"
+    },
+    {
+     "name": "Tactics",
+     "line": 5,
+     "kind": "preload",
+     "summary": "preload arena_opponent_tactics.gd（相對路徑）"
+    }
+   ],
+   "depends_on": [
+    {
+     "file": "src/Core/arena_opponent_resources.gd",
+     "line": 3,
+     "how": "preload 相對路徑 'arena_opponent_resources.gd'"
+    },
+    {
+     "file": "src/Core/arena_opponent_geometry.gd",
+     "line": 4,
+     "how": "preload 相對路徑"
+    },
+    {
+     "file": "src/Core/arena_opponent_tactics.gd",
+     "line": 5,
+     "how": "preload 相對路徑"
+    },
+    {
+     "file": "（engine 參數）",
+     "line": null,
+     "how": "首參 engine 無型別；呼叫 engine.cards、engine.balance、engine.throw_profiles、engine.validate_card_play(:64)、engine.can_equip(:148,175)、engine.area_spell_targets(:93)、engine.is_trap_target(:121)、engine.is_throwable_target(:125,160)、engine.attack_damage(:180)、engine.distance、engine.spike_pit_radius"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_opponents.gd:3 (preload Policy)；:70 Policy.plan、:86 Policy.choose_offer",
+    "tests/GodotCore/opponent_cases.gd:261,264；opponent_strategy_replay.gd:45 (經 engine.Policy)"
+   ],
+   "state_keys": [
+    {
+     "key": "session.hand",
+     "rw": "rw",
+     "lines": "14,19,35",
+     "shape": "Array<{id,cardId}>"
+    },
+    {
+     "key": "session.stones",
+     "rw": "r",
+     "lines": "15,20",
+     "shape": ""
+    },
+    {
+     "key": "session.items/traps",
+     "rw": "rw",
+     "lines": "10-11,119,154",
+     "shape": "choose_offer 以 get_or_add 補空陣列"
+    },
+    {
+     "key": "session.pendingDeliberation",
+     "rw": "w(erase)",
+     "lines": "12",
+     "shape": ""
+    },
+    {
+     "key": "session.status",
+     "rw": "w",
+     "lines": "13",
+     "shape": "設為 'running'（僅預覽副本）"
+    },
+    {
+     "key": "session.knownUpcomingCount",
+     "rw": "r",
+     "lines": "78",
+     "shape": ""
+    },
+    {
+     "key": "session.name",
+     "rw": "r",
+     "lines": "80",
+     "shape": "actor.name"
+    },
+    {
+     "key": "session.fighters",
+     "rw": "r",
+     "lines": "119-176",
+     "shape": ""
+    },
+    {
+     "key": "session.time",
+     "rw": "r",
+     "lines": "145",
+     "shape": ""
+    },
+    {
+     "key": "ally.pose/poseUntil",
+     "rw": "rw",
+     "lines": "44,138-145",
+     "shape": "recovered.pose='idle'"
+    },
+    {
+     "key": "option 字典",
+     "rw": "w",
+     "lines": "73-75,84,103,112",
+     "shape": "{target,label,score,rescue?,prevented?,handId?,cardId?,payment?}"
+    }
+   ],
+   "sections": [
+    {
+     "range": "7-27",
+     "what": "choose_offer、choose"
+    },
+    {
+     "range": "29-71",
+     "what": "plan：評估與選擇（含 rescue／prevented 排序、等待裝備窗口、換石）"
+    },
+    {
+     "range": "73-135",
+     "what": "_option、_options：各 target 種類選項產生"
+    },
+    {
+     "range": "137-181",
+     "what": "_pickup_delay、_equipment"
+    }
+   ],
+   "notes": "無 :=。全 static 且無實例狀態；以 engine 引數取得規則。plan 內部硬編 card.id 'growth'(:81)、'bloodlust'(:86)、'intuition'(:78)。評分常數：0.25 交叉降權(:133)、0.95 偏移係數(:159)。唯一 sort 為 plan 內手動比較，沒有 RNG。"
+  },
+  {
+   "path": "src/Core/arena_opponent_tactics.gd",
+   "lines": 159,
+   "bytes": 7334,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "對手評估：判斷敵方是否迫近攻擊、預估來襲箭矢傷害、彙整威脅情勢，並計算傷害／治療／buff／陷阱／投擲物的效用值。",
+   "functions": [
+    {
+     "name": "attacking",
+     "line": 5,
+     "static": true,
+     "use": "敵人下一刻是否會攻擊支持者"
+    },
+    {
+     "name": "_incoming_arrows",
+     "line": 41,
+     "static": true,
+     "private": true,
+     "use": "模擬朝向支持者的箭矢步序與格擋／招架後的總傷害"
+    },
+    {
+     "name": "assess",
+     "line": 85,
+     "static": true,
+     "use": "回傳 {enemies,nearest,incoming,inFlight,attacks}"
+    },
+    {
+     "name": "damage_value",
+     "line": 102,
+     "static": true,
+     "use": "有效傷害（致命時加上敵方攻擊與其迫近攻擊）"
+    },
+    {
+     "name": "heal_value",
+     "line": 110,
+     "static": true,
+     "use": "治療價值"
+    },
+    {
+     "name": "buff_value",
+     "line": 118,
+     "static": true,
+     "use": "殺紅眼 buff 的預期額外傷害"
+    },
+    {
+     "name": "trap_value",
+     "line": 138,
+     "static": true,
+     "use": "陷阱價值（含捕獸夾定身額外）"
+    },
+    {
+     "name": "projectile_value",
+     "line": 151,
+     "static": true,
+     "use": "投擲物價值（含屎持傷額外）"
+    }
+   ],
+   "signals": [],
+   "constants": [],
+   "depends_on": [
+    {
+     "file": "（engine 參數）",
+     "line": null,
+     "how": "engine.distance、engine.balance、engine.swept_circle_time(:55)、engine.STEP(:61,75)、engine.hundredths(:82)、engine.attack_damage(:97)、engine.throw_profiles(:36,152)、engine.can_equip(:36)"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_opponent_policy.gd:5 (preload Tactics；:30,82,87,99,109,122,131 呼叫 assess/heal_value/buff_value/damage_value/trap_value/projectile_value)"
+   ],
+   "state_keys": [
+    {
+     "key": "state.arrows",
+     "rw": "r",
+     "lines": "43",
+     "shape": "{x,y,vx,vy,ownerId,expiresAt,damage}"
+    },
+    {
+     "key": "state.fighters",
+     "rw": "r",
+     "lines": "27,52,91",
+     "shape": ""
+    },
+    {
+     "key": "state.items",
+     "rw": "r",
+     "lines": "35",
+     "shape": "item.landed/weapon"
+    },
+    {
+     "key": "state.time",
+     "rw": "r",
+     "lines": "12,46,75,122-130,144,155",
+     "shape": ""
+    },
+    {
+     "key": "enemy 欄位",
+     "rw": "r",
+     "lines": "5-39",
+     "shape": "weapon,pose,poseUntil,nextAttack,stamina,facing,targetId,radius,hp"
+    },
+    {
+     "key": "ally 欄位",
+     "rw": "r",
+     "lines": "65-74,111-131",
+     "shape": "stamina,parryUntil,shield,facing,pose,hp,maxHp,buffs,weapon,ammo,speed,nextAttack"
+    },
+    {
+     "key": "enemy.rootedUntil/dungDamage",
+     "rw": "r",
+     "lines": "145,155",
+     "shape": "dungDamage.until"
+    },
+    {
+     "key": "context 字典",
+     "rw": "w",
+     "lines": "100",
+     "shape": "{enemies,nearest,incoming,inFlight,attacks:{fighterId:damage}}"
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-3",
+     "what": "檔頭註解（效用以有效 HP 計）"
+    },
+    {
+     "range": "5-39",
+     "what": "attacking：敵人是否迫近攻擊"
+    },
+    {
+     "range": "41-83",
+     "what": "_incoming_arrows：箭矢模擬"
+    },
+    {
+     "range": "85-100",
+     "what": "assess"
+    },
+    {
+     "range": "102-159",
+     "what": "價值函式：damage／heal／buff／trap／projectile"
+    }
+   ],
+   "notes": "無 :=。重複模式：最近存活鬥士迴圈(:24-34) 與 arena_combat.gd:80-87 同形；reach 公式 bowCenterReach else radius+radius+<weapon>StartGap(:9-10,16-17,127-128) 與 arena_combat.gd:113、arena_opponent_geometry.gd:18-19 同形；stamina cost balance.get(weapon+'StaminaCost', attackStamina)(:18) 與 arena_combat.gd:115 同形；步序 ceili(remaining*earliest/engine.STEP)(:61)。使用 GDScript 內建 angle_difference（:22）。"
+  },
+  {
+   "path": "src/Core/arena_opponent_geometry.gd",
+   "lines": 76,
+   "bytes": 3478,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "對手幾何估算：預測鬥士短距位置、產生範圍法術圓心候選、投擲飛行時間、投擲首撞鬥士與在途物件交會檢查。",
+   "functions": [
+    {
+     "name": "point",
+     "line": 4,
+     "static": true,
+     "use": "取鬥士 {x,y}"
+    },
+    {
+     "name": "predicted",
+     "line": 7,
+     "static": true,
+     "use": "依 walk 姿態與目標預測 delay 秒後位置"
+    },
+    {
+     "name": "area_centers",
+     "line": 26,
+     "static": true,
+     "use": "範圍法術候選圓心（敵人位置、避開支持者的偏移、成對中點）"
+    },
+    {
+     "name": "flight_duration",
+     "line": 44,
+     "static": true,
+     "use": "投擲到 aim 的飛行時間"
+    },
+    {
+     "name": "first_fighter",
+     "line": 47,
+     "static": true,
+     "use": "直線投擲首先撞到的鬥士（含預測位置）"
+    },
+    {
+     "name": "crosses_item",
+     "line": 60,
+     "static": true,
+     "use": "投擲路徑是否與在途 item 交會"
+    }
+   ],
+   "signals": [],
+   "constants": [],
+   "depends_on": [
+    {
+     "file": "（engine 參數）",
+     "line": null,
+     "how": "engine._card_fighter(:12 私有)、engine._position_at(:72 私有)、engine.distance、engine.has_buff(:21)、engine.swept_circle_time(:54,74)、engine.throw_origin、engine.balance"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_opponent_policy.gd:4 (preload Geometry；:92,115,116,124,127,128,132,150,152,162,165,168,170,176 呼叫)"
+   ],
+   "state_keys": [
+    {
+     "key": "state.time",
+     "rw": "r",
+     "lines": "11,65,72-73",
+     "shape": ""
+    },
+    {
+     "key": "state.fighters",
+     "rw": "r",
+     "lines": "50",
+     "shape": ""
+    },
+    {
+     "key": "state.items",
+     "rw": "r",
+     "lines": "62",
+     "shape": "item.landed/launched/landsAt"
+    },
+    {
+     "key": "fighter.pose/targetId/rootedUntil/weapon/radius/speed/x/y",
+     "rw": "r",
+     "lines": "9-22",
+     "shape": ""
+    }
+   ],
+   "sections": [
+    {
+     "range": "4-24",
+     "what": "point、predicted"
+    },
+    {
+     "range": "26-42",
+     "what": "area_centers"
+    },
+    {
+     "range": "44-76",
+     "what": "flight_duration、first_fighter、crosses_item"
+    }
+   ],
+   "notes": "無 :=。直接呼叫 engine 的兩個 _ 私有函式（:12、:72）。reach 公式重複於 :18-19。"
+  },
+  {
+   "path": "src/Core/arena_opponent_resources.gd",
+   "lines": 89,
+   "bytes": 3419,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "對手魔法石資源規劃：庫存統計、缺口計算、保色付款石選擇、換石時的棄牌與石選擇（唯讀，不推進 RNG）。",
+   "functions": [
+    {
+     "name": "inventory",
+     "line": 4,
+     "static": true,
+     "use": "stones 依顏色計數"
+    },
+    {
+     "name": "missing",
+     "line": 10,
+     "static": true,
+     "use": "成本缺口數"
+    },
+    {
+     "name": "_reserves",
+     "line": 19,
+     "static": true,
+     "private": true,
+     "use": "其他手牌與已揭示頂牌的成本清單"
+    },
+    {
+     "name": "_least_needed",
+     "line": 31,
+     "static": true,
+     "private": true,
+     "use": "挑選損失最小的石頭索引（同分取剩餘多者、再取最小 id）"
+    },
+    {
+     "name": "payment",
+     "line": 52,
+     "static": true,
+     "use": "為手牌選付款石 id 或 null"
+    },
+    {
+     "name": "exchange",
+     "line": 80,
+     "static": true,
+     "use": "決定換石時的 {handId,cardId,stones}"
+    }
+   ],
+   "signals": [],
+   "constants": [],
+   "depends_on": [
+    {
+     "file": "（engine 參數）",
+     "line": null,
+     "how": "engine.cards(:23,28,53)、engine.known_upcoming_cards(:26)、engine.COLORS(:60，來自 arena_shared.gd:5)"
+    }
+   ],
+   "used_by": [
+    "src/Core/arena_opponent_policy.gd:3 (preload Resources；:15,20,39 呼叫 inventory/missing/payment，:70 exchange)"
+   ],
+   "state_keys": [
+    {
+     "key": "session.stones",
+     "rw": "r",
+     "lines": "6,54,81,88",
+     "shape": "{id,color}"
+    },
+    {
+     "key": "session.hand",
+     "rw": "r",
+     "lines": "21,81,83-84",
+     "shape": "{id,cardId}"
+    },
+    {
+     "key": "session.knownUpcomingCount",
+     "rw": "r",
+     "lines": "25",
+     "shape": ""
+    },
+    {
+     "key": "session.time/redrawAvailableAt",
+     "rw": "r",
+     "lines": "81",
+     "shape": ""
+    }
+   ],
+   "sections": [
+    {
+     "range": "4-17",
+     "what": "inventory、missing"
+    },
+    {
+     "range": "19-50",
+     "what": "_reserves、_least_needed（損失估計）"
+    },
+    {
+     "range": "52-78",
+     "what": "payment"
+    },
+    {
+     "range": "80-89",
+     "what": "exchange"
+    }
+   ],
+   "notes": "無 :=。payment 先依 engine.COLORS 順序（顏色別）扣，再對 generic 部分用 _least_needed(:73-77)；與 arena_items.gd:95-114 的 find_payment 邏輯為並行實作（find_payment 取首個、此檔做保色最佳化），最後仍由 validate_card_play 驗證(policy:64)。"
+  },
+  {
+   "path": "src/Classic/battle_engine.gd",
+   "lines": 371,
+   "bytes": 13132,
+   "class_name": "",
+   "extends": "RefCounted",
+   "role": "經典 8x8 棋盤即時戰鬥引擎（雙方／四方，各三單位 guard／ranger／mage）：狀態建立、固定步長推進、行動選擇、傷害、投射物、BFS 尋路、作弊補血；獨立於圓場核心。",
+   "functions": [
+    {
+     "name": "create_battle",
+     "line": 41,
+     "static": false,
+     "use": "以 mode('duel'|其他) 與 seed 建立 state"
+    },
+    {
+     "name": "toggle_battle",
+     "line": 55,
+     "static": false,
+     "use": "ready／paused 與 running 切換"
+    },
+    {
+     "name": "advance_battle",
+     "line": 67,
+     "static": false,
+     "use": "累積時間並以 STEP 推進"
+    },
+    {
+     "name": "use_cheat",
+     "line": 76,
+     "static": false,
+     "use": "消耗 influence 治療 team 0 單位"
+    },
+    {
+     "name": "_check_outcome",
+     "line": 95,
+     "static": false,
+     "private": true,
+     "use": "判斷結束並寫 winner／事件"
+    },
+    {
+     "name": "_step_battle",
+     "line": 115,
+     "static": false,
+     "private": true,
+     "use": "單步：elapsed、投射物、影響力與單位回復、行動倒數"
+    },
+    {
+     "name": "idle_action",
+     "line": 135,
+     "static": false,
+     "use": "回傳閒置 action 字典"
+    },
+    {
+     "name": "random",
+     "line": 139,
+     "static": false,
+     "use": "LCG 推進 state.rng，回傳 [0,1)"
+    },
+    {
+     "name": "add_event",
+     "line": 144,
+     "static": false,
+     "use": "加事件（最多 50 筆）"
+    },
+    {
+     "name": "create_units",
+     "line": 154,
+     "static": false,
+     "use": "依模式與常數位置建單位"
+    },
+    {
+     "name": "_find_unit",
+     "line": 174,
+     "static": false,
+     "private": true,
+     "use": "以 id 找單位，沒有回 {}"
+    },
+    {
+     "name": "choose_action",
+     "line": 181,
+     "static": false,
+     "use": "選目標、攻擊／施法／武技／移動／閒置"
+    },
+    {
+     "name": "finish_action",
+     "line": 223,
+     "static": false,
+     "use": "行動結束：近戰直接傷害，遠程發射投射物，進入 recover"
+    },
+    {
+     "name": "roll_damage",
+     "line": 243,
+     "static": false,
+     "use": "以 RNG 擲傷害（整數）"
+    },
+    {
+     "name": "apply_damage",
+     "line": 249,
+     "static": false,
+     "use": "扣血、事件、死亡處理"
+    },
+    {
+     "name": "launch_projectile",
+     "line": 276,
+     "static": false,
+     "use": "建立投射物與事件"
+    },
+    {
+     "name": "advance_projectiles",
+     "line": 300,
+     "static": false,
+     "use": "到達的投射物結算傷害"
+    },
+    {
+     "name": "distance",
+     "line": 317,
+     "static": false,
+     "use": "切比雪夫距離"
+    },
+    {
+     "name": "has_line_of_sight",
+     "line": 321,
+     "static": false,
+     "use": "直線取樣是否被其他單位遮擋"
+    },
+    {
+     "name": "can_reach_target",
+     "line": 334,
+     "static": false,
+     "use": "range 與視線檢查"
+    },
+    {
+     "name": "next_step",
+     "line": 338,
+     "static": false,
+     "use": "8 向 BFS 找第一步，找不到回 null"
+    },
+    {
+     "name": "_format_amount",
+     "line": 368,
+     "static": false,
+     "private": true,
+     "use": "整數或原值轉字串"
+    }
+   ],
+   "signals": [],
+   "constants": [
+    {
+     "name": "BOARD_SIZE",
+     "line": 3,
+     "summary": "8"
+    },
+    {
+     "name": "BATTLE_SPEEDS",
+     "line": 4,
+     "summary": "[0.25,0.5,1.0,2.0,3.0]"
+    },
+    {
+     "name": "TEAM_NAMES",
+     "line": 5,
+     "summary": "4 隊繁中旗名"
+    },
+    {
+     "name": "ROLE_NAMES",
+     "line": 6,
+     "summary": "{guard,ranger,mage} -> 繁中職業名"
+    },
+    {
+     "name": "DEFAULT_SEED",
+     "line": 7,
+     "summary": "20261029"
+    },
+    {
+     "name": "STEP",
+     "line": 8,
+     "summary": "1.0/30.0（與 arena_engine.gd:3 同值）"
+    },
+    {
+     "name": "MAX_BATTLE_SECONDS",
+     "line": 9,
+     "summary": "180.0"
+    },
+    {
+     "name": "CHEAT_COST／CHEAT_HEAL／CHEAT_STAMINA",
+     "line": "10-12",
+     "summary": "35／28／18"
+    },
+    {
+     "name": "MANA_REGEN／STAMINA_REGEN／INFLUENCE_REGEN",
+     "line": "13-15",
+     "summary": "2／8／2"
+    },
+    {
+     "name": "MANA_COST／STAMINA_COST",
+     "line": "16-17",
+     "summary": "26／30"
+    },
+    {
+     "name": "EPSILON",
+     "line": 18,
+     "summary": "1e-9"
+    },
+    {
+     "name": "STATS",
+     "line": 20,
+     "range": "20-24",
+     "summary": "role -> {hp,mana,attack,armor,range}"
+    },
+    {
+     "name": "DUEL_POSITIONS",
+     "line": 25,
+     "range": "25-28",
+     "summary": "2 隊 × 3 Vector2i"
+    },
+    {
+     "name": "MELEE_POSITIONS",
+     "line": 29,
+     "range": "29-34",
+     "summary": "4 隊 × 3 Vector2i"
+    },
+    {
+     "name": "DIRECTIONS",
+     "line": 35,
+     "range": "35-38",
+     "summary": "8 向 Vector2i"
+    }
+   ],
+   "depends_on": [],
+   "used_by": [
+    "src/Godot/Classic/classic_view.gd:5 (EngineScript；:16 .new()；:77,139,141,246 取常數)",
+    "src/Godot/Classic/classic_display.gd:3 (EngineScript；:25,84,98,113 取 TEAM_NAMES/ROLE_NAMES/CHEAT_COST)",
+    "src/Godot/Classic/classic_board.gd:5 (Rules；:9,137 取 BOARD_SIZE/ROLE_NAMES)",
+    "tests/GodotCore/run.gd:4、:35 (Classic.new())",
+    "export_presets.cfg:8,23 (src/Classic/*.gd)；tools/subset-ui-font.py:18"
+   ],
+   "state_keys": [
+    {
+     "key": "mode",
+     "rw": "w",
+     "lines": "46",
+     "shape": "'duel' 或其他"
+    },
+    {
+     "key": "status",
+     "rw": "rw",
+     "lines": "46,56-64,68,71,102",
+     "shape": "'ready'|'running'|'paused'|'finished'"
+    },
+    {
+     "key": "speed",
+     "rw": "r(init 1.0)",
+     "lines": "46,70",
+     "shape": ""
+    },
+    {
+     "key": "elapsed",
+     "rw": "rw",
+     "lines": "46,100,118,147,256,290",
+     "shape": "float"
+    },
+    {
+     "key": "accumulator",
+     "rw": "rw",
+     "lines": "46,70-72,104",
+     "shape": "float"
+    },
+    {
+     "key": "seed／rng",
+     "rw": "w／rw",
+     "lines": "47,140-141",
+     "shape": "uint32 int"
+    },
+    {
+     "key": "units",
+     "rw": "rw",
+     "lines": "47,97,121,154-171",
+     "shape": "Array<unit {id,name,team,role,x,y,hp,maxHp,mana,maxMana,stamina,maxStamina,attack,armor,range,action,hitUntil}>"
+    },
+    {
+     "key": "events／nextEventId",
+     "rw": "rw",
+     "lines": "47-48,144-150",
+     "shape": "Array<{id,time,kind,text,targetId?,sourceId?,amount?}>，上限 50"
+    },
+    {
+     "key": "projectiles／nextProjectileId",
+     "rw": "rw",
+     "lines": "48,100,105,287-293,301-309",
+     "shape": "Array<{id,kind,attackKind,sourceId,targetId,fromX,fromY,toX,toY,startedAt,duration,damage}>"
+    },
+    {
+     "key": "winner",
+     "rw": "rw",
+     "lines": "48,103",
+     "shape": "team index 或 null"
+    },
+    {
+     "key": "influence／maxInfluence",
+     "rw": "rw",
+     "lines": "49,77,85,120",
+     "shape": "float"
+    },
+    {
+     "key": "cheatCount",
+     "rw": "rw",
+     "lines": "49,86",
+     "shape": "int"
+    },
+    {
+     "key": "unit.action",
+     "rw": "rw",
+     "lines": "107,126-131,210-220,226,240",
+     "shape": "{kind:'idle'|'move'|'attack'|'power'|'cast'|'recover',duration,remaining,targetId?,fromX?,fromY?}"
+    },
+    {
+     "key": "unit.hitUntil",
+     "rw": "w",
+     "lines": "169,256",
+     "shape": ""
+    }
+   ],
+   "sections": [
+    {
+     "range": "1-38",
+     "what": "常數、STATS、位置與方向表"
+    },
+    {
+     "range": "41-92",
+     "what": "公開 API：create_battle、toggle_battle、advance_battle、use_cheat"
+    },
+    {
+     "range": "95-132",
+     "what": "結束判斷與單步推進"
+    },
+    {
+     "range": "135-151",
+     "what": "idle_action、LCG random、add_event"
+    },
+    {
+     "range": "154-178",
+     "what": "create_units、_find_unit"
+    },
+    {
+     "range": "181-240",
+     "what": "AI 與行動：choose_action、finish_action"
+    },
+    {
+     "range": "243-297",
+     "what": "傷害：roll_damage、apply_damage、launch_projectile"
+    },
+    {
+     "range": "300-314",
+     "what": "advance_projectiles"
+    },
+    {
+     "range": "317-371",
+     "what": "距離、視線、BFS 尋路、格式化"
+    }
+   ],
+   "notes": "無 :=。與 Core 完全獨立（不 preload 任一 Core 檔）。自己的 LCG：(1664525*rng+1013904223)&0xffffffff(:140)，seed 正規化 int(fmod(seed,4294967296.0)) & 0xffffffff（:44）；distance 為切比雪夫（Core 為歐氏）。排序用 sort_custom 並以 index 做 tie-break(:193-196)。常數位置鍵 BOARD_SIZE 作格子 key（y*BOARD_SIZE+x，:342,344,357）。魔法數字 0.65/0.7/1.2/0.95/0.5/0.25/0.55/0.8/0.7 等行動時長硬編在 choose_action／finish_action。檔內無讀取 JSON。"
+  }
+ ]
+}

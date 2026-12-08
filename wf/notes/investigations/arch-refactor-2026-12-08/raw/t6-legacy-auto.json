@@ -1,0 +1,548 @@
+[
+{
+"file": "PROJECT.md",
+"role": "產品文件",
+"hit_lines": "5,17,127",
+"by_tag": "NODE:5,127; WSL:17",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）；WSL／Linux 路徑（/mnt/c）（1 行）"
+},
+{
+"file": "docs/combat-prototype.md",
+"role": "產品文件",
+"hit_lines": "105,111",
+"by_tag": "AOS:105; NODE:111",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/INDEX.md",
+"role": "wf 頂層文件",
+"hit_lines": "30",
+"by_tag": "AOS:30",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/SESSION-LOG.md",
+"role": "wf 頂層文件",
+"hit_lines": "16,22,23,24",
+"by_tag": "NODE:16,23; AOS:16,22,24",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）"
+},
+{
+"file": "wf/WAIT_USER.md",
+"role": "wf 頂層文件",
+"hit_lines": "15",
+"by_tag": "NODE:15",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/WORKFLOWS.md",
+"role": "wf 頂層文件",
+"hit_lines": "49",
+"by_tag": "MAIL:49",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,10,11,12,13,14,17,18,20,21",
+"by_tag": "AOS:1,5,9,10,11,12,13,14,17,18,20,21; NODE:17,18,21",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（12 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）"
+},
+{
+"file": "wf/aos/defs/daemon/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "3,5,7,13,21,28,29,30,31,34,43,44,49,50",
+"by_tag": "AOS:3,5,7,13,21,28,29,30,31,34,43,44,49,50; WSL:5",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（14 行）；WSL／Linux 路徑（/mnt/c）（1 行）"
+},
+{
+"file": "wf/aos/defs/design/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/defs/dev-items/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "3,7,10,11,12",
+"by_tag": "AOS:3,7,10,11,12; NODE:10",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（5 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/aos/defs/dev/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/defs/integration/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/defs/kb/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/defs/qa-triage/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "3,5,7,11,14",
+"by_tag": "AOS:3,14; MAIL:5,7; NODE:11",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/aos/defs/qa/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/defs/review/README.md",
+"role": "aos 設定／定義說明",
+"hit_lines": "1,5,9,13",
+"by_tag": "AOS:1,5,13; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/aos/tools/arena_e2e/README.md",
+"role": "aos 工具說明",
+"hit_lines": "1,3,7,9,17,19,23,25,27,31,34,35,37,38,42,44,48",
+"by_tag": "AOS:1,3,7,19,23,25,34,44,48; TMP:3,23,48; WSL:3; NODE:7,17,19,23,27,31,35,37,38,44; MAIL:9,17,25,38,42",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（9 行）；/tmp/aos/arena_cheater/ 暫存位置（3 行）；WSL／Linux 路徑（/mnt/c）（1 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（10 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（5 行）"
+},
+{
+"file": "wf/aos/tools/arena_verify/README.md",
+"role": "aos 工具說明",
+"hit_lines": "1,7,9,13,15,19,21,23,29,31,37,41,43",
+"by_tag": "AOS:1,7,9,13,15,21,23,31,37,41,43; TMP:9,13,15,21; NODE:13,15,19,21,29,37,41",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（11 行）；/tmp/aos/arena_cheater/ 暫存位置（4 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（7 行）"
+},
+{
+"file": "wf/aos/tools/review_move_check/README.md",
+"role": "aos 工具說明",
+"hit_lines": "3,7,27,29,31",
+"by_tag": "NODE:3; AOS:7,27,29,31; TMP:29",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/import.md",
+"role": "wf 頂層文件",
+"hit_lines": "5,11,13,17",
+"by_tag": "WSL:5,11,17; NODE:13",
+"premise_summary": "WSL／Linux 路徑（/mnt/c）（3 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/notes/investigations/aos-feedback.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "1,3,5,11,12,13,17,21,25,29,30,31,36,38,40,44,46,48,51,52,53",
+"by_tag": "AOS:1,3,5,11,12,13,17,21,25,29,36,38,40,44,46,48,51,52,53; MAIL:5,30,31,52; NODE:13,17,25; TMP:21",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（19 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（4 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/notes/investigations/aos-permissions.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "1,5,10,13,19,22,26,31,32,33,35,39,45,49,50,54,56,57,58,59,60,61,62",
+"by_tag": "AOS:1,5,10,13,19,26,31,32,33,35,39,45,49,50,54,57,58,59,60,61; MAIL:5,62; WSL:22,61; NODE:50,56",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（20 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（2 行）；WSL／Linux 路徑（/mnt/c）（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/notes/investigations/multi-agent-roles.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "3,14,28,29,102,139",
+"by_tag": "AOS:3,29; NODE:14,28,102,139",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（4 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-1/README.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "5,9,14,16,18",
+"by_tag": "AOS:5,9,14,16; MAIL:18",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-1/dev.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "7,11,17,28,34,38,50,52,64,66,68,70,72,76,79,80",
+"by_tag": "MAIL:7,17,28,76,79; NODE:11,34,70,72,80; AOS:38,50,52,64,66,68,70,72,80",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（5 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（5 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（9 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-1/qa.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "7,9,17,21,27,29,37,43,45,59,61,63,69",
+"by_tag": "MAIL:7,17,21,27,29; NODE:9,27,37,59,61,63,69; AOS:37,43,45,61,63",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（5 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（7 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（5 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/README.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "3,5,9,19,20,21,22,23",
+"by_tag": "AOS:3,5,9,19,20,22,23; NODE:5; MAIL:21",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（7 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/dev.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "1,5,7,13,15,19,22,23,24,25,27,31,35,43,48,50",
+"by_tag": "AOS:1,5,13,15,19,22,23,27,31,43,50; NODE:5,7,15,25,31,35; TMP:13; MAIL:24; WSL:48",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（11 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（6 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）；WSL／Linux 路徑（/mnt/c）（1 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/qa.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "5,9,17,25,27,33,35,39,41,47,51,53,55,57,62,65",
+"by_tag": "NODE:5,9,25,27,41,47; AOS:5,17,25,33,35,39,41,47,51,53,57,62,65; MAIL:55",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（6 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（13 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/notes/investigations/org-retro-2/review.md",
+"role": "調查筆記（歷史）",
+"hit_lines": "7,15,17,23,25,31",
+"by_tag": "AOS:7,15,17,23,25; MAIL:7,31; NODE:17,23",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（5 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/org/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "5,8,19,41,43,46,47,50,58,59,60,61,62,64,77,79,81,83,85,87,93,97,99,101,103,104,105",
+"by_tag": "AOS:5,8,19,43,46,47,50,58,61,62,64,77,79,83,85,97,99,101,103,104,105; MAIL:41,50,59,60,62,81,87,93,103; NODE:47,83,85; TMP:64,77,79,83,85",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（21 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（9 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）；/tmp/aos/arena_cheater/ 暫存位置（5 行）"
+},
+{
+"file": "wf/org/design/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "13,45,50,52,53,55,57",
+"by_tag": "MAIL:13,50,52,53,55,57; TMP:45; AOS:45",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（6 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/design/assets/audits/balance-step5-2026-11-24/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "11",
+"by_tag": "NODE:11",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/org/design/assets/audits/balance-step5-2026-11-24/recheck.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "23",
+"by_tag": "NODE:23",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/org/design/assets/audits/numbers-2026-11-24/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "9,23,41",
+"by_tag": "NODE:9,41; TMP:23; AOS:23",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/design/assets/audits/pd10-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "15",
+"by_tag": "AOS:15",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/design/assets/audits/pd10-2026-11-25/conclusions.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "49,51,58",
+"by_tag": "TMP:49,58; AOS:49,58; NODE:51,58",
+"premise_summary": "/tmp/aos/arena_cheater/ 暫存位置（2 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/org/design/assets/audits/pd10-2026-11-25/redraw-policy-v1.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "27",
+"by_tag": "NODE:27; AOS:27",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/design/assets/pending-defaults.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "21",
+"by_tag": "MAIL:21",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/org/design/assets/plans/cheating-arena.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "13,17,23,33,99",
+"by_tag": "NODE:13,17,23,33,99",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（5 行）"
+},
+{
+"file": "wf/org/dev/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "16,18,19,27,28,32,34,35,36,38",
+"by_tag": "MAIL:16,32,34,35,36,38; NODE:18,19,28; AOS:18,27; TMP:27",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（6 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/dev/assets/ownership.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "53,57,59,63,79",
+"by_tag": "NODE:53,57,63,79; AOS:53,57,59,63; TMP:57",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（4 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/dev/assets/pd10-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "58,66",
+"by_tag": "TMP:58,66; AOS:58,66; NODE:66",
+"premise_summary": "/tmp/aos/arena_cheater/ 暫存位置（2 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/org/dev/assets/pd10-redraw-v1-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "29,31,33",
+"by_tag": "NODE:29; AOS:29,31,33; TMP:31",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/dev/assets/v3-implementation-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "17,25",
+"by_tag": "AOS:17; NODE:25",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "25,27,30,31,32,34",
+"by_tag": "TMP:25,30,31,32,34; AOS:25,27,30,31,32,34",
+"premise_summary": "/tmp/aos/arena_cheater/ 暫存位置（5 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（6 行）"
+},
+{
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/diagnostics/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "40",
+"by_tag": "AOS:40",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/dev/assets/v3-sandbox-2026-11-25/follow-up/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "9,21",
+"by_tag": "AOS:9,21; TMP:21",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/integration/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "16,17,20,25,36,40,42",
+"by_tag": "MAIL:16,17,20,25,40,42; AOS:20,36; TMP:36",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（6 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/integration/assets/release-checklist.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "8,9",
+"by_tag": "AOS:8; MAIL:9",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/org/integration/improvements.md",
+"role": "wf 頂層文件",
+"hit_lines": "6",
+"by_tag": "MAIL:6",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）"
+},
+{
+"file": "wf/org/kb/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "13,14,16,24,30,34,36,37",
+"by_tag": "AOS:13,14,16,30; MAIL:24,34,36,37; TMP:30",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（4 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/kb/improvements.md",
+"role": "wf 頂層文件",
+"hit_lines": "3",
+"by_tag": "AOS:3",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/letters.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "1,5,7,14,16,18,20,26,28,30",
+"by_tag": "MAIL:1,5,7,16,18,20,26,28,30; NODE:14",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（9 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/org/qa/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "10,16,18,23,26,30,32,33,36,38,44,46",
+"by_tag": "NODE:10,18,23,44; MAIL:16,30,32,33,36,38; AOS:18,26,46; TMP:26",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（4 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（6 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（3 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/qa/assets/v3-first-slice-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "11,13,24,42,49,51,64,68,72",
+"by_tag": "NODE:11,13,24,49,51,64,72; TMP:11,13,68; AOS:11,13,42,68; MAIL:13,64",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（7 行）；/tmp/aos/arena_cheater/ 暫存位置（3 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（2 行）"
+},
+{
+"file": "wf/org/qa/assets/v3-followups-2026-11-25/README.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "7,28",
+"by_tag": "NODE:7,28",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/org/qa/improvements.md",
+"role": "wf 頂層文件",
+"hit_lines": "5,9,24,27,31,35,39,45,51,62",
+"by_tag": "AOS:5,9,24,31,35,39,45,51; NODE:9,31,39,45,62; MAIL:27,39; TMP:35",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（8 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（5 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/review/README.md",
+"role": "部門角色卡／規矩（規範文）",
+"hit_lines": "20,23,27,29",
+"by_tag": "AOS:20,23; TMP:23; MAIL:27,29",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（2 行）"
+},
+{
+"file": "wf/org/review/assets/review-checklist.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "5,11,20",
+"by_tag": "MAIL:5; NODE:11; AOS:20",
+"premise_summary": "aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/review/improvements.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "5",
+"by_tag": "AOS:5",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/review/tool-rereview-2026-11-23.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "1,3,5,7,9,13,15,21,23,25",
+"by_tag": "AOS:1,3,5,7,9,13,15,21,23,25; NODE:3,7,13,15; TMP:23",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（10 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（4 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/review/tool-review-2026-11-23.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "1,3,7,9,13,19,25,29",
+"by_tag": "AOS:1,3,7,13,19,25,29; NODE:3,7,9,29; MAIL:7; TMP:25",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（7 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（4 行）；aos 部門信件協作（REQUEST／DONE／BLOCKED／FAILED）（1 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/org/review/tool-review-final-2026-11-23.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "1,3,9,13,14,16",
+"by_tag": "AOS:1,9,13,14,16; NODE:3,9,13",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（5 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）"
+},
+{
+"file": "wf/org/review/v3-e2e-followups-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "5,33,35",
+"by_tag": "NODE:5,33,35",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）"
+},
+{
+"file": "wf/org/review/v3-e2e-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "5,13,15,41,43",
+"by_tag": "NODE:5,13,15,41,43",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（5 行）"
+},
+{
+"file": "wf/org/review/v3-first-slice-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "7,41,43",
+"by_tag": "NODE:7,43; TMP:41; AOS:41",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）；aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（1 行）"
+},
+{
+"file": "wf/org/review/workspace-tool-final-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "1,3,7,9,13,15,17",
+"by_tag": "AOS:1,3,13,15,17; NODE:7,9,13; TMP:15,17",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（5 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（3 行）；/tmp/aos/arena_cheater/ 暫存位置（2 行）"
+},
+{
+"file": "wf/org/review/workspace-tool-rereview-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "1,3,7,15,17,21",
+"by_tag": "AOS:1,7,17,21; NODE:3,15; TMP:17,21; WSL:21",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）；/tmp/aos/arena_cheater/ 暫存位置（2 行）；WSL／Linux 路徑（/mnt/c）（1 行）"
+},
+{
+"file": "wf/org/review/workspace-tool-review-2026-11-25.md",
+"role": "部門歷史證據／審查紀錄",
+"hit_lines": "1,3,5,7,9,11,13,17,25,27,31",
+"by_tag": "AOS:1,3,7,17,25,31; NODE:3,5,9,11,13,25,27,31; WSL:9; TMP:31",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（6 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（8 行）；WSL／Linux 路徑（/mnt/c）（1 行）；/tmp/aos/arena_cheater/ 暫存位置（1 行）"
+},
+{
+"file": "wf/workflows/common/code-map.md",
+"role": "現役工作流文件",
+"hit_lines": "25",
+"by_tag": "NODE:25",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/workflows/common/conventions.md",
+"role": "現役工作流文件",
+"hit_lines": "12",
+"by_tag": "NODE:12",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/workflows/common/data-files-fmt.md",
+"role": "現役工作流文件",
+"hit_lines": "54,56,58,68,71",
+"by_tag": "AOS:54,56,58,68,71",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（5 行）"
+},
+{
+"file": "wf/workflows/common/user.md",
+"role": "現役工作流文件",
+"hit_lines": "38,48,74,82",
+"by_tag": "WSL:38,48; NODE:74,82",
+"premise_summary": "WSL／Linux 路徑（/mnt/c）（2 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/workflows/decisions.md",
+"role": "現役工作流文件",
+"hit_lines": "21,22,23,24",
+"by_tag": "AOS:21,22,23,24; NODE:23",
+"premise_summary": "aos 常駐 daemon／agent 定義／arena_verify／arena_e2e／systemd／flock 鎖（4 行）；舊 Node／npm／Vite／Vitest／Playwright 工具鏈（1 行）"
+},
+{
+"file": "wf/workflows/dev-env.md",
+"role": "現役工作流文件",
+"hit_lines": "7,20",
+"by_tag": "NODE:7,20",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/workflows/testing.md",
+"role": "現役工作流文件",
+"hit_lines": "5,20",
+"by_tag": "NODE:5,20",
+"premise_summary": "舊 Node／npm／Vite／Vitest／Playwright 工具鏈（2 行）"
+},
+{
+"file": "wf/workflows/tidy/gotchas.md",
+"role": "現役工作流文件",
+"hit_lines": "39",
+"by_tag": "WSL:39",
+"premise_summary": "WSL／Linux 路徑（/mnt/c）（1 行）"
+}
+]
