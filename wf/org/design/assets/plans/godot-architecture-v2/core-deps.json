@@ -1,0 +1,573 @@
+{
+"contract": "wf-table/1",
+"source": "deps.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"from",
+"to",
+"via"
+],
+"rows": [
+{
+"id": "E01",
+"from": "candidates",
+"to": "card_play",
+"via": "predicted→_card_fighter"
+},
+{
+"id": "E02",
+"from": "candidates",
+"to": "config",
+"via": "crosses_item→balance；crosses_item→throw_origin；first_fighter→balance；first_fighter→throw_origin；flight_duration→balance；flight_duration→throw_origin；predicted→balance"
+},
+{
+"id": "E03",
+"from": "candidates",
+"to": "geometry",
+"via": "area_centers→distance；crosses_item→swept_circle_time；first_fighter→swept_circle_time；flight_duration→distance；predicted→distance"
+},
+{
+"id": "E04",
+"from": "candidates",
+"to": "status",
+"via": "predicted→has_buff"
+},
+{
+"id": "E05",
+"from": "candidates",
+"to": "throws",
+"via": "crosses_item→_position_at"
+},
+{
+"id": "E06",
+"from": "card_play",
+"to": "config",
+"via": "begin_deliberation→balance；play_card→balance；play_card→cards；redraw_stones→balance；redraw_stones→redraw_cooldown；validate_card_play→arena_radius；validate_card_play→cards；validate_card_play→throw_target_radius"
+},
+{
+"id": "E07",
+"from": "card_play",
+"to": "damage",
+"via": "play_card→apply_health_damage"
+},
+{
+"id": "E08",
+"from": "card_play",
+"to": "deck",
+"via": "begin_deliberation→_spend_card；begin_deliberation→_take_top_card；choose_deliberation→_add_hand_card；play_card→_hand_card_index；play_card→consume_card；play_card→draw_card；play_card→reveal_upcoming_cards；redraw_stones→_hand_card_index；redraw_stones→consume_card；redraw_stones→draw_card；validate_card_play→_hand_card_index"
+},
+{
+"id": "E09",
+"from": "card_play",
+"to": "feedback",
+"via": "play_card→arena_log；play_card→effect；play_card→format_hp"
+},
+{
+"id": "E10",
+"from": "card_play",
+"to": "geometry",
+"via": "play_card→area_spell_targets；validate_card_play→area_spell_targets；validate_card_play→hypot2；validate_card_play→is_throwable_target；validate_card_play→is_trap_target"
+},
+{
+"id": "E11",
+"from": "card_play",
+"to": "outcome",
+"via": "can_use_cards→is_resolving_arena；validate_card_play→is_resolving_arena"
+},
+{
+"id": "E12",
+"from": "card_play",
+"to": "stones",
+"via": "begin_deliberation→draw_stones；play_card→draw_stones；redraw_stones→draw_stones；validate_card_play→can_pay_cost；validate_card_play→find_payment"
+},
+{
+"id": "E13",
+"from": "card_play",
+"to": "throws",
+"via": "play_card→_launch_item"
+},
+{
+"id": "E14",
+"from": "card_play",
+"to": "traps",
+"via": "play_card→place_trap"
+},
+{
+"id": "E15",
+"from": "combat",
+"to": "config",
+"via": "act→balance；act→throw_profiles；advance_arrows→arena_radius；advance_arrows→balance；fire_arrow→balance；hit→balance"
+},
+{
+"id": "E16",
+"from": "combat",
+"to": "damage",
+"via": "advance_arrows→damage_fighter；fire_arrow→attack_damage；hit→attack_damage；hit→damage_fighter"
+},
+{
+"id": "E17",
+"from": "combat",
+"to": "equipment",
+"via": "act→can_equip"
+},
+{
+"id": "E18",
+"from": "combat",
+"to": "feedback",
+"via": "fire_arrow→arena_log；hit→arena_log"
+},
+{
+"id": "E19",
+"from": "combat",
+"to": "geometry",
+"via": "act→distance；act→hypot2；advance_arrows→_within；advance_arrows→swept_circle_time；hit→distance；separate_fighters→clamp_fighter；separate_fighters→distance"
+},
+{
+"id": "E20",
+"from": "combat",
+"to": "status",
+"via": "act→advance_control；act→has_buff；act→sync_stamina"
+},
+{
+"id": "E21",
+"from": "config",
+"to": "catalog",
+"via": "Catalog.build_cards、SCHEMA；_init→build_cards；load_balance→SCHEMA"
+},
+{
+"id": "E22",
+"from": "damage",
+"to": "config",
+"via": "advance_dung_damage→balance；apply_health_damage→balance；attack_damage→balance；damage_fighter→balance；launch_fighter→balance"
+},
+{
+"id": "E23",
+"from": "damage",
+"to": "feedback",
+"via": "advance_dung_damage→effect；advance_dung_damage→format_hp；apply_health_damage→arena_log；apply_health_damage→effect；apply_health_damage→hundredths；damage_fighter→arena_log；damage_fighter→effect；damage_fighter→format_hp；damage_fighter→hundredths"
+},
+{
+"id": "E24",
+"from": "damage",
+"to": "geometry",
+"via": "launch_fighter→clamp_fighter"
+},
+{
+"id": "E25",
+"from": "damage",
+"to": "status",
+"via": "advance_dung_damage→DUNG_TICK_EPSILON；advance_dung_damage→sync_stamina；attack_damage→has_buff"
+},
+{
+"id": "E26",
+"from": "damage",
+"to": "stones",
+"via": "apply_health_damage→draw_stones"
+},
+{
+"id": "E27",
+"from": "deck",
+"to": "config",
+"via": "initialize_cards→balance；initialize_cards→cards；reveal_upcoming_cards→balance"
+},
+{
+"id": "E28",
+"from": "deck",
+"to": "stones",
+"via": "_shuffle_cards→random；initialize_cards→draw_stones"
+},
+{
+"id": "E29",
+"from": "engine",
+"to": "card_play",
+"via": "轉發 _card_fighter；轉發 can_use_cards；轉發 choose_deliberation；轉發 keep_deliberation_paused；轉發 play_card；轉發 redraw_stones；轉發 validate_card_play"
+},
+{
+"id": "E30",
+"from": "engine",
+"to": "combat",
+"via": "_step→act；_step→advance_arrows；_step→separate_fighters；轉發 act；轉發 advance_arrows；轉發 fire_arrow；轉發 hit；轉發 separate_fighters"
+},
+{
+"id": "E31",
+"from": "engine",
+"to": "config",
+"via": "_step→balance；ctx = Config.new(source)；轉發 arena_radius；轉發 balance；轉發 cards；轉發 load_balance；轉發 spike_pit_radius；轉發 throw_origin；轉發 throw_profiles；轉發 throw_target_radius"
+},
+{
+"id": "E32",
+"from": "engine",
+"to": "damage",
+"via": "_step→advance_dung_damage；轉發 apply_health_damage；轉發 attack_damage；轉發 damage_fighter"
+},
+{
+"id": "E33",
+"from": "engine",
+"to": "deck",
+"via": "轉發 draw_card；轉發 known_upcoming_cards"
+},
+{
+"id": "E34",
+"from": "engine",
+"to": "equipment",
+"via": "轉發 can_equip；轉發 equip"
+},
+{
+"id": "E35",
+"from": "engine",
+"to": "feedback",
+"via": "轉發 format_hp"
+},
+{
+"id": "E36",
+"from": "engine",
+"to": "geometry",
+"via": "轉發 area_spell_targets；轉發 distance；轉發 hypot2；轉發 is_area_spell_target；轉發 is_throwable_target；轉發 swept_circle_time"
+},
+{
+"id": "E37",
+"from": "engine",
+"to": "outcome",
+"via": "_step→_finish；_step→is_resolving_arena；轉發 is_resolving_arena"
+},
+{
+"id": "E38",
+"from": "engine",
+"to": "roster",
+"via": "轉發 configure_match；轉發 match_options"
+},
+{
+"id": "E39",
+"from": "engine",
+"to": "setup",
+"via": "轉發 create_arena"
+},
+{
+"id": "E40",
+"from": "engine",
+"to": "sim_base",
+"via": "_step→STEP；advance_arena→STEP；轉發 STEP"
+},
+{
+"id": "E41",
+"from": "engine",
+"to": "status",
+"via": "_step→advance_control；_step→has_pending_dung_damage；_step→sync_stamina；轉發 advance_control；轉發 apply_dung_status；轉發 has_buff；轉發 sync_stamina"
+},
+{
+"id": "E42",
+"from": "engine",
+"to": "stones",
+"via": "轉發 COLORS；轉發 can_pay_cost；轉發 draw_stones；轉發 find_payment；轉發 payment_status"
+},
+{
+"id": "E43",
+"from": "engine",
+"to": "throws",
+"via": "_step→advance_items；轉發 advance_items；轉發 preview_throw_contact"
+},
+{
+"id": "E44",
+"from": "engine",
+"to": "traps",
+"via": "_step→advance_traps；_step→trap_movement_start；轉發 advance_traps；轉發 place_trap；轉發 trap_movement_start"
+},
+{
+"id": "E45",
+"from": "engine",
+"to": "turn",
+"via": "_step→advance_opponents；轉發 Policy；轉發 advance_opponents"
+},
+{
+"id": "E46",
+"from": "equipment",
+"to": "config",
+"via": "equip→balance"
+},
+{
+"id": "E47",
+"from": "geometry",
+"to": "config",
+"via": "clamp_fighter→arena_radius；is_area_spell_target→arena_radius；is_throwable_target→throw_origin；is_throwable_target→throw_target_radius；is_trap_target→throw_target_radius"
+},
+{
+"id": "E48",
+"from": "outcome",
+"to": "config",
+"via": "is_resolving_arena→balance"
+},
+{
+"id": "E49",
+"from": "outcome",
+"to": "feedback",
+"via": "_finish→arena_log"
+},
+{
+"id": "E50",
+"from": "policy",
+"to": "candidates",
+"via": "_equipment→crosses_item；_equipment→first_fighter；_equipment→flight_duration；_equipment→predicted；_options→area_centers；_options→crosses_item；_options→first_fighter；_options→flight_duration；_options→predicted"
+},
+{
+"id": "E51",
+"from": "policy",
+"to": "card_play",
+"via": "plan→validate_card_play"
+},
+{
+"id": "E52",
+"from": "policy",
+"to": "config",
+"via": "_equipment→balance；_equipment→throw_profiles；_options→balance；_options→spike_pit_radius；_options→throw_profiles；_pickup_delay→balance；choose_offer→cards；plan→cards；plan→throw_profiles"
+},
+{
+"id": "E53",
+"from": "policy",
+"to": "damage",
+"via": "_equipment→attack_damage"
+},
+{
+"id": "E54",
+"from": "policy",
+"to": "equipment",
+"via": "_equipment→can_equip"
+},
+{
+"id": "E55",
+"from": "policy",
+"to": "geometry",
+"via": "_equipment→distance；_equipment→is_throwable_target；_options→area_spell_targets；_options→distance；_options→is_throwable_target；_options→is_trap_target"
+},
+{
+"id": "E56",
+"from": "policy",
+"to": "resources",
+"via": "choose_offer→inventory；choose_offer→missing；plan→exchange；plan→payment"
+},
+{
+"id": "E57",
+"from": "policy",
+"to": "tactics",
+"via": "_options→buff_value；_options→damage_value；_options→heal_value；_options→projectile_value；_options→trap_value；plan→assess"
+},
+{
+"id": "E58",
+"from": "resources",
+"to": "config",
+"via": "_reserves→cards；payment→cards"
+},
+{
+"id": "E59",
+"from": "resources",
+"to": "deck",
+"via": "_reserves→known_upcoming_cards"
+},
+{
+"id": "E60",
+"from": "resources",
+"to": "stones",
+"via": "payment→COLORS"
+},
+{
+"id": "E61",
+"from": "roster",
+"to": "deck",
+"via": "configure_match→_shuffle_cards；configure_match→initialize_cards"
+},
+{
+"id": "E62",
+"from": "setup",
+"to": "config",
+"via": "create_arena→balance"
+},
+{
+"id": "E63",
+"from": "setup",
+"to": "deck",
+"via": "create_arena→initialize_cards"
+},
+{
+"id": "E64",
+"from": "setup",
+"to": "stones",
+"via": "create_arena→random"
+},
+{
+"id": "E65",
+"from": "status",
+"to": "config",
+"via": "advance_control→balance；apply_dung_status→balance；sync_stamina→balance"
+},
+{
+"id": "E66",
+"from": "status",
+"to": "geometry",
+"via": "advance_control→clamp_fighter"
+},
+{
+"id": "E67",
+"from": "stones",
+"to": "sim_base",
+"via": "random→next_uint"
+},
+{
+"id": "E68",
+"from": "tactics",
+"to": "config",
+"via": "_incoming_arrows→balance；attacking→balance；attacking→throw_profiles；buff_value→balance；heal_value→balance；projectile_value→balance；projectile_value→throw_profiles；trap_value→balance"
+},
+{
+"id": "E69",
+"from": "tactics",
+"to": "damage",
+"via": "assess→attack_damage；damage_value→attack_damage"
+},
+{
+"id": "E70",
+"from": "tactics",
+"to": "equipment",
+"via": "attacking→can_equip"
+},
+{
+"id": "E71",
+"from": "tactics",
+"to": "feedback",
+"via": "_incoming_arrows→hundredths"
+},
+{
+"id": "E72",
+"from": "tactics",
+"to": "geometry",
+"via": "_incoming_arrows→swept_circle_time；assess→distance；attacking→distance"
+},
+{
+"id": "E73",
+"from": "tactics",
+"to": "sim_base",
+"via": "_incoming_arrows→STEP"
+},
+{
+"id": "E74",
+"from": "throws",
+"to": "config",
+"via": "_flight_contacts→balance；_hit_with_item→cards；_hit_with_item→throw_profiles；_land_item→cards；_land_item→throw_profiles；_launch_item→balance；_launch_item→throw_origin；_launch_item→throw_profiles；_throw_hit_time→balance；_try_pickup→balance；_try_pickup→cards；advance_items→throw_profiles；preview_throw_contact→throw_origin"
+},
+{
+"id": "E75",
+"from": "throws",
+"to": "damage",
+"via": "_hit_with_item→apply_health_damage；_hit_with_item→damage_fighter"
+},
+{
+"id": "E76",
+"from": "throws",
+"to": "equipment",
+"via": "_try_pickup→can_equip；_try_pickup→equip"
+},
+{
+"id": "E77",
+"from": "throws",
+"to": "feedback",
+"via": "_hit_with_item→arena_log；_hit_with_item→effect；_hit_with_item→format_hp；_land_item→arena_log；_launch_item→arena_log；_try_pickup→arena_log；_try_pickup→effect；advance_items→arena_log"
+},
+{
+"id": "E78",
+"from": "throws",
+"to": "geometry",
+"via": "_flight_contacts→swept_circle_time；_launch_item→distance；_throw_hit_time→swept_circle_time；_try_pickup→distance；preview_throw_contact→is_throwable_target"
+},
+{
+"id": "E79",
+"from": "throws",
+"to": "status",
+"via": "_hit_with_item→apply_dung_status"
+},
+{
+"id": "E80",
+"from": "traps",
+"to": "config",
+"via": "_trigger_trap→balance；advance_traps→spike_pit_radius；place_trap→balance"
+},
+{
+"id": "E81",
+"from": "traps",
+"to": "damage",
+"via": "_trigger_trap→apply_health_damage"
+},
+{
+"id": "E82",
+"from": "traps",
+"to": "feedback",
+"via": "_trigger_trap→arena_log；_trigger_trap→effect；_trigger_trap→format_hp；place_trap→arena_log"
+},
+{
+"id": "E83",
+"from": "traps",
+"to": "geometry",
+"via": "advance_traps→distance；advance_traps→swept_circle_time"
+},
+{
+"id": "E84",
+"from": "turn",
+"to": "card_play",
+"via": "_opponent_turn→choose_deliberation；_opponent_turn→play_card；_opponent_turn→redraw_stones；advance_opponents→_card_fighter"
+},
+{
+"id": "E85",
+"from": "turn",
+"to": "config",
+"via": "_opponent_turn→cards"
+},
+{
+"id": "E86",
+"from": "turn",
+"to": "feedback",
+"via": "_opponent_turn→arena_log"
+},
+{
+"id": "E87",
+"from": "turn",
+"to": "outcome",
+"via": "advance_opponents→is_resolving_arena"
+},
+{
+"id": "E88",
+"from": "turn",
+"to": "policy",
+"via": "_opponent_turn→choose_offer；_opponent_turn→plan"
+},
+{
+"id": "E89",
+"from": "turn",
+"to": "roster",
+"via": "advance_opponents→INTERVAL"
+}
+],
+"topo_order": [
+"catalog",
+"feedback",
+"sim_base",
+"config",
+"stones",
+"equipment",
+"geometry",
+"outcome",
+"deck",
+"status",
+"resources",
+"roster",
+"setup",
+"damage",
+"combat",
+"tactics",
+"throws",
+"traps",
+"card_play",
+"candidates",
+"policy",
+"turn",
+"engine"
+],
+"cycle_nodes": []
+}

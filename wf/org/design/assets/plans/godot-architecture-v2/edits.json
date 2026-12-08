@@ -1,0 +1,182 @@
+{
+"contract": "wf-table/1",
+"source": "task-s2.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"phase",
+"file",
+"line",
+"change"
+],
+"rows": [
+{
+"id": "S2-01",
+"phase": "S2",
+"file": "src/Godot/arena_view.gd",
+"line": "5",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd"
+},
+{
+"id": "S2-02",
+"phase": "S2",
+"file": "tests/GodotCore/run.gd",
+"line": "3",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd"
+},
+{
+"id": "S2-03",
+"phase": "S2",
+"file": "tests/GodotCore/opponent_cases.gd",
+"line": "3",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd"
+},
+{
+"id": "S2-04",
+"phase": "S2",
+"file": "tests/GodotCore/opponent_evaluation.gd",
+"line": "4",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd（不在 CI，同批改）"
+},
+{
+"id": "S2-05",
+"phase": "S2",
+"file": "tests/GodotCore/opponent_strategy_cases.gd",
+"line": "3",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd"
+},
+{
+"id": "S2-06",
+"phase": "S2",
+"file": "tests/GodotUI/field_controls_cases.gd",
+"line": "3",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd"
+},
+{
+"id": "S2-07",
+"phase": "S2",
+"file": "tests/GodotUI/hand_pages_cases.gd",
+"line": "4",
+"change": "preload 路徑改成 res://src/sim/arena/engine.gd"
+},
+{
+"id": "S2-08",
+"phase": "S2",
+"file": "tests/GodotCore/metadata.gd",
+"line": "3",
+"change": "Catalog 的 preload 改成 res://src/sim/arena/catalog.gd"
+},
+{
+"id": "S2-09",
+"phase": "S2",
+"file": "tests/GodotCore/metadata.gd",
+"line": "37",
+"change": "字串 res://src/Core/arena_shared.gd 改成 res://src/sim/arena/config.gd"
+},
+{
+"id": "S2-10",
+"phase": "S2",
+"file": "tests/GodotCore/opponent_cases.gd",
+"line": "261",
+"change": "Policy.* 呼叫的第一個引數 engine 改成 engine.ctx"
+},
+{
+"id": "S2-11",
+"phase": "S2",
+"file": "tests/GodotCore/opponent_cases.gd",
+"line": "264",
+"change": "Policy.* 呼叫的第一個引數 engine 改成 engine.ctx"
+},
+{
+"id": "S2-12",
+"phase": "S2",
+"file": "tests/GodotCore/opponent_strategy_replay.gd",
+"line": "45",
+"change": "Policy.* 呼叫的第一個引數 engine 改成 engine.ctx"
+},
+{
+"id": "S2-13",
+"phase": "S2",
+"file": "export_presets.cfg",
+"line": "8",
+"change": "include_filter 中的 src/Core/*.gd,src/Core/*.gd.uid 換成 src/sim/common/*.gd,src/sim/common/*.gd.uid,src/sim/arena/*.gd,src/sim/arena/*.gd.uid,src/sim/arena/rules/*.gd,src/sim/arena/rules/*.gd.uid,src/sim/arena/opponents/*.gd,src/sim/arena/opponents/*.gd.uid"
+},
+{
+"id": "S2-14",
+"phase": "S2",
+"file": "export_presets.cfg",
+"line": "23",
+"change": "include_filter 中的 src/Core/*.gd,src/Core/*.gd.uid 換成 src/sim/common/*.gd,src/sim/common/*.gd.uid,src/sim/arena/*.gd,src/sim/arena/*.gd.uid,src/sim/arena/rules/*.gd,src/sim/arena/rules/*.gd.uid,src/sim/arena/opponents/*.gd,src/sim/arena/opponents/*.gd.uid"
+},
+{
+"id": "S2-15",
+"phase": "S2",
+"file": "tools/subset-ui-font.py",
+"line": "18",
+"change": "資料夾清單的 \"src/Core\" 改成 \"src/sim\""
+},
+{
+"id": "S2-16",
+"phase": "S2",
+"file": "src/Core/README.md",
+"line": "全檔",
+"change": "改寫後放到 src/sim/arena/README.md：API 範例的 preload 改新路徑，對手檔案導航改指 opponents/ 新檔，其餘文字不動"
+},
+{
+"id": "S3-01",
+"phase": "S3",
+"file": "src/Godot/Classic/classic_board.gd",
+"line": "5",
+"change": "preload 路徑改成 res://src/sim/classic/engine.gd"
+},
+{
+"id": "S3-02",
+"phase": "S3",
+"file": "src/Godot/Classic/classic_display.gd",
+"line": "3",
+"change": "preload 路徑改成 res://src/sim/classic/engine.gd"
+},
+{
+"id": "S3-03",
+"phase": "S3",
+"file": "src/Godot/Classic/classic_view.gd",
+"line": "5",
+"change": "preload 路徑改成 res://src/sim/classic/engine.gd"
+},
+{
+"id": "S3-04",
+"phase": "S3",
+"file": "tests/GodotCore/run.gd",
+"line": "4",
+"change": "preload 路徑改成 res://src/sim/classic/engine.gd"
+},
+{
+"id": "S3-05",
+"phase": "S3",
+"file": "export_presets.cfg",
+"line": "8",
+"change": "include_filter 中的 src/Classic/*.gd,src/Classic/*.gd.uid 換成 src/sim/classic/*.gd,src/sim/classic/*.gd.uid"
+},
+{
+"id": "S3-06",
+"phase": "S3",
+"file": "export_presets.cfg",
+"line": "23",
+"change": "include_filter 中的 src/Classic/*.gd,src/Classic/*.gd.uid 換成 src/sim/classic/*.gd,src/sim/classic/*.gd.uid"
+},
+{
+"id": "S3-07",
+"phase": "S3",
+"file": "tools/subset-ui-font.py",
+"line": "18",
+"change": "資料夾清單刪去 \"src/Classic\"（S2 已有 \"src/sim\"）"
+},
+{
+"id": "S3-08",
+"phase": "S3",
+"file": "src/Classic/README.md",
+"line": "全檔",
+"change": "改寫後放到 src/sim/classic/README.md：preload 範例改新路徑；TypeScript 對照段的連結改指 S1 之後舊版 TS 的實際位置（ls legacy/web 確認），並註明各函式現在所在的檔"
+}
+]
+}

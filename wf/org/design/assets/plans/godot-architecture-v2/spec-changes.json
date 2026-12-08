@@ -1,0 +1,79 @@
+{
+"contract": "wf-table/1",
+"source": "risks-spec.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"topic",
+"proposal",
+"evidence"
+],
+"rows": [
+{
+"id": "S01",
+"topic": "sim/common 的建立期",
+"proposal": "從 S3 提前到 S2。S2 的 arena 規則就需要 STEP 與 next_uint；S3 只讓經典改用它。",
+"evidence": "arena_engine.gd:3、arena_shared.gd:68-69 在 S2 就要搬走；否則 S2 得暫放 STEP，S3 再搬第二次，違反 A7"
+},
+{
+"id": "S02",
+"topic": "規則模組的次序",
+"proposal": "規格表把 outcome 列最後，實際它只依賴 config 與 feedback，必須排在 card_play 之下。改列明確的拓撲序。",
+"evidence": "can_use_cards（items:92）、validate_card_play（items:246）、advance_opponents（opponents:56）都呼叫 is_resolving_arena"
+},
+{
+"id": "S03",
+"topic": "advance_dung_damage 的歸屬",
+"proposal": "放 damage，不放 status。",
+"evidence": "它呼叫 apply_health_damage（damage:49），而 damage 的 attack_damage 呼叫 has_buff（damage:61）；照規格字面放 status 會形成 status↔damage 環，腳本已驗證"
+},
+{
+"id": "S04",
+"topic": "其餘歸屬補充",
+"proposal": "clamp_fighter→geometry；random(state)→stones；_launch_item→throws；_card_fighter→card_play；redraw_stones→card_play；has_pending_dung_*→status；is_resolving_arena→outcome。",
+"evidence": "依 core-deps.json 的呼叫邊，每項都是最低的合法位置"
+},
+{
+"id": "S05",
+"topic": "ctx 參數",
+"proposal": "只有讀到設定（直接或間接）的函式才收 ctx，115 個函式中 63 個；純函式不收。ctx 標型別 `ctx: Config`，讓解析期檢查欄位名。",
+"evidence": "A1 寫「static func f(ctx, state, …)」；一律加 ctx 會讓 distance、has_buff 等 48 個純函式多一個無用參數"
+},
+{
+"id": "S06",
+"topic": "門面數字",
+"proposal": "圓場門面公開 19、測試相容 38，另新增 ctx；經典 11。_card_fighter 保留測試相容轉發，測試 6 處不改；engine.Policy 3 處只改第一個引數。",
+"evidence": "規格寫介面約 22、測試約 60；以 scripts/members.py 重掃為準"
+},
+{
+"id": "S07",
+"topic": "解析檢查由誰跑",
+"proposal": "固定條款「每期結束做一次解析檢查」與 user.md「Godot 只由主 agent 串行排程，其他 agent 不得自行執行」衝突。建議 codex 不碰 Godot，解析檢查就是主控收件後的第一次 headless 匯入。",
+"evidence": "user.md「Godot GDScript 遷移」段；佈局與分期的固定條款"
+},
+{
+"id": "S08",
+"topic": "Done when 補強",
+"proposal": "加：src/sim 下 `call(\"` 0 行；rules、opponents、classic 四個非 engine 檔 `^func ` 與 `^var ` 0 行；`git grep -n 'src/Core\\|src/Classic' -- src tests tools export_presets.cfg` 0 行；舊 .gd.uid 不存在。",
+"evidence": "現有四條抓不到殘留的實例函式、上呼與舊路徑"
+},
+{
+"id": "S09",
+"topic": "經典 units 的職責",
+"proposal": "units 除數值表與建立外，也收 random、add_event、idle_action、find_unit、format_amount、EPSILON。不再另開檔。",
+"evidence": "這五個函式被 engine、brain、combat 共用，units 是它們共同的最低層"
+},
+{
+"id": "S10",
+"topic": "倍速表共用的影響",
+"proposal": "sim_base.SPEEDS 用經典的 float 版本。S4 讓圓場介面改用它時，arena_view.gd:81 的 `1,2,3` 會變成 `1.0,2.0,3.0`，字串化與節點名可能改變，S4 要先核對。",
+"evidence": "arena_view.gd:81；classic_view.gd:79 以 round(speed*100) 命名"
+},
+{
+"id": "S11",
+"topic": "漏列的連動",
+"proposal": "S2 要搬 src/Core/README.md、改 tools/subset-ui-font.py:18；S3 要搬 src/Classic/README.md。metadata.gd 直接 preload catalog，是「只經 engine」的例外，保留。",
+"evidence": "git grep 'src/Core' 與 'src/Classic' 的結果"
+}
+]
+}

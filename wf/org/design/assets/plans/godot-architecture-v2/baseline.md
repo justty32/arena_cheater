@@ -1,0 +1,26 @@
+# 測試基準（S0）
+
+[入口](README.md)｜規格 [Done when](../../specs/godot-architecture-v2.md#done-when)
+
+主控 2026-12-08 在 HEAD `3b5aac8` 執行，當時工作區只有文件變動。headless 匯入與 CI 的 10 支 runner 全部回傳 0，沒有 SCRIPT ERROR。
+
+| runner | 數量 |
+|---|---|
+| core | 103 個案例，0 個斷言失敗 |
+| opponents | 463 項檢查 |
+| opponent-strategy | 71 項檢查 |
+| ui | 223 項檢查 |
+| pregame | 67 項檢查 |
+| input | 43 項檢查 |
+| field | 244 項檢查 |
+| hand | 117 項檢查 |
+| layout | 83 項檢查 |
+| font | 47 支腳本，516 個相異中文字 |
+
+## 用途
+
+S1 到 S4 每期驗收時，各 runner 的案例數與檢查數要與上表相同。數字變了就代表測試被漏跑或被改動，要先查明再提交。
+
+font 的腳本數會因拆檔而改變，這是預期的變化，不算不符，由主控在該期另外記錄新數字。相異中文字數仍要相同。
+
+本機紀錄在 `.tools/godot-runs/`，不進版控。

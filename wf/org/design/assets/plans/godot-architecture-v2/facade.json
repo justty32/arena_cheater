@@ -1,0 +1,637 @@
+{
+"contract": "wf-table/1",
+"source": "ctx-facade.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"section",
+"member",
+"kind",
+"target",
+"impl",
+"used_by"
+],
+"rows": [
+{
+"id": "F01",
+"section": "公開 API",
+"member": "advance_arena",
+"kind": "方法",
+"target": "engine",
+"impl": "engine 本身實作",
+"used_by": "arena_view:261；packed.gd"
+},
+{
+"id": "F02",
+"section": "公開 API",
+"member": "area_spell_targets",
+"kind": "方法",
+"target": "geometry.area_spell_targets",
+"impl": "func area_spell_targets(fighters: Array, card: Dictionary, point: Dictionary) -> Array → return geometry.area_spell_targets(ctx, fighters, card, point)",
+"used_by": "arena_hand:185；field_aim:73"
+},
+{
+"id": "F03",
+"section": "公開 API",
+"member": "balance",
+"kind": "屬性",
+"target": "config.balance",
+"impl": "var balance: get: return ctx.balance",
+"used_by": "arena_field:81；arena_text:71"
+},
+{
+"id": "F04",
+"section": "公開 API",
+"member": "can_use_cards",
+"kind": "方法",
+"target": "card_play.can_use_cards",
+"impl": "func can_use_cards(state: Dictionary) -> bool → return card_play.can_use_cards(ctx, state)",
+"used_by": "arena_hand:136,230"
+},
+{
+"id": "F05",
+"section": "公開 API",
+"member": "cards",
+"kind": "屬性",
+"target": "config.cards",
+"impl": "var cards: get: return ctx.cards",
+"used_by": "arena_hand、hand_cards、arena_text"
+},
+{
+"id": "F06",
+"section": "公開 API",
+"member": "choose_deliberation",
+"kind": "方法",
+"target": "card_play.choose_deliberation",
+"impl": "func choose_deliberation(state: Dictionary, offer: Variant, index: Variant) -> bool → return card_play.choose_deliberation(state, offer, index)",
+"used_by": "arena_hand:209"
+},
+{
+"id": "F07",
+"section": "公開 API",
+"member": "configure_match",
+"kind": "方法",
+"target": "roster.configure_match",
+"impl": "func configure_match(state: Dictionary, options: Dictionary) -> bool → return roster.configure_match(ctx, state, options)",
+"used_by": "arena_match_setup:75"
+},
+{
+"id": "F08",
+"section": "公開 API",
+"member": "create_arena",
+"kind": "方法",
+"target": "setup.create_arena",
+"impl": "func create_arena(seed_value: Variant = 73021) -> Dictionary → return setup.create_arena(ctx, seed_value)",
+"used_by": "arena_view:110,135；arena_match_setup:70"
+},
+{
+"id": "F09",
+"section": "公開 API",
+"member": "find_payment",
+"kind": "方法",
+"target": "stones.find_payment",
+"impl": "func find_payment(state: Dictionary, cost: Dictionary) -> Variant → return stones.find_payment(state, cost)",
+"used_by": "arena_hand:130,148；hand_cards:34"
+},
+{
+"id": "F10",
+"section": "公開 API",
+"member": "is_resolving_arena",
+"kind": "方法",
+"target": "outcome.is_resolving_arena",
+"impl": "func is_resolving_arena(state: Dictionary) -> bool → return outcome.is_resolving_arena(ctx, state)",
+"used_by": "arena_view:285；arena_hand:288"
+},
+{
+"id": "F11",
+"section": "公開 API",
+"member": "known_upcoming_cards",
+"kind": "方法",
+"target": "deck.known_upcoming_cards",
+"impl": "func known_upcoming_cards(state: Dictionary) -> Array → return deck.known_upcoming_cards(state)",
+"used_by": "arena_hand:290"
+},
+{
+"id": "F12",
+"section": "公開 API",
+"member": "payment_status",
+"kind": "方法",
+"target": "stones.payment_status",
+"impl": "func payment_status(state: Dictionary, cost: Dictionary, stone_ids: Array) -> Dictionary → return stones.payment_status(state, cost, stone_ids)",
+"used_by": "arena_hand:260"
+},
+{
+"id": "F13",
+"section": "公開 API",
+"member": "play_card",
+"kind": "方法",
+"target": "card_play.play_card",
+"impl": "func play_card(state: Dictionary, hand_card_id: Variant, target: Dictionary, stone_ids: Array) -> bool → return card_play.play_card(ctx, state, hand_card_id, target, stone_ids)",
+"used_by": "arena_hand:187"
+},
+{
+"id": "F14",
+"section": "公開 API",
+"member": "preview_throw_contact",
+"kind": "方法",
+"target": "throws.preview_throw_contact",
+"impl": "func preview_throw_contact(card: Dictionary, aim, fighters: Array) → return throws.preview_throw_contact(ctx, card, aim, fighters)",
+"used_by": "field_aim:77"
+},
+{
+"id": "F15",
+"section": "公開 API",
+"member": "redraw_stones",
+"kind": "方法",
+"target": "card_play.redraw_stones",
+"impl": "func redraw_stones(state: Dictionary, hand_card_id: Variant, stone_ids: Array) -> bool → return card_play.redraw_stones(ctx, state, hand_card_id, stone_ids)",
+"used_by": "arena_hand:168"
+},
+{
+"id": "F16",
+"section": "公開 API",
+"member": "throw_origin",
+"kind": "屬性",
+"target": "config.throw_origin",
+"impl": "var throw_origin: get: return ctx.throw_origin",
+"used_by": "field_effects:46"
+},
+{
+"id": "F17",
+"section": "公開 API",
+"member": "throw_profiles",
+"kind": "屬性",
+"target": "config.throw_profiles",
+"impl": "var throw_profiles: get: return ctx.throw_profiles",
+"used_by": "field_aim:81"
+},
+{
+"id": "F18",
+"section": "公開 API",
+"member": "toggle_arena",
+"kind": "方法",
+"target": "engine",
+"impl": "engine 本身實作",
+"used_by": "arena_view:198,212"
+},
+{
+"id": "F19",
+"section": "公開 API",
+"member": "validate_card_play",
+"kind": "方法",
+"target": "card_play.validate_card_play",
+"impl": "func validate_card_play(state: Dictionary, hand_card_id: Variant, target: Dictionary, stone_ids: Array) -> Dictionary → return card_play.validate_card_play(ctx, state, hand_card_id, target, stone_ids)",
+"used_by": "arena_hand:179；field_aim:53；integration_controls:86"
+},
+{
+"id": "F20",
+"section": "測試相容轉發",
+"member": "COLORS",
+"kind": "const",
+"target": "stones.COLORS",
+"impl": "const COLORS = Stones.COLORS",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F21",
+"section": "測試相容轉發",
+"member": "Policy",
+"kind": "const",
+"target": "turn.Policy",
+"impl": "const Policy = preload(\"res://src/sim/arena/opponents/policy.gd\")",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F22",
+"section": "測試相容轉發",
+"member": "STEP",
+"kind": "const",
+"target": "sim_base.STEP",
+"impl": "const STEP = SimBase.STEP",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F23",
+"section": "測試相容轉發",
+"member": "_card_fighter",
+"kind": "方法",
+"target": "card_play.card_fighter",
+"impl": "func _card_fighter(state: Dictionary, target: Dictionary) -> Variant → return card_play.card_fighter(state, target)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F24",
+"section": "測試相容轉發",
+"member": "act",
+"kind": "方法",
+"target": "combat.act",
+"impl": "func act(state: Dictionary, fighter: Dictionary, dt: float) -> void → combat.act(ctx, state, fighter, dt)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F25",
+"section": "測試相容轉發",
+"member": "advance_arrows",
+"kind": "方法",
+"target": "combat.advance_arrows",
+"impl": "func advance_arrows(state: Dictionary, dt: float) -> void → combat.advance_arrows(ctx, state, dt)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F26",
+"section": "測試相容轉發",
+"member": "advance_control",
+"kind": "方法",
+"target": "status.advance_control",
+"impl": "func advance_control(state: Dictionary, fighter: Dictionary) -> bool → return status.advance_control(ctx, state, fighter)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F27",
+"section": "測試相容轉發",
+"member": "advance_items",
+"kind": "方法",
+"target": "throws.advance_items",
+"impl": "func advance_items(state: Dictionary, _dt: float = 0.0) -> void → throws.advance_items(ctx, state, _dt)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F28",
+"section": "測試相容轉發",
+"member": "advance_opponents",
+"kind": "方法",
+"target": "turn.advance_opponents",
+"impl": "func advance_opponents(state: Dictionary) -> void → turn.advance_opponents(ctx, state)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F29",
+"section": "測試相容轉發",
+"member": "advance_traps",
+"kind": "方法",
+"target": "traps.advance_traps",
+"impl": "func advance_traps(state: Dictionary, started_at: float, positions: Variant) -> void → traps.advance_traps(ctx, state, started_at, positions)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F30",
+"section": "測試相容轉發",
+"member": "apply_dung_status",
+"kind": "方法",
+"target": "status.apply_dung_status",
+"impl": "func apply_dung_status(state: Dictionary, target: Dictionary) -> void → status.apply_dung_status(ctx, state, target)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F31",
+"section": "測試相容轉發",
+"member": "apply_health_damage",
+"kind": "方法",
+"target": "damage.apply_health_damage",
+"impl": "func apply_health_damage(state: Dictionary, target: Dictionary, damage: float, source_fighter_id = null) -> void → damage.apply_health_damage(ctx, state, target, damage, source_fighter_id)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F32",
+"section": "測試相容轉發",
+"member": "arena_radius",
+"kind": "屬性",
+"target": "config.arena_radius",
+"impl": "var arena_radius: get: return ctx.arena_radius",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F33",
+"section": "測試相容轉發",
+"member": "attack_damage",
+"kind": "方法",
+"target": "damage.attack_damage",
+"impl": "func attack_damage(fighter: Dictionary) -> float → return damage.attack_damage(ctx, fighter)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F34",
+"section": "測試相容轉發",
+"member": "can_equip",
+"kind": "方法",
+"target": "equipment.can_equip",
+"impl": "func can_equip(fighter: Dictionary, weapon: String) -> bool → return equipment.can_equip(fighter, weapon)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F35",
+"section": "測試相容轉發",
+"member": "can_pay_cost",
+"kind": "方法",
+"target": "stones.can_pay_cost",
+"impl": "func can_pay_cost(state: Dictionary, cost: Dictionary, stone_ids: Array) -> bool → return stones.can_pay_cost(state, cost, stone_ids)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F36",
+"section": "測試相容轉發",
+"member": "damage_fighter",
+"kind": "方法",
+"target": "damage.damage_fighter",
+"impl": "func damage_fighter(state: Dictionary, target: Dictionary, raw_damage: float, origin: Dictionary, attacker = null, knockback: bool = false, source_fighter_id = null) -> bool → return damage.damage_fighter(ctx, state, target, raw_damage, origin, attacker, knockback, source_fighter_id)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F37",
+"section": "測試相容轉發",
+"member": "distance",
+"kind": "方法",
+"target": "geometry.distance",
+"impl": "func distance(a: Dictionary, b: Dictionary) -> float → return geometry.distance(a, b)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F38",
+"section": "測試相容轉發",
+"member": "draw_card",
+"kind": "方法",
+"target": "deck.draw_card",
+"impl": "func draw_card(state: Dictionary) -> void → deck.draw_card(state)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F39",
+"section": "測試相容轉發",
+"member": "draw_stones",
+"kind": "方法",
+"target": "stones.draw_stones",
+"impl": "func draw_stones(state: Dictionary, count: int) -> void → stones.draw_stones(state, count)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F40",
+"section": "測試相容轉發",
+"member": "equip",
+"kind": "方法",
+"target": "equipment.equip",
+"impl": "func equip(fighter: Dictionary, weapon: String) -> void → equipment.equip(ctx, fighter, weapon)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F41",
+"section": "測試相容轉發",
+"member": "fire_arrow",
+"kind": "方法",
+"target": "combat.fire_arrow",
+"impl": "func fire_arrow(state: Dictionary, fighter: Dictionary) -> void → combat.fire_arrow(ctx, state, fighter)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F42",
+"section": "測試相容轉發",
+"member": "format_hp",
+"kind": "方法",
+"target": "feedback.format_hp",
+"impl": "func format_hp(value: float) -> String → return feedback.format_hp(value)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F43",
+"section": "測試相容轉發",
+"member": "has_buff",
+"kind": "方法",
+"target": "status.has_buff",
+"impl": "func has_buff(fighter: Dictionary, kind: String) -> bool → return status.has_buff(fighter, kind)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F44",
+"section": "測試相容轉發",
+"member": "hit",
+"kind": "方法",
+"target": "combat.hit",
+"impl": "func hit(state: Dictionary, fighter: Dictionary) -> void → combat.hit(ctx, state, fighter)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F45",
+"section": "測試相容轉發",
+"member": "hypot2",
+"kind": "方法",
+"target": "geometry.hypot2",
+"impl": "func hypot2(dx: float, dy: float) -> float → return geometry.hypot2(dx, dy)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F46",
+"section": "測試相容轉發",
+"member": "is_area_spell_target",
+"kind": "方法",
+"target": "geometry.is_area_spell_target",
+"impl": "func is_area_spell_target(card: Dictionary, point: Dictionary) -> bool → return geometry.is_area_spell_target(ctx, card, point)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F47",
+"section": "測試相容轉發",
+"member": "is_throwable_target",
+"kind": "方法",
+"target": "geometry.is_throwable_target",
+"impl": "func is_throwable_target(card: Dictionary, point: Dictionary) -> bool → return geometry.is_throwable_target(ctx, card, point)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F48",
+"section": "測試相容轉發",
+"member": "keep_deliberation_paused",
+"kind": "方法",
+"target": "card_play.keep_deliberation_paused",
+"impl": "func keep_deliberation_paused(state: Dictionary) -> void → card_play.keep_deliberation_paused(state)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F49",
+"section": "測試相容轉發",
+"member": "load_balance",
+"kind": "方法",
+"target": "config.load_balance",
+"impl": "func load_balance(table) -> Dictionary → return config.load_balance(table)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F50",
+"section": "測試相容轉發",
+"member": "match_options",
+"kind": "方法",
+"target": "roster.match_options",
+"impl": "func match_options(state: Dictionary) -> Dictionary → return roster.match_options(state)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F51",
+"section": "測試相容轉發",
+"member": "place_trap",
+"kind": "方法",
+"target": "traps.place_trap",
+"impl": "func place_trap(state: Dictionary, point: Dictionary, kind: String) -> void → traps.place_trap(ctx, state, point, kind)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F52",
+"section": "測試相容轉發",
+"member": "separate_fighters",
+"kind": "方法",
+"target": "combat.separate_fighters",
+"impl": "func separate_fighters(state: Dictionary) -> void → combat.separate_fighters(ctx, state)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F53",
+"section": "測試相容轉發",
+"member": "spike_pit_radius",
+"kind": "屬性",
+"target": "config.spike_pit_radius",
+"impl": "var spike_pit_radius: get: return ctx.spike_pit_radius",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F54",
+"section": "測試相容轉發",
+"member": "swept_circle_time",
+"kind": "方法",
+"target": "geometry.swept_circle_time",
+"impl": "func swept_circle_time(a0: Dictionary, a1: Dictionary, b0: Dictionary, b1: Dictionary, radius: float) → return geometry.swept_circle_time(a0, a1, b0, b1, radius)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F55",
+"section": "測試相容轉發",
+"member": "sync_stamina",
+"kind": "方法",
+"target": "status.sync_stamina",
+"impl": "func sync_stamina(fighter: Dictionary, time: float) -> void → status.sync_stamina(ctx, fighter, time)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F56",
+"section": "測試相容轉發",
+"member": "throw_target_radius",
+"kind": "屬性",
+"target": "config.throw_target_radius",
+"impl": "var throw_target_radius: get: return ctx.throw_target_radius",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F57",
+"section": "測試相容轉發",
+"member": "trap_movement_start",
+"kind": "方法",
+"target": "traps.trap_movement_start",
+"impl": "func trap_movement_start(state: Dictionary, started_at: float) -> Variant → return traps.trap_movement_start(state, started_at)",
+"used_by": "tests/GodotCore（見 tmp 掃描）"
+},
+{
+"id": "F58",
+"section": "公開 API（新增）",
+"member": "ctx",
+"kind": "屬性",
+"target": "config.gd 實例",
+"impl": "var ctx（_init 內 Config.new(source)）",
+"used_by": "測試改呼 Policy 時傳 engine.ctx"
+},
+{
+"id": "F59",
+"section": "經典公開 API",
+"member": "create_battle",
+"kind": "方法",
+"target": "engine.create_battle",
+"impl": "實例方法，UI 與測試直接呼叫",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F60",
+"section": "經典公開 API",
+"member": "toggle_battle",
+"kind": "方法",
+"target": "engine.toggle_battle",
+"impl": "實例方法，UI 與測試直接呼叫",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F61",
+"section": "經典公開 API",
+"member": "advance_battle",
+"kind": "方法",
+"target": "engine.advance_battle",
+"impl": "實例方法，UI 與測試直接呼叫",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F62",
+"section": "經典公開 API",
+"member": "use_cheat",
+"kind": "方法",
+"target": "engine.use_cheat",
+"impl": "實例方法，UI 與測試直接呼叫",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F63",
+"section": "經典公開 API",
+"member": "BATTLE_SPEEDS",
+"kind": "const",
+"target": "sim_base.SPEEDS",
+"impl": "sim_base.SPEEDS；engine 以 const BATTLE_SPEEDS = SimBase.SPEEDS 轉發",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F64",
+"section": "經典公開 API",
+"member": "BOARD_SIZE",
+"kind": "const",
+"target": "grid.BOARD_SIZE",
+"impl": "engine 以 const BOARD_SIZE = Grid.BOARD_SIZE 轉發（classic_board、classic_view 讀）",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F65",
+"section": "經典公開 API",
+"member": "CHEAT_COST",
+"kind": "const",
+"target": "engine.CHEAT_COST",
+"impl": "engine 本身實作",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F66",
+"section": "經典公開 API",
+"member": "CHEAT_HEAL",
+"kind": "const",
+"target": "engine.CHEAT_HEAL",
+"impl": "engine 本身實作",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F67",
+"section": "經典公開 API",
+"member": "CHEAT_STAMINA",
+"kind": "const",
+"target": "engine.CHEAT_STAMINA",
+"impl": "engine 本身實作",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F68",
+"section": "經典公開 API",
+"member": "ROLE_NAMES",
+"kind": "const",
+"target": "units.ROLE_NAMES",
+"impl": "engine 以同名 const 轉發",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+},
+{
+"id": "F69",
+"section": "經典公開 API",
+"member": "TEAM_NAMES",
+"kind": "const",
+"target": "units.TEAM_NAMES",
+"impl": "engine 以同名 const 轉發",
+"used_by": "classic_view、classic_display、classic_board；tests/GodotCore/classic.gd、parity.gd"
+}
+]
+}

@@ -1,0 +1,82 @@
+{
+"contract": "wf-table/1",
+"source": "classic.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"from",
+"to",
+"via"
+],
+"rows": [
+{
+"id": "K01",
+"from": "brain",
+"to": "combat",
+"via": "finish_action→apply_damage；finish_action→launch_projectile；finish_action→roll_damage"
+},
+{
+"id": "K02",
+"from": "brain",
+"to": "grid",
+"via": "choose_action→can_reach_target；choose_action→distance；choose_action→next_step；finish_action→can_reach_target"
+},
+{
+"id": "K03",
+"from": "brain",
+"to": "units",
+"via": "choose_action→random；finish_action→_find_unit；finish_action→idle_action"
+},
+{
+"id": "K04",
+"from": "combat",
+"to": "grid",
+"via": "launch_projectile→distance"
+},
+{
+"id": "K05",
+"from": "combat",
+"to": "units",
+"via": "advance_projectiles→EPSILON；advance_projectiles→_find_unit；apply_damage→_format_amount；apply_damage→add_event；apply_damage→idle_action；launch_projectile→add_event；roll_damage→random"
+},
+{
+"id": "K06",
+"from": "engine",
+"to": "brain",
+"via": "_step_battle→choose_action；_step_battle→finish_action"
+},
+{
+"id": "K07",
+"from": "engine",
+"to": "combat",
+"via": "_step_battle→advance_projectiles"
+},
+{
+"id": "K08",
+"from": "engine",
+"to": "grid",
+"via": "轉發 BOARD_SIZE"
+},
+{
+"id": "K09",
+"from": "engine",
+"to": "sim_base",
+"via": "_step_battle→STEP；advance_battle→STEP；轉發 BATTLE_SPEEDS"
+},
+{
+"id": "K10",
+"from": "engine",
+"to": "units",
+"via": "_check_outcome→TEAM_NAMES；_check_outcome→add_event；_check_outcome→idle_action；_step_battle→EPSILON；advance_battle→EPSILON；create_battle→add_event；create_battle→create_units；toggle_battle→add_event；use_cheat→_find_unit；use_cheat→_format_amount；use_cheat→add_event；轉發 ROLE_NAMES；轉發 TEAM_NAMES"
+}
+],
+"topo_order": [
+"grid",
+"sim_base",
+"units",
+"combat",
+"brain",
+"engine"
+],
+"cycle_nodes": []
+}

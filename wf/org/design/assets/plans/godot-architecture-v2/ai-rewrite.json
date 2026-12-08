@@ -1,0 +1,162 @@
+{
+"contract": "wf-table/1",
+"source": "ai-and-tests.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"member",
+"count",
+"rewrite",
+"kind"
+],
+"rows": [
+{
+"id": "R01",
+"member": "engine.balance",
+"count": "47",
+"rewrite": "ctx.balance",
+"kind": "ctx 欄位"
+},
+{
+"id": "R02",
+"member": "engine.distance",
+"count": "13",
+"rewrite": "Geometry.distance(a, b)",
+"kind": "規則函式"
+},
+{
+"id": "R03",
+"member": "engine.cards",
+"count": "5",
+"rewrite": "ctx.cards",
+"kind": "ctx 欄位"
+},
+{
+"id": "R04",
+"member": "engine.throw_profiles",
+"count": "5",
+"rewrite": "ctx.throw_profiles",
+"kind": "ctx 欄位"
+},
+{
+"id": "R05",
+"member": "engine.can_equip",
+"count": "3",
+"rewrite": "Equipment.can_equip(fighter, weapon)",
+"kind": "規則函式"
+},
+{
+"id": "R06",
+"member": "engine.attack_damage",
+"count": "3",
+"rewrite": "Damage.attack_damage(ctx, fighter)",
+"kind": "規則函式"
+},
+{
+"id": "R07",
+"member": "engine.swept_circle_time",
+"count": "3",
+"rewrite": "Geometry.swept_circle_time(...)",
+"kind": "規則函式"
+},
+{
+"id": "R08",
+"member": "engine.throw_origin",
+"count": "3",
+"rewrite": "ctx.throw_origin",
+"kind": "ctx 欄位"
+},
+{
+"id": "R09",
+"member": "engine.spike_pit_radius",
+"count": "2",
+"rewrite": "ctx.spike_pit_radius",
+"kind": "ctx 欄位"
+},
+{
+"id": "R10",
+"member": "engine.is_throwable_target",
+"count": "2",
+"rewrite": "Geometry.is_throwable_target(ctx, card, point)",
+"kind": "規則函式"
+},
+{
+"id": "R11",
+"member": "engine.STEP",
+"count": "2",
+"rewrite": "SimBase.STEP",
+"kind": "常數"
+},
+{
+"id": "R12",
+"member": "engine._position_at",
+"count": "2",
+"rewrite": "Throws.position_at(item, time)",
+"kind": "私有改公開"
+},
+{
+"id": "R13",
+"member": "engine.validate_card_play",
+"count": "1",
+"rewrite": "CardPlay.validate_card_play(ctx, state, hand_card_id, target, stone_ids)",
+"kind": "規則函式"
+},
+{
+"id": "R14",
+"member": "engine.area_spell_targets",
+"count": "1",
+"rewrite": "Geometry.area_spell_targets(ctx, fighters, card, point)",
+"kind": "規則函式"
+},
+{
+"id": "R15",
+"member": "engine.is_trap_target",
+"count": "1",
+"rewrite": "Geometry.is_trap_target(ctx, card, point)",
+"kind": "規則函式"
+},
+{
+"id": "R16",
+"member": "engine.hundredths",
+"count": "1",
+"rewrite": "Feedback.hundredths(value)",
+"kind": "規則函式"
+},
+{
+"id": "R17",
+"member": "engine._card_fighter",
+"count": "1",
+"rewrite": "CardPlay.card_fighter(state, target)",
+"kind": "私有改公開"
+},
+{
+"id": "R18",
+"member": "engine.has_buff",
+"count": "1",
+"rewrite": "Status.has_buff(fighter, kind)",
+"kind": "規則函式"
+},
+{
+"id": "R19",
+"member": "engine.known_upcoming_cards",
+"count": "1",
+"rewrite": "Deck.known_upcoming_cards(state)",
+"kind": "規則函式"
+},
+{
+"id": "R20",
+"member": "engine.COLORS",
+"count": "1",
+"rewrite": "Stones.COLORS",
+"kind": "常數"
+},
+{
+"id": "R21",
+"member": "參數 engine（四檔全部 static func 的首參）",
+"count": "27 個函式",
+"rewrite": "改名 ctx；policy._options 原有的 ctx 參數改名 context",
+"kind": "簽名"
+}
+],
+"total_engine_refs": 98
+}

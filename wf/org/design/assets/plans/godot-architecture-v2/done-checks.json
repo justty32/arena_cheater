@@ -1,0 +1,147 @@
+{
+"contract": "wf-table/1",
+"source": "task-s2.md",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"phase",
+"command",
+"expect",
+"meaning"
+],
+"rows": [
+{
+"id": "S2-01",
+"phase": "S2",
+"command": "test -e src/Core && echo LEFT",
+"expect": "無輸出",
+"meaning": "src/Core 已刪"
+},
+{
+"id": "S2-02",
+"phase": "S2",
+"command": "ls src/sim/common/sim_base.gd src/sim/arena/{engine,config,catalog,setup}.gd src/sim/arena/README.md src/sim/arena/rules/{feedback,geometry,stones,status,equipment,outcome,damage,combat,deck,traps,throws,card_play}.gd src/sim/arena/opponents/{roster,turn,policy,tactics,candidates,resources}.gd 2>&1 | grep -c 'No such'",
+"expect": "0",
+"meaning": "23 個新檔都在"
+},
+{
+"id": "S2-03",
+"phase": "S2",
+"command": "grep -rn '^extends \"res://src' src/sim",
+"expect": "0 行",
+"meaning": "沒有 extends 鏈"
+},
+{
+"id": "S2-04",
+"phase": "S2",
+"command": "grep -rn 'engine' src/sim/arena/opponents",
+"expect": "0 行",
+"meaning": "AI 不再拿 engine"
+},
+{
+"id": "S2-05",
+"phase": "S2",
+"command": "grep -rnE '^func |^var ' src/sim/arena/rules src/sim/arena/opponents src/sim/common src/sim/arena/setup.gd src/sim/arena/catalog.gd",
+"expect": "0 行",
+"meaning": "規則模組全是 static、無狀態"
+},
+{
+"id": "S2-06",
+"phase": "S2",
+"command": "grep -rn 'call(\"' src/sim",
+"expect": "0 行",
+"meaning": "沒有字串呼叫"
+},
+{
+"id": "S2-07",
+"phase": "S2",
+"command": "grep -rn 'src/Core' src tests tools export_presets.cfg .github",
+"expect": "0 行",
+"meaning": "沒有舊路徑"
+},
+{
+"id": "S2-08",
+"phase": "S2",
+"command": "wc -l src/sim/*/*.gd src/sim/*/*/*.gd",
+"expect": "total 以外每行 ≤ 300",
+"meaning": "單檔行數"
+},
+{
+"id": "S2-09",
+"phase": "S2",
+"command": "py -B -c \"import json,re;s=open('src/sim/arena/engine.gd',encoding='utf-8').read();r=json.load(open('wf/org/design/assets/plans/godot-architecture-v2/facade.json',encoding='utf-8'))['rows'];print([x['member'] for x in r if x['section']!='經典公開 API' and not re.search(r'^(static )?(func|const|var) '+re.escape(x['member'])+r'\\b',s,re.M)])\"",
+"expect": "[]",
+"meaning": "門面成員一個不缺"
+},
+{
+"id": "S2-10",
+"phase": "S2",
+"command": "grep -rnE 'rationale|source_locator|source_revision|arena-balance-meta' src/sim",
+"expect": "0 行",
+"meaning": "metadata.gd 的禁用字"
+},
+{
+"id": "S2-11",
+"phase": "S2",
+"command": "py -B -c \"import subprocess,glob,re;o=''.join(subprocess.run(['git','show','HEAD:'+p],capture_output=True).stdout.decode() for p in subprocess.run(['git','ls-files','src/Core/*.gd'],capture_output=True,text=True).stdout.split());n=''.join(open(p,encoding='utf-8').read() for p in glob.glob('src/sim/**/*.gd',recursive=True));c=lambda t:set(re.findall('[\\u4e00-\\u9fff]',t));print(c(n)-c(o))\"",
+"expect": "set()",
+"meaning": "沒有新增舊碼沒有的中文字（font.gd）"
+},
+{
+"id": "S3-01",
+"phase": "S3",
+"command": "test -e src/Classic && echo LEFT",
+"expect": "無輸出",
+"meaning": "src/Classic 已刪"
+},
+{
+"id": "S3-02",
+"phase": "S3",
+"command": "ls src/sim/classic/{engine,units,brain,combat,grid}.gd src/sim/classic/README.md 2>&1 | grep -c 'No such'",
+"expect": "0",
+"meaning": "6 個新檔都在"
+},
+{
+"id": "S3-03",
+"phase": "S3",
+"command": "grep -rnE '^func |^var ' src/sim/classic/units.gd src/sim/classic/brain.gd src/sim/classic/combat.gd src/sim/classic/grid.gd",
+"expect": "0 行",
+"meaning": "四檔全是 static"
+},
+{
+"id": "S3-04",
+"phase": "S3",
+"command": "grep -rn '1664525\\|1.0 / 30.0' src/sim/classic",
+"expect": "0 行",
+"meaning": "LCG 與步長改用 sim_base"
+},
+{
+"id": "S3-05",
+"phase": "S3",
+"command": "grep -rn 'src/Classic' src tests tools export_presets.cfg .github",
+"expect": "0 行",
+"meaning": "沒有舊路徑"
+},
+{
+"id": "S3-06",
+"phase": "S3",
+"command": "grep -cE '^(const|func) (create_battle|toggle_battle|advance_battle|use_cheat|BATTLE_SPEEDS|BOARD_SIZE|CHEAT_COST|CHEAT_HEAL|CHEAT_STAMINA|ROLE_NAMES|TEAM_NAMES)\\b' src/sim/classic/engine.gd",
+"expect": "11",
+"meaning": "經典門面 11 個成員"
+},
+{
+"id": "S3-07",
+"phase": "S3",
+"command": "wc -l src/sim/classic/*.gd",
+"expect": "total 以外每行 ≤ 300",
+"meaning": "單檔行數"
+},
+{
+"id": "S3-08",
+"phase": "S3",
+"command": "grep -rnE 'rationale|source_locator|source_revision|arena-balance-meta|call\\(\"' src/sim/classic",
+"expect": "0 行",
+"meaning": "禁用字與字串呼叫"
+}
+]
+}
