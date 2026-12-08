@@ -42,7 +42,7 @@ func evaluation_is_read_only() -> bool:
 		"items":state.items,"traps":state.traps,"effects":state.effects,"logs":state.logs},true)
 	var before: Dictionary = session.duplicate(true)
 	var world_before: Dictionary = state.duplicate(true)
-	var result: Dictionary = engine.Policy.choose(engine,session,ally)
+	var result: Dictionary = engine.Policy.choose(engine.ctx,session,ally)
 	check.call(not result.is_empty() and session == before and state == world_before,
 		"evaluating useful options leaves the caller's shared world and inventory untouched")
 	return true

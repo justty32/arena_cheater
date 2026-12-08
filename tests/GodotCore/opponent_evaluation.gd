@@ -1,7 +1,7 @@
 extends SceneTree
 ## Windows headless strategy evaluation, driven only through public core APIs.
 
-const Core = preload("res://src/Core/arena_engine.gd")
+const Core = preload("res://src/sim/arena/engine.gd")
 const Observe = preload("res://tests/GodotCore/opponent_evaluation_observer.gd")
 const SEEDS = [1, 2, 7, 42, 99, 2026, 73021, 73022, 81203, 195101, 20261029, 4294967295]
 const CONFIGS = [[0, "normal"], [3, "normal"], [3, "hard"], [6, "normal"], [6, "hard"]]

@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Catalog = preload("res://src/Core/arena_catalog.gd")
+const Catalog = preload("res://src/sim/arena/catalog.gd")
 const VALUES_PATH = "res://data/arena-balance.json"
 const METADATA_PATH = "res://data/arena-balance-meta.json"
 const TS_SCHEMA_PATH = "res://legacy/web/src/arena/shared/balance-schema.ts"
@@ -35,7 +35,7 @@ func tests() -> Array[Callable]:
 func metadata_stays_out_of_runtime() -> bool:
 	var files: Array[String] = _runtime_sources("res://src")
 	files.append_array(_runtime_sources("res://legacy/web/src"))
-	test.check("res://src/Core/arena_shared.gd" in files, "scans Godot runtime code")
+	test.check("res://src/sim/arena/config.gd" in files, "scans Godot runtime code")
 	test.check("res://legacy/web/src/arena/shared/balance.ts" in files, "scans legacy runtime code")
 	for path in files:
 		var source: String = FileAccess.get_file_as_string(path)

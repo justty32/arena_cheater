@@ -2,7 +2,7 @@ extends Control
 
 const UI = preload("res://src/Godot/widgets.gd")
 const TEXT = preload("res://src/Godot/arena_text.gd")
-const EngineScript = preload("res://src/Core/arena_engine.gd")
+const EngineScript = preload("res://src/sim/arena/engine.gd")
 const Field = preload("res://src/Godot/Field/arena_field.gd")
 const Hand = preload("res://src/Godot/arena_hand.gd")
 const MatchSetup = preload("res://src/Godot/Pregame/arena_match_setup.gd")

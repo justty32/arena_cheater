@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Core = preload("res://src/Core/arena_engine.gd")
+const Core = preload("res://src/sim/arena/engine.gd")
 var engine = Core.new()
 var failures = 0
 var checks = 0
@@ -258,10 +258,10 @@ func _deliberation_policy() -> bool:
 		preview.merge({"status": "paused", "time": state.time, "fighters": state.fighters,
 			"pendingDeliberation": {"candidates": offer}})
 		var snapshot = preview.duplicate(true)
-		check(engine.Policy.choose_offer(engine, preview, ally, offer) == 1, "choose situational candidate")
+		check(engine.Policy.choose_offer(engine.ctx, preview, ally, offer) == 1, "choose situational candidate")
 		check(preview == snapshot, "candidate evaluation preserves inventory, offer, fighters and RNG")
 		preview.stones = []
-		check(engine.Policy.choose_offer(engine, preview, ally, ["divine-wrath", "stone"]) == 1,
+		check(engine.Policy.choose_offer(engine.ctx, preview, ally, ["divine-wrath", "stone"]) == 1,
 			"without payment prefer the candidate needing fewer additional stones")
 		actor.nextActionAt = 0
 		engine.advance_opponents(state)

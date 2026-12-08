@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Core = preload("res://src/Core/arena_engine.gd")
+const Core = preload("res://src/sim/arena/engine.gd")
 const StrategyCases = preload("res://tests/GodotCore/opponent_strategy_scenarios.gd")
 const Tactics = preload("res://tests/GodotCore/opponent_strategy_tactics.gd")
 const Resources = preload("res://tests/GodotCore/opponent_strategy_resources.gd")
