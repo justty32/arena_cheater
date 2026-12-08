@@ -124,7 +124,7 @@ V2 手牌魔法石第一切片已落地並通過工程驗證，包含七種卡�
 
 ## 技術與參考範圍
 
-舊原型採 TypeScript＋Vite，以原生 DOM、CSS 及 SVG 呈現；新切片保留 TypeScript＋Vite，改以 Canvas 繪製場景、骨架部件與裝備，DOM 呈現 UI。戰鬥模擬與瀏覽器介面分離，時間使用固定步進，隨機 seed 可控制，讓核心行為能在無瀏覽器環境重現與測試；套件版本鎖定於 package 與 lockfile。沒有後端、帳號、金鑰或外部執行期服務。
+現役為 Godot 4.7.2 與純 GDScript（環境見 [dev-env](wf/workflows/dev-env.md)）。舊網頁版採 TypeScript＋Vite（經典原型以原生 DOM、CSS 及 SVG 呈現，戰鬥切片以 Canvas 繪製場景、DOM 呈現 UI），保留於 `legacy/web/` 供對照。戰鬥模擬與介面分離，時間使用固定步進，隨機 seed 可控制，讓核心行為能在無介面環境重現與測試。沒有後端、帳號、金鑰或外部執行期服務。
 
 參考 `mecha-srpg` 的文件分層與邏輯／介面分離，不承接其機甲世界觀、部位戰鬥規則、套件版本、團隊模型配置或使用者授權。其程式與素材未複製到本專案。
 

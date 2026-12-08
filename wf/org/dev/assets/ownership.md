@@ -1,6 +1,6 @@
 # src 模組責任制
 
-[開發角色卡](../README.md)｜[程式導航](../../../workflows/common/code-map.md)
+[org](../../README.md)｜[程式導航](../../../workflows/common/code-map.md)
 
 dev 負責契約、派工、整合與回報。依據 app.ts 拆分（64a7e87）及捕獸夾 diff，分五塊責任、最多四席；第一階段僅啟用 dev-items 一席，其他塊及經典模式由主管暫代。下屬定義由 main 維護，每輪寫入仍以任務租約為準。
 

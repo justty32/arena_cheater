@@ -1,6 +1,6 @@
 # 提交與發布檢查表
 
-[角色卡](../README.md)｜[改進紀錄](../improvements.md)
+[org](../../README.md)｜角色卡與改進紀錄已封存，見[封存索引](../../../archive/README.md)
 
 ## 提交前
 

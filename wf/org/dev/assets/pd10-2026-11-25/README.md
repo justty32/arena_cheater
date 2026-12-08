@@ -1,6 +1,6 @@
 # PD10 作弊經濟拆解實跑證據
 
-[dev](../../README.md)｜[分析計畫](../../../design/assets/audits/pd10-2026-11-25/README.md)
+[org](../../../README.md)｜[分析計畫](../../../design/assets/audits/pd10-2026-11-25/README.md)
 
 ## 範圍與結論
 

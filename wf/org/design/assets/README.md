@@ -1,8 +1,8 @@
 # design 資產庫 — 想法、規格與開發計畫
 
-[design 角色卡](../README.md)｜[org](../../README.md)
+[org](../../README.md)｜[planning](../../../workflows/planning.md)
 
-這裡放策劃部門的長期產出：roadmap、玩法和演出規格、分期計畫、需求清單。怎麼規劃、規劃要做到什麼程度才算完成，寫在 [角色卡](../README.md)。已確認的需求見 [PROJECT](../../../../PROJECT.md)，實際能玩的內容見 [戰鬥原型](../../../../docs/combat-prototype.md)。
+這裡放策劃部門的長期產出：roadmap、玩法和演出規格、分期計畫、需求清單。舊的 design 角色卡已封存，見[封存索引](../../../archive/README.md)。已確認的需求見 [PROJECT](../../../../PROJECT.md)，實際能玩的內容見 [戰鬥原型](../../../../docs/combat-prototype.md)。
 
 ## 最新來源與優先切片
 

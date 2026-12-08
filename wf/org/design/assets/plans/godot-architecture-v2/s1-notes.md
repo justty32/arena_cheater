@@ -25,7 +25,7 @@
 
 逐組列在 [s1-moves.json](s1-moves.json)：M 列 16 筆是要搬或新增的，K 列 7 組是留下的。
 
-舊網頁的 129 檔、630,860 B 與 [legacy-ts.md](../../../../notes/investigations/arch-refactor-2026-12-08/summary/legacy-ts.md) 完全相符，用 `git ls-tree -r -l HEAD` 重算。兩邊口徑相同：src/arena 不含 data。
+舊網頁的 129 檔、630,860 B 與 [legacy-ts.md](../../../../../notes/investigations/arch-refactor-2026-12-08/summary/legacy-ts.md) 完全相符，用 `git ls-tree -r -l HEAD` 重算。兩邊口徑相同：src/arena 不含 data。
 
 `src/` 下非 Godot 的檔已逐一歸類，全部在上述清單內：
 

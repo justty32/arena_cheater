@@ -1,6 +1,6 @@
 # 可調預設索引
 
-[資產庫](README.md)｜[改進記錄](../improvements.md)
+[資產庫](README.md)
 
 讓 main 彙整規格仍未確認的預設時，不必重新閱讀全部 spec。資料在 [pending-defaults.json](data/pending-defaults.json)，由 design 維護。這是規則與裁示的索引，不是進度板、WAIT_USER 或數值設定檔；數值仍以程式為準，方案理由回到原 spec。
 
