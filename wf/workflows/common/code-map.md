@@ -11,11 +11,14 @@
 |------|------|------|
 | 主場景與模式 | [project.godot](../../../project.godot)、[main.tscn](../../../scenes/main.tscn)、[main.gd](../../../src/Godot/main.gd) | 入口、預設圓場與經典模式切換。 |
 | 圓場核心 | [arena_engine.gd](../../../src/Core/arena_engine.gd)、[Core](../../../src/Core/README.md) | 開局、seed、模擬步進、清算與結算。共用狀態、卡牌、投送、戰鬥與傷害位於同目錄。 |
-| 圓場呈現 | [arena_view.gd](../../../src/Godot/arena_view.gd)、[arena_hand.gd](../../../src/Godot/arena_hand.gd)、[arena_field.gd](../../../src/Godot/Field/arena_field.gd) | 場地、HUD、手牌、付款、目標輸入與視覺呈現。 |
+| 圓場介面與手牌 | [arena_view.gd](../../../src/Godot/arena_view.gd)、[arena_hand.gd](../../../src/Godot/arena_hand.gd)、[hand_cards.gd](../../../src/Godot/hand_cards.gd)、[hand_resources.gd](../../../src/Godot/hand_resources.gd) | 組裝場景與 HUD、管理四槽手牌分頁及付款與換石、呈現石盤及資源摘要。 |
+| 圓場輸入 | [arena_controls.gd](../../../src/Godot/arena_controls.gd)、[input_config.gd](../../../src/Godot/Input/input_config.gd)、[settings_panel.gd](../../../src/Godot/Input/settings_panel.gd) | 命名動作、情境路由、改鍵衝突、操作設定及本機保存。 |
+| 場地視角與瞄準 | [arena_field.gd](../../../src/Godot/Field/arena_field.gd)、[field_pointer.gd](../../../src/Godot/Field/field_pointer.gd)、[field_aim.gd](../../../src/Godot/Field/field_aim.gd) | 投影與縮放、點選和平移手勢、觸控目標保存、施法預覽與驗證。 |
+| 介面布局 | [arena_layout.gd](../../../src/Godot/Layout/arena_layout.gd)、[layout_panel.gd](../../../src/Godot/Layout/layout_panel.gd)、[layout_store.gd](../../../src/Godot/Layout/layout_store.gd) | 組裝面板與模組，管理折疊、比例與保存。幾何模組負責浮動位置、停靠排列與場地可用空間，手勢模組處理拖曳、調整尺寸及停靠。 |
 | UI 字型 | [Arena Sans TC](../../../assets/fonts/README.md)、[共用 theme](../../../src/Godot/widgets.gd)、[子集重建工具](../../../tools/subset-ui-font.py)、[缺字 runner](../../../tests/GodotUI/font.gd) | 共用 theme 預載隨附的繁體字型。介面文字變更後重建字型子集，並停用系統字型 fallback 驗證字元覆蓋。 |
 | 經典棋盤 | [battle_engine.gd](../../../src/Classic/battle_engine.gd)、[classic_view.gd](../../../src/Godot/Classic/classic_view.gd) | 雙方／四方即時戰鬥、格位、資源、投射物和棋盤操作。 |
 | 數值資料 | [arena-balance.json](../../../src/arena/data/arena-balance.json)、[metadata](../../../src/arena/data/arena-balance-meta.json) | 圓場共用數值與來源記錄，Godot 匯出須涵蓋執行期 JSON。 |
-| 測試與環境 | [Godot runner](../../../tests/GodotCore/run.gd)、[parity fixtures](../../../tests/parity/fixtures.json)、[PowerShell helper](../../../tools/godot-env.ps1)、[匯出預設](../../../export_presets.cfg) | 核心、對照回歸、本機 headless 排程入口與匯出設定。 |
+| 測試與環境 | [核心 runner](../../../tests/GodotCore/run.gd)、[Godot UI runners](../../../tests/GodotUI/README.md)、[parity fixtures](../../../tests/parity/fixtures.json)、[PowerShell helper](../../../tools/godot-env.ps1)、[匯出預設](../../../export_presets.cfg) | 核心、對照回歸、介面切片與整合測試、本機 headless 排程及匯出設定。 |
 | 舊版對照 | [src/arena](../../../src/arena/README.md)、[src/game](../../../src/game/)、[舊測試](../../../tests/README.md)、[oracle](../../../tools/parity-oracle.mjs) | 保留 TypeScript 模擬、Vite 介面、Vitest／Playwright 與對照資料產生器。 |
 
 ## 真相層與維護鏈

@@ -1,4 +1,4 @@
-extends ScrollContainer
+extends Control
 
 const UI = preload("res://src/Godot/widgets.gd")
 const TEXT = preload("res://src/Godot/arena_text.gd")
@@ -38,11 +38,16 @@ var result_title: Label
 var result_reason: Label
 var change_support: Button
 var status_before_press = ""
+var controls
+var layout_host
+
+func _exit_tree() -> void:
+	if controls:
+		controls.release()
 
 func _ready() -> void:
+	get_viewport().gui_embed_subwindows = true
 	engine = EngineScript.new(FileAccess.get_file_as_string(BALANCE_PATH))
-	follow_focus = true
-	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var page = UI.add(self,VBoxContainer.new(),"Page")
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	workspace = UI.add(page,BoxContainer.new(),"Workspace")
@@ -58,16 +63,10 @@ func _ready() -> void:
 	support_hp.custom_minimum_size.y = 6
 	var field_wrap = UI.add(stage,PanelContainer.new(),"FieldPanel")
 	field = UI.add(field_wrap,Field.new(),"ArenaField")
-	field.targeted.connect(aim_at)
+	field.targeted.connect(inspect_target)
+	field.cast_requested.connect(aim_at)
 	field.card_dropped.connect(drop_card)
-	result_box = UI.add(field_wrap,PanelContainer.new(),"Result")
-	result_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	result_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var result = UI.add(result_box,VBoxContainer.new(),"Summary")
-	result_title = UI.label(result,"Winner")
-	result_reason = UI.label(result,"Reason")
-	UI.button(result,"Retry","重試本場",reset_round.bind(true))
-	UI.button(result,"Next","準備下一場",reset_round.bind(false))
+	preload("res://src/Godot/arena_controls.gd").build_result(self,field_wrap)
 	var commands = UI.add(stage,HFlowContainer.new(),"Controls")
 	toggle = UI.button(commands,"Start","開始混戰",_start_pressed)
 	toggle.button_down.connect(func(): status_before_press = state.status)
@@ -89,6 +88,7 @@ func _ready() -> void:
 	hand = UI.add(hand_layout,Hand.new(),"Hand")
 	hand.feedback.connect(func(message): feedback.text = message)
 	hand.changed.connect(refresh)
+	hand.confirm_requested.connect(func(): field.confirm_saved_target())
 	sidebar = UI.add(workspace,VBoxContainer.new(),"Sidebar")
 	sidebar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	roster = UI.add(sidebar,HFlowContainer.new(),"Roster")
@@ -103,18 +103,22 @@ func _ready() -> void:
 	panels.register(sidebar,"Log","戰報",[logs])
 	resized.connect(_layout)
 	start_round(73021)
+	controls = preload("res://src/Godot/arena_controls.gd").new()
+	controls.setup(self,commands)
+	layout_host = preload("res://src/Godot/Layout/arena_layout.gd").new()
+	add_child(layout_host)
+	layout_host.input_config = controls.config
+	layout_host.install(self)
+	layout_host.editing_changed.connect(controls.on_layout_editing)
+	layout_host.message.connect(func(message): feedback.text = message)
+	controls.settings.ui_scale_requested.connect(layout_host.set_ui_scale)
+	controls.settings.layout_reset_requested.connect(layout_host.reset_layout)
+	layout_host.ui_scale_changed.connect(controls.settings.set_layout_scale)
+	controls.settings.set_layout_scale(layout_host.get_ui_scale())
 	_layout()
 
 func _layout() -> void:
-	if not field:
-		return
-	var narrow = size.x < 790
-	small = narrow
-	panels.set_compact(small)
-	if hand:
-		hand.panels.set_compact(small)
-	workspace.vertical = small
-	field.custom_minimum_size.y = clampf(size.x*0.61,210,360) if small else clampf(size.y*0.48,300,490)
+	small = size.x < 790
 	refresh()
 
 func start_round(seed_value: int, supported: String = "", speed: float = 1.0) -> void:
@@ -124,6 +128,7 @@ func start_round(seed_value: int, supported: String = "", speed: float = 1.0) ->
 	state.speed = speed
 	selected_id = state.supportedId
 	seed_input.text = str(seed_value)
+	field.clear_interaction()
 	hand.bind(engine,state)
 	feedback.text = "選一位鬥士支持，然後開始混戰。"
 	for b in roster.get_children():
@@ -163,7 +168,7 @@ func toggle_battle() -> void:
 	if state.status == "finished":
 		reset_round(false)
 	engine.toggle_arena(state)
-	feedback.text = "戰鬥暫停，仍可出牌。" if state.status == "paused" else "點牌再點目標，或拖牌進場。"
+	feedback.text = "戰鬥暫停，仍可出牌。" if state.status == "paused" else "選牌後瞄準，右鍵確認施放。"
 	refresh()
 
 func set_speed(speed: float) -> void:
@@ -181,56 +186,46 @@ func open_details() -> void:
 	panels.show_section("Roster")
 	panels.show_section("Inspector")
 	refresh()
-	ensure_control_visible(roster)
-	roster.get_node("Fighter_"+selected_id).grab_focus()
+	if layout_host:
+		layout_host.ensure_module("roster")
+		layout_host.ensure_module("inspector")
+	var button = roster.get_node_or_null("Fighter_"+selected_id)
+	if button:
+		button.grab_focus()
 
 func support_selected() -> void:
 	if state.status == "ready":
 		state.supportedId = selected_id
 		feedback.text = "你選擇支持"+TEXT.fighter_name(state,selected_id)+"。"
-		ensure_control_visible(field)
 		toggle.grab_focus()
 		refresh()
 
 func select_fighter(id: String) -> void:
 	selected_id = id
-	if not hand.exchange and hand.card().get("target") == "fighter" and state.status in ["running","paused"]:
-		hand.play({"fighterId":id})
 	refresh()
+
+func inspect_target(target: Dictionary) -> void:
+	select_fighter(str(target.get("fighterId", "")))
 
 func aim_at(target: Dictionary) -> void:
-	var c = hand.card()
-	var id = target.get("fighterId","")
-	if c.is_empty() or hand.exchange or c.target == "self":
-		if id != "":
-			selected_id = id
-	elif c.target == "fighter":
-		if hand.play({"fighterId":id} if id != "" else {}) and id != "":
-			selected_id = id
-	else:
-		hand.play({"x":target.x,"y":target.y})
+	if controls and controls.blocked():
+		return
+	if hand.exchange or state.get("pendingDeliberation"):
+		return
+	hand.play(target)
 	refresh()
 
-func drop_card(id: int,target: Dictionary) -> void:
-	if hand.selected == id and not hand.exchange and not hand.card().is_empty():
-		aim_at(target)
+func drop_card(_id: int, _target: Dictionary) -> void:
+	# Dragging is never an implicit confirmation.
+	pass
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed and get_viewport().gui_is_dragging():
-		get_viewport().gui_cancel_drag()
-		hand.cancel()
-		get_viewport().set_input_as_handled()
+	if controls:
+		controls.capture(event)
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
-			hand.cancel()
-			get_viewport().set_input_as_handled()
-		elif event.keycode >= KEY_1 and event.keycode <= KEY_3 and not seed_input.has_focus():
-			var index = event.keycode - KEY_1
-			if index < state.hand.size():
-				hand.select_card(state.hand[index].id)
-				get_viewport().set_input_as_handled()
+func _unhandled_input(event: InputEvent) -> void:
+	if controls:
+		controls.handle(event)
 
 func _process(delta: float) -> void:
 	if state.is_empty():
@@ -250,7 +245,7 @@ func _process(delta: float) -> void:
 
 func _field_card() -> Dictionary:
 	var c = hand.card()
-	if hand.exchange or state.status == "finished" or c.get("target") == "self" or state.get("pendingDeliberation"):
+	if hand.exchange or state.status == "finished" or state.get("pendingDeliberation"):
 		return {}
 	return c
 
@@ -280,13 +275,15 @@ func refresh() -> void:
 		var r = state.fighters[i]
 		roster.get_child(i).text = ("◆ " if r.id == state.supportedId else "")+r.name+" · "+("出局" if r.hp<=0 else "%s HP"%r.hp)
 	var inspected = TEXT.fighter(state,selected_id)
-	detail.text = TEXT.details(inspected,state,engine)
+	if inspected.is_empty():
+		inspected = {"name":"尚未選取", "hp":0, "maxHp":1, "stamina":0, "maxStamina":1}
+	detail.text = "點選場中鬥士查看詳情。" if selected_id.is_empty() else TEXT.details(inspected,state,engine)
 	fighter_hp.max_value = inspected.maxHp
 	fighter_hp.value = inspected.hp
 	fighter_stamina.max_value = inspected.maxStamina
 	fighter_stamina.value = inspected.stamina
 	support.visible = phase == "ready"
-	support.disabled = selected_id == state.supportedId
+	support.disabled = selected_id.is_empty() or selected_id == state.supportedId
 	recent.text = TEXT.delivery(state,engine)
 	recent.visible = not recent.text.is_empty()
 	logs.text = "戰報\n"+"\n".join(state.logs.slice(0,5))
@@ -294,5 +291,9 @@ func refresh() -> void:
 	result_box.visible = phase == "finished"
 	if result_box.visible:
 		TEXT.result(state,alive,result_title,result_reason)
+	field.configure_cast(hand.selected,hand.stones)
+	if controls:
+		hand.input_blocked = controls.blocked()
+		field.interaction_blocked = controls.blocked() or hand.exchange or state.get("pendingDeliberation") != null
 	field.present(engine,state,selected_id,_field_card())
 	hand.refresh()

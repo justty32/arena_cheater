@@ -28,7 +28,7 @@ static func payment(s: Dictionary) -> String:
 		parts.append("尚需任意色 %d"%s.missingGeneric)
 	if s.excessCount:
 		parts.append("請取消 %d 顆多選的石頭"%s.excessCount)
-	return "已備妥，可點目標或改選石頭" if s.valid else " · ".join(parts)
+	return "已備妥，瞄準後確認或改選石頭" if s.valid else " · ".join(parts)
 
 static func fighter(state: Dictionary,id: String) -> Dictionary:
 	for f in state.fighters:

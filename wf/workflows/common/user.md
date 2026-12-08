@@ -37,6 +37,8 @@ agent 不用重猜的事。always-on 鐵律在 AGENTS.md，這裡是**這位使�
 
 ## Godot GDScript 遷移（本輪最新要求，優先適用）
 
+2026-12-08 後續介面改版目標已擴為「修改介面規格，完成實作與測試並佈署」。本輪可提交、推送並部署此介面改版至既有 GitHub Pages；仍以 `justty32` 身分、提交前追蹤檔與 index blob 不超過 1,000,000 bytes 為前提。盡量不用網路，必要的發布與驗證可使用；所有測試維持 headless，並由 main 串行排程。這是後續目標的授權，不將前次純規劃誤記為已實作。
+
 整個專案移植至純 Godot GDScript，完整保留原有玩法與功能。使用 repo 根目錄所提供的 Godot 4.7.2 Windows x64 執行檔。全程離線，不下載工具，不採用 Mono、.NET 或 C#，所有寫入限於 repo。
 
 測試只用 headless。Godot 與 Node 一律由主 agent 統一串行排程，其他 agent 不得自行執行。Windows 的 headless 執行須加單一工作鎖與逾時，最多使用四顆邏輯 CPU，暫存、日誌及使用者資料導向 `.tools/`。

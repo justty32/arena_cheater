@@ -33,73 +33,32 @@ static func _marker(field, at: Vector2, legal: bool, tint: Color) -> void:
 	field.draw_line(at-axis,at+axis,tint,2,true)
 
 
-static func preview(field, engine, card: Dictionary, hover: bool, local: Vector2, supported_id: String) -> Array:
-	var targets: Array = []
-	var mode: String = card.get("target","")
-	var aim: Vector2 = field.world_point(local)
-	var point: Dictionary = {"x":aim.x,"y":aim.y}
-	if card.is_empty() or engine == null:
-		return targets
-	if mode == "ground":
-		var origin: Vector2 = field.point_of(engine.throw_origin)
-		var seat: Vector2 = field.project(origin)
-		var reach: float = card.get("throwRange",INF)
-		_ring(field,field.center,field.throw_radius,Color.TRANSPARENT,Color("#d5b97d88"))
-		if is_finite(reach):
-			_clipped_ring(field,seat,reach,field.throw_radius,GOLD)
-		Paint.ellipse(field,seat,Vector2(6,4),GOLD,Color.WHITE)
-		var message: String = "投擲席 · %sm" % reach if is_finite(reach) else "投擲席"
-		Paint.caption(field,seat+Vector2(0,16),message,GOLD,11)
-		field.preview_message = "輕點投擲，按住預覽，滑動取消。"
-		if hover:
-			var inside: bool = aim.length() <= field.throw_radius
-			var legal: bool = engine.is_throwable_target(card,point)
-			var tint: Color = GOLD if legal else INVALID
-			field.draw_dashed_line(seat,local,tint,1.5,5,true)
-			_marker(field,local,legal,tint)
-			if legal:
-				var contact: Variant = engine.preview_throw_contact(card,point,field.fighters)
-				field.preview_message = "目前路徑上沒有鬥士。"
-				if contact is Dictionary and not contact.is_empty():
-					targets.append(contact.id)
-					field.preview_message = "可能先撞到 %s%s" % [contact.name,
-						"（你支持的鬥士）" if contact.id == supported_id else ""]
-					var foot: Vector2 = field.project(field.point_of(contact))
-					Paint.ellipse(field,foot,Vector2(25,11)*field.actor_scale(contact),Color.TRANSPARENT,GOLD,2)
-			else:
-				var reason: String = "超出 %sm" % reach if inside else "場界不可投"
-				field.preview_message = reason + "，無法投擲。"
-	elif mode == "trap":
-		field.preview_message = "輕點布置陷阱，按住預覽，滑動取消。"
-		if hover:
-			var legal: bool = engine.is_trap_target(card,point)
-			if legal:
-				_ring(field,local,field.trap_radius,Color("#edd69835"),GOLD)
-				field.preview_message = "可布置%s" % card.name
-			else:
-				field.preview_message = "位置越界，無法布置陷阱。"
-			_marker(field,local,legal,GOLD if legal else INVALID)
-	elif mode == "area":
-		var reach: float = card.areaRadius
-		var description: String = "範圍直徑 %sm" % (reach*2)
-		field.preview_message = description + " · 輕點施放，按住預覽，滑動取消。"
-		if hover:
-			var legal: bool = engine.is_area_spell_target(card,point)
-			var affected: Array = engine.area_spell_targets(field.fighters,card,point)
-			for fighter: Dictionary in affected:
-				targets.append(fighter.id)
-			var tint: Color = Paint.color(card.color,GOLD) if not targets.is_empty() else Color("#d2b9a2")
-			_clipped_ring(field,local,reach,field.radius,tint)
-			_marker(field,local,legal,tint if legal else INVALID)
-			if not legal:
-				field.preview_message = description + " · 圓心越界，無法施放。"
-			elif targets.is_empty():
-				field.preview_message = description + " · 命中 0 位，空圈，沒有存活鬥士。"
-			else:
-				field.preview_message = description + " · 命中 %s 位鬥士" % targets.size()
-				if targets.has(supported_id):
-					field.preview_message += "，包括你支持的鬥士！"
-	return targets
+static func preview(field, engine, card: Dictionary, result: Dictionary, pointer: Vector2) -> void:
+	if result.is_empty():
+		return
+	var tint: Color = result.color
+	var target: Dictionary = result.target
+	var at = pointer
+	if target.has("x"):
+		at = field.project(field.point_of(target))
+	match card.target:
+		"ground":
+			var seat: Vector2 = field.project(field.point_of(engine.throw_origin))
+			_ring(field,field.center,field.throw_radius,Color.TRANSPARENT,tint)
+			if card.has("throwRange"):
+				_clipped_ring(field,seat,card.throwRange,field.throw_radius,tint)
+			field.draw_dashed_line(seat,at,tint,1.5,5,true,true)
+		"trap":
+			_clipped_ring(field,at,field.trap_radius,field.radius,tint)
+		"area":
+			_clipped_ring(field,at,card.areaRadius,field.radius,tint)
+		"fighter":
+			for fighter: Dictionary in field.fighters:
+				if fighter.id == target.get("fighterId"):
+					at = field.body_rect(fighter).get_center()
+					break
+	if not result.ok or card.target != "self":
+		_marker(field,at,result.ok,tint)
 
 
 static func traps(field, entries: Array) -> void:

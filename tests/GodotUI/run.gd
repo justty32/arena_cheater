@@ -2,7 +2,11 @@ extends SceneTree
 ## Run from the project root with --headless --script res://tests/GodotUI/run.gd.
 ## Fixtures set up rare cards and terminal states; all player actions use the live UI.
 
+const Integration = preload("res://tests/GodotUI/integration_controls.gd")
+const CardCases = preload("res://tests/GodotUI/integration_cards.gd")
+
 var host: SubViewport
+var input: Integration
 var game
 var failures: Array[String] = []
 var checks = 0
@@ -45,25 +49,36 @@ func settle() -> void:
 
 func run() -> void:
 	host = SubViewport.new()
-	host.size = Vector2i(1280,800)
+	host.size = Vector2i(1280,720)
+	input = Integration.new(host, check)
+	host.gui_embed_subwindows = true
 	root.add_child(host)
 	game = load("res://scenes/main.tscn").instantiate()
 	host.add_child(game)
 	await settle()
 	var arena = game.view
 	check(game.mode == "arena" and arena.state.status == "ready","arena entry")
-	test_viewport_input(arena)
-	for width in [390,1280]:
-		host.size = Vector2i(width,800)
+	arena.controls.config.reset_defaults()
+	var layout_dir := "user://godot-ui-tests"
+	var directory_error := DirAccess.make_dir_recursive_absolute(layout_dir)
+	check(directory_error == OK, "isolated layout directory is available")
+	arena.layout_host.save_path = layout_dir + "/arena-layout.cfg"
+	arena.layout_host.reset_layout()
+	for size: Vector2i in [Vector2i(390,844), Vector2i(1280,720), Vector2i(1920,1080), Vector2i(2560,1080)]:
+		host.size = size
 		await settle()
-		check(arena.workspace.vertical == (width == 390),"layout axis %d"%width)
-		check(arena.field.size.x > 200 and arena.field.get_global_rect().end.x <= width,"field width %d"%width)
-		check(arena.hand.cards_row.get_global_rect().end.x <= width,"hand width %d"%width)
-		if width == 390:
-			test_disclosures(arena)
+		test_layout_bounds(arena, size)
+	host.size = Vector2i(1280,720)
+	await settle()
+	test_viewport_input(arena)
+	await test_layout_interaction(arena)
+	input.keyboard(arena)
+	await input.settings_capture(arena)
 	arena.seed_input.text = "42"
 	press(arena.find_child("LoadSeed",true,false))
 	check(arena.state.seed == 42,"seed input")
+	press(arena.change_support)
+	await settle()
 	var entry = arena.state.hand.duplicate(true)
 	var first_stones = arena.state.stones.duplicate(true)
 	var fighter_id = arena.state.fighters[1].id
@@ -75,7 +90,9 @@ func run() -> void:
 	check(arena.state.status == "running" and arena.state.supportedId == fighter_id,"start with selected supporter")
 	press(arena.toggle)
 	check(arena.state.status == "paused" and arena.state.speed == 2,"pause and speed")
-	test_cards(arena)
+	var card_cases := CardCases.new(input, press, settle)
+	await card_cases.run(arena)
+	card_cases = null
 	arena.state.status = "finished"
 	arena.state.winnerId = fighter_id
 	arena.refresh()
@@ -90,7 +107,9 @@ func run() -> void:
 	arena.toggle.pressed.emit()
 	check(arena.state.status == "finished" and arena.state.seed == 42,"old start gesture cannot restart after result")
 	press(arena.toggle)
-	check(arena.state.status == "running" and arena.state.seed == 43 and arena.state.supportedId != fighter_id and arena.state.speed == 2,"direct new game starts immediately")
+	check(arena.state.status == "running" and arena.state.seed == 43
+		and arena.state.supportedId != fighter_id and arena.state.speed == 2,
+		"direct new game starts immediately")
 	arena.state.status = "finished"
 	arena.refresh()
 	press(arena.result_box.find_child("Next",true,false))
@@ -127,137 +146,96 @@ func run() -> void:
 	press(game.switch_button)
 	check(game.mode == "arena" and game.view.state.status == "ready","return to arena")
 	test_motion_preference()
+	await settle()
+	input.check = Callable()
+	input.host = null
+	input = null
+	host.queue_free()
+	await process_frame
+	await process_frame
+	game = null
+	host = null
 	print("GodotUI: %d checks, %d failures"%[checks,failures.size()])
 	quit(0 if failures.is_empty() else 1)
 
-func test_cards(arena) -> void:
-	var hand = arena.hand
-	var first: Dictionary = arena.state.hand[0]
-	first.cardId = "lightning"
-	arena.state.stones[0].color = "red"
-	hand.refresh(true)
-	press(hand.cards_row.get_child(0))
-	check(hand.selected == first.id and hand.stones.size() == 1,"card selection and automatic payment")
-	var stone_id = hand.stones[0]
-	press(hand.stones_row.get_node("Stone%d"%stone_id))
-	check(hand.stones.is_empty(),"deselect payment")
-	var victim: Dictionary = arena.state.fighters[2]
-	var hp = victim.hp
-	var count = arena.state.stones.size()
-	press(arena.roster.get_child(2))
-	check(victim.hp == hp and arena.state.stones.size() == count,"invalid payment does not spend")
-	press(hand.actions.get_node("AutoPay"))
-	press(arena.roster.get_child(2))
-	check(victim.hp < hp and first not in arena.state.hand,"paused targeted spell resolves")
-	check(arena.state.stones.size() == count+1,"one spent and two drawn")
-	press(hand.exchange_actions.get_node("Exchange"))
-	press(hand.cards_row.get_child(0))
-	press(hand.stones_row.get_child(0))
-	press(hand.exchange_actions.get_node("ConfirmExchange"))
-	check(not hand.exchange and arena.state.redrawAvailableAt > arena.state.time,"redraw and cooldown")
-	first = arena.state.hand[0]
-	first.cardId = "deliberate"
-	arena.state.stones[0].color = "blue"
-	hand.refresh(true)
-	press(hand.cards_row.get_child(0))
-	press(hand.actions.get_node("SelfPay"))
-	check(arena.state.get("pendingDeliberation") != null and arena.toggle.disabled,"deliberation locks toggle")
-	press(hand.offers.get_node("Choice0"))
-	check(arena.state.get("pendingDeliberation") == null and arena.state.status == "paused","choice keeps previous pause")
-	first = arena.state.hand[0]
-	first.cardId = "intuition"
-	arena.state.stones[0].color = "blue"
-	hand.refresh(true)
-	press(hand.cards_row.get_child(0))
-	press(hand.actions.get_node("SelfPay"))
-	check(hand.upcoming.visible and hand.upcoming.text.contains("下一張"),"intuition reveals next card")
-	first = arena.state.hand[0]
-	first.cardId = "bear-trap"
-	hand.refresh(true)
-	press(hand.cards_row.get_child(0))
-	var pos: Vector2 = arena.field.project(Vector2.ZERO)
-	var touch = InputEventScreenTouch.new()
-	touch.position = pos
-	touch.index = 0
-	touch.pressed = true
-	arena.field._gui_input(touch)
-	var swipe = InputEventScreenDrag.new()
-	swipe.index = 0
-	swipe.position = pos + Vector2(0,32)
-	arena.field._gui_input(swipe)
-	touch.pressed = false
-	arena.field._gui_input(touch)
-	check(arena.state.traps.is_empty() and hand.selected == first.id,"touch scroll cancels cast even when finger returns to start")
-	for down in [true,false]:
-		var mouse = InputEventMouseButton.new()
-		mouse.button_index = MOUSE_BUTTON_LEFT
-		mouse.position = pos
-		mouse.pressed = down
-		arena.field._gui_input(mouse)
-	check(arena.state.traps.size() == 1 and arena.state.traps[0].kind == "bear-trap","field tap places selected trap")
-	first = arena.state.hand[0]
-	first.cardId = "spear"
-	hand.refresh(true)
-	var source: Button = hand.cards_row.get_child(0)
-	var original_stones = arena.state.stones.duplicate(true)
-	source.emit_signal("drag_started",first.id)
-	source.force_drag(first.id,Label.new())
-	check(host.gui_is_dragging(),"native card drag active")
-	var cancel_key = InputEventKey.new()
-	cancel_key.keycode = KEY_ESCAPE
-	cancel_key.pressed = true
-	host.push_input(cancel_key,true)
-	check(not host.gui_is_dragging() and hand.selected == -1,"Escape ends native drag")
-	arena.field._drop_data(pos,first.id)
-	check(arena.state.items.is_empty() and arena.state.stones == original_stones,"release after Escape does not spend")
-	source.emit_signal("drag_started",first.id)
-	check(arena.field._can_drop_data(pos,first.id),"field accepts hand-card drag")
-	arena.field._drop_data(pos,first.id)
-	check(arena.state.items.size() == 1 and arena.recent.text.contains("長矛"),"drop creates paused delivery with feedback")
+func test_layout_bounds(arena, size: Vector2i) -> void:
+	var bounds := Rect2(Vector2.ZERO,Vector2(size))
+	var field_rect: Rect2 = arena.field.get_global_rect()
+	check(field_rect.size.x > 200 and bounds.has_point(field_rect.get_center()),"usable field at %s" % size)
+	check(bounds.has_point(input.center(arena.toggle)),"battle command reachable at %s" % size)
+	var bottom = arena.layout_host.get_node("Panels/bottom")
+	var side = arena.layout_host.get_node("Panels/side")
+	check(bounds.has_point(input.center(bottom.collapse_button))
+		and bounds.has_point(input.center(side.collapse_button)),"dock controls reachable at %s" % size)
 
-func test_disclosures(arena) -> void:
-	for panels in [arena.panels,arena.hand.panels]:
-		for id in panels.sections:
-			var section = panels.sections[id]
-			var body: Control = section.contents[0]
-			check(not body.visible,"initially folded "+id)
-			press(section.toggle)
-			check(body.visible,"open "+id)
-			press(section.toggle)
-			check(not body.visible,"close "+id)
-	press(arena.change_support)
-	check(arena.roster.visible and arena.detail.is_visible_in_tree(),"support action opens roster and details")
+func test_layout_interaction(arena) -> void:
+	var layout = arena.layout_host
+	var bottom = layout.get_node("Panels/bottom")
+	var side = layout.get_node("Panels/side")
+	for dock in [bottom,side]:
+		var old_height: float = dock.size.y
+		input.click(input.center(dock.collapse_button))
+		await settle()
+		check(not dock.scroll.visible and dock.size.y < old_height,"floating dock folds " + str(dock.name))
+		input.click(input.center(dock.collapse_button))
+		await settle()
+		check(dock.scroll.visible and is_equal_approx(dock.size.y,old_height),"floating dock restores size " + str(dock.name))
 
-func click_at(pos: Vector2) -> void:
-	var motion = InputEventMouseMotion.new()
-	motion.position = pos
-	motion.global_position = pos
-	host.push_input(motion,true)
-	for down in [true,false]:
-		var mouse = InputEventMouseButton.new()
-		mouse.position = pos
-		mouse.global_position = pos
-		mouse.button_index = MOUSE_BUTTON_LEFT
-		mouse.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
-		mouse.pressed = down
-		host.push_input(mouse,true)
+	for id in ["roster","inspector","log","effect","payment","exchange"]:
+		var panel = layout.find_child(id, true, false)
+		layout.ensure_module(id)
+		press(panel.collapse_button)
+		check(not panel.scroll.visible,"module folds " + id)
+		press(panel.collapse_button)
+		check(panel.scroll.visible,"module restores content " + id)
+
+	input.click(input.center(side.collapse_button))
+	await settle()
+	check(not arena.roster.is_visible_in_tree() and not arena.detail.is_visible_in_tree(),
+		"folded information dock hides its modules")
+	layout.ensure_module("roster")
+	layout.ensure_module("inspector")
+	await settle()
+	check(arena.roster.is_visible_in_tree() and arena.detail.is_visible_in_tree(),
+		"revealing roster and inspector restores the information dock")
+
+	input.click(input.center(arena.controls.edit_button))
+	await settle()
+	check(layout.is_editing() and bottom.grip.visible,"editing exposes layout resize handles")
+	var original: Vector2 = bottom.position
+	var original_pan: Vector2 = arena.field.pan_offset
+	var start := input.center(bottom.title_handle)
+	var finish := start + Vector2(30,-65)
+	input.move(start)
+	input.button(start,MOUSE_BUTTON_LEFT,true,MOUSE_BUTTON_MASK_LEFT)
+	input.move(finish,MOUSE_BUTTON_MASK_LEFT,finish-start)
+	input.button(finish,MOUSE_BUTTON_LEFT,false)
+	await settle()
+	check(bottom.position.distance_to(original) > 20 and arena.field.pan_offset == original_pan,
+		"title drag moves the floating dock without panning the field")
+	input.click(input.center(arena.controls.edit_button))
+	check(not layout.is_editing() and not bottom.grip.visible,"leaving edit mode locks layout handles")
+	layout.reset_layout()
+	await settle()
+	check(bottom.position.distance_to(original) < 1.0,"layout reset restores the default dock position")
 
 func test_viewport_input(arena) -> void:
 	# Enter once; all four clicks happen within this standalone SubViewport.
 	host.notify_mouse_entered()
 	var button: Button = arena.toggle
-	var button_center = button.get_global_transform_with_canvas() * (button.size * 0.5)
-	click_at(button_center)
+	var button_center := input.center(button)
+	input.click(button_center)
 	check(arena.state.status == "running","viewport hit-test starts battle")
-	click_at(button_center)
+	input.click(button_center)
 	check(arena.state.status == "paused","viewport hit-test pauses battle")
 	var fighter: Dictionary = arena.state.fighters[2]
-	var local: Vector2 = arena.field.body_rect(fighter).get_center()
-	var at: Vector2 = arena.field.get_global_transform_with_canvas() * local
-	click_at(at)
+	fighter.x = -2.0
+	fighter.y = -0.5
+	arena.refresh()
+	input.click(input.fighter_at(arena,fighter))
 	check(arena.selected_id == fighter.id,"viewport hit-test selects projected fighter through field panel")
 	var reset: Button = arena.find_child("Reset",true,false)
-	click_at(reset.get_global_transform_with_canvas() * (reset.size * 0.5))
+	input.click(input.center(reset))
 	check(arena.state.status == "ready","viewport reset returns to setup")
 
 func test_motion_preference() -> void:
@@ -266,7 +244,8 @@ func test_motion_preference() -> void:
 		classic.motion_preference = func(): return reduced
 		host.add_child(classic)
 		var toggle: CheckButton = classic.find_child("ReducedMotion",true,false)
-		check(toggle.button_pressed == reduced and classic._board._motion_reduced == reduced,"system motion preference initializes switch and board")
+		check(toggle.button_pressed == reduced and classic._board._motion_reduced == reduced,
+			"system motion preference initializes switch and board")
 		toggle.button_pressed = not reduced
 		check(classic._board._motion_reduced != reduced,"manual motion setting overrides initial preference")
 		host.remove_child(classic)

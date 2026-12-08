@@ -23,22 +23,20 @@ Godot 4.7.2 是現役驗證入口。所有 Godot 與舊 Node 工作由主 agent 
 
 runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 或行首 `ERROR:` 時判失敗。保留 stdout、stderr 和實跑指令。
 
-### 主線已完成的 headless 驗證
+### 可自訂競技場介面本機驗證
 
 | 範圍 | 結果 | 本機日誌 ID |
 |------|------|------|
-| 根工作樹核心 | 103 案、0 失敗斷言，含舊版 parity。 | `81cdc831262f492889ec08c7305d8f8d` |
-| 根工作樹 UI | 字型修正後 121 項、0 失敗。 | `e295d585050b41a29c9b60c1bb460589` |
-| 乾淨無 Node 副本 | 匯入通過，當時的 UI 117 項通過。 | 匯入 `79f803603fbc4b02afea9825161e94c5`，UI `62afbbdff97e492aa83e7ffe7b1fd9fa` |
-| Windows PCK 匯出與流程 | 匯出成功，圓場與經典模式從開始到結算皆通過。 | 匯出 `0462cdc769af49f1a88a89365499835d`，流程 `022c0b5464f74f929dd0d9ac04992c1a` |
-| PCK 預設入口 smoke | Headless 啟動 120 幀後退出。 | `1d9b01101af74bc2ab731d76683c2a48` |
+| 核心與舊版 parity | 103 案，0 失敗斷言。 | `673d5661f5984cc8ad1b38a930e0c876` |
+| 輸入設定 | 43 項，0 失敗。 | `c9f4c1f2a42d45849856e00353e43097` |
+| 場地視角與瞄準 | 22 項，0 失敗。 | `85110afc0e524d9fadd8a05727b537c1` |
+| 手牌分頁 | 117 項，0 失敗。 | `dc5642c371e54ac69dac5cd4ce4d2096` |
+| UI 整合 | 217 項，0 失敗。 | `ec96d5d0a58e4e0681248ddd60002985` |
+| 布局 | 77 項，0 失敗。 | `a660ab03b8154bfbb510a1db8a051971` |
+| UI 字型 | 掃描 38 份腳本、驗證 500 個不同中文字，0 失敗。隨附字型 173,376 bytes。 | `0b325ecf2d6d4b49b5d931e2ff21ebba` |
+| Windows PCK 匯出 | 匯出成功。 | `7aff4cf57e1c48a781ec08e3047c8ce4` |
+| Windows PCK 流程 | 在隔離目錄 `.tools/packed-ui-final` 執行[外部 runner](../../tests/GodotUI/packed.gd)，圓場與經典兩種模式均通過。 | `7c40c85b52e7441392a68d893c460c9d` |
 
-本輪 Windows PCK 重測使用 `.tools/export/ArenaCheater-recheck.pck`，隔離目錄 `.tools/packed-recheck-e044c92850474b9babb96cebf80bb884` 在測試前為空。流程測試以絕對路徑指定 PCK 及 [外部 runner](../../tests/GodotUI/packed.gd)。預設入口 smoke 只用 `--main-pack` 與 `--quit-after 120`，未帶 `--script`。本輪五個命令退出碼皆為 0，stderr 皆為空，stdout 與引擎日誌均未見 `SCRIPT ERROR` 或行首 `ERROR:`。
+本機日誌位於 `.tools/godot-runs/<日誌 ID>/`。介面 runner 與各自範圍見 [Godot UI 驗證範圍](../../tests/GodotUI/README.md)。
 
-本機 headless 移植驗證已完成。[覆蓋對照](../../tests/GodotCore/coverage.md) 收錄 181 個舊測試宣告，其中 170 個為 `ported`、11 個為 `replaced`，`partial` 與 `gap` 皆為 0。主線已核對全部映射函式均出現在最終通過日誌。
-
-隨附字型 `arena-sans-tc.ttf` 為 160,504 bytes。停用系統字型 fallback 的 [headless runner](../../tests/GodotUI/font.gd) 掃描 27 份 GDScript、驗證 461 個不同中文字，0 失敗。本機日誌 ID 為 `a796e783705b40fe9e3f7544eefe243a`。
-
-Linux CI 的核心 103 案、UI 121 項和 461 個中文字檢查均為 0 失敗，Web 匯出成功並部署字型修正版 `bc4e980`。 [Actions run 47963012654](https://github.com/justty32/arena_cheater/actions/runs/47963012654)
-
-Pages 載入驗證使用 Windows 原生 Chrome headless。收到 Godot Engine 啟動訊息、canvas 可見且狀態遮罩隱藏或移除後，再截圖核對主遊戲及中文。最終退出碼為 0，JS、WASM、PCK 皆為 HTTP 200，失敗清單為空，主線確認中文可讀。結果在 `.tools/pages-cdp/result.json`，截圖在 `.tools/pages-cdp/live.png`。WSL 網路錯誤原始紀錄保留於 `.tools/pages-smoke-wsl-retry.json`。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。
+本輪 CI 與 Web 正式站驗證待主控更新，尚未部署。
