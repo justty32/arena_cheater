@@ -11,8 +11,6 @@
 
 ## 最新進度
 
-- [game] 可自訂競技場 UI 開發中：輸入設定、Field 與 Layout 分工實作，主線整合手牌並串行 headless 驗證後部署 → 依 [計畫](org/design/assets/plans/customizable-arena-ui.md) 推進輸入、視角、施法預覽與模組布局。
-
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與鎖屬舊環境，適用性待確認，入口見 [AOS](aos/README.md)。
 
