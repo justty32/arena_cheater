@@ -1,0 +1,119 @@
+{
+"contract": "wf-table/1",
+"source": "細化線設計",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"phase",
+"command",
+"expect",
+"meaning"
+],
+"rows": [
+{
+"id": "S4a-01",
+"phase": "S4a",
+"command": "test -e src/Godot && echo LEFT",
+"expect": "無輸出",
+"meaning": "src/Godot 已刪"
+},
+{
+"id": "S4a-02",
+"phase": "S4a",
+"command": "ls src/ui/arena/arena_controls.gd src/ui/arena/arena_text.gd src/ui/arena/arena_view.gd src/ui/arena/card_art.gd src/ui/arena/compact_panels.gd src/ui/arena/field/arena_field.gd src/ui/arena/field/field_aim.gd src/ui/arena/field/field_effects.gd src/ui/arena/field/field_equipment.gd src/ui/arena/field/field_labels.gd src/ui/arena/field/field_paint.gd src/ui/arena/field/field_pointer.gd src/ui/arena/field/field_puppet.gd src/ui/arena/field/field_wizards.gd src/ui/arena/hand/arena_hand.gd src/ui/arena/hand/card_button.gd src/ui/arena/hand/hand_cards.gd src/ui/arena/hand/hand_resources.gd src/ui/arena/layout/arena_layout.gd src/ui/arena/layout/layout_geometry.gd src/ui/arena/layout/layout_gesture.gd src/ui/arena/layout/layout_panel.gd src/ui/arena/layout/layout_store.gd src/ui/arena/pregame/arena_match_setup.gd src/ui/arena/pregame/opponent_panel.gd src/ui/arena/pregame/pregame_panel.gd src/ui/classic/classic_board.gd src/ui/classic/classic_display.gd src/ui/classic/classic_effects.gd src/ui/classic/classic_view.gd src/ui/input/input_config.gd src/ui/input/settings_panel.gd src/ui/main.gd src/ui/shared/widgets.gd 2>&1 | grep -c 'No such'",
+"expect": "0",
+"meaning": "34 個新檔都在"
+},
+{
+"id": "S4a-03",
+"phase": "S4a",
+"command": "py -B -c \"import subprocess,json;r=json.load(open('wf/org/design/assets/plans/godot-architecture-v2/s4-moves.json',encoding='utf-8'))['rows'];g=lambda p:subprocess.run(['git','show','HEAD:'+p],capture_output=True,text=True,encoding='utf-8').stdout;f=lambda t:[l for l in t.splitlines() if 'res://src/' not in l];print([x['new'] for x in r if f(g(x['old']))!=f(open(x['new'],encoding='utf-8').read()) or g(x['old']+'.uid')!=open(x['new']+'.uid',encoding='utf-8').read()])\"",
+"expect": "[]",
+"meaning": "除了含 res://src/ 的行，內容與 HEAD 相同；.gd.uid 原樣搬過來"
+},
+{
+"id": "S4a-04",
+"phase": "S4a",
+"command": "grep -rn 'src/Godot' src tests tools scenes export_presets.cfg project.godot .github",
+"expect": "0 行",
+"meaning": "沒有舊路徑"
+},
+{
+"id": "S4a-05",
+"phase": "S4a",
+"command": "find src/ui -type d | grep '[A-Z]'",
+"expect": "0 行",
+"meaning": "資料夾全小寫"
+},
+{
+"id": "S4b-01",
+"phase": "S4b",
+"command": "ls src/ui/arena/arena_session.gd src/ui/arena/arena_hud.gd 2>&1 | grep -c 'No such'",
+"expect": "0",
+"meaning": "兩個新檔都在"
+},
+{
+"id": "S4b-02",
+"phase": "S4b",
+"command": "py -B -c \"import re;s=open('src/ui/arena/arena_view.gd',encoding='utf-8').read();n='field hand support_name detail feedback recent roster support_hp logs opponent_panel toggle speed_box clock_label layout_host result_box result_title result_reason controls pregame seed_input state engine selected_id round_number pregame_open refresh toggle_battle set_speed reset_round install_round begin_round start_round select_fighter pause_on_focus_loss layout_parts'.split();print([x for x in n if not re.search(r'^(var|func) '+x+r'\\b',s,re.M)])\"",
+"expect": "[]",
+"meaning": "view 被外部存取的成員名全在，另有 layout_parts"
+},
+{
+"id": "S4b-03",
+"phase": "S4b",
+"command": "grep -rn 'view.get(\"\\|hand.get(\"\\|_view.call(\"\\|get_node_or_null(\"Page\")' src/ui",
+"expect": "0 行",
+"meaning": "去反射"
+},
+{
+"id": "S4b-04",
+"phase": "S4b",
+"command": "grep -rnE '(state|solo)\\.(speed|supportedId) *=[^=]|resumeOnChoice *=[^=]' src/ui",
+"expect": "0 行",
+"meaning": "介面不再寫 state 欄位"
+},
+{
+"id": "S4b-05",
+"phase": "S4b",
+"command": "grep -cE '^func (set_speed|set_supported)\\b' src/sim/arena/engine.gd src/sim/classic/engine.gd",
+"expect": "arena 2、classic 1",
+"meaning": "門面 setter"
+},
+{
+"id": "S4b-06",
+"phase": "S4b",
+"command": "grep -rnE 'card_dropped|drop_card|open_details|set_compact|INVALID|var small' src/ui",
+"expect": "0 行",
+"meaning": "死碼已刪"
+},
+{
+"id": "S4b-07",
+"phase": "S4b",
+"command": "grep -rln 'arena_view.gd' src/ui | grep -v 'src/ui/main.gd'",
+"expect": "0 行",
+"meaning": "沒有檔案 preload view，無環"
+},
+{
+"id": "S4b-08",
+"phase": "S4b",
+"command": "grep -rn 'res://src/sim' src/ui | grep -v 'src/sim/arena/engine.gd\\|src/sim/classic/engine.gd'",
+"expect": "0 行",
+"meaning": "src/ui 只依賴兩個 engine 門面"
+},
+{
+"id": "S4b-09",
+"phase": "S4b",
+"command": "wc -l src/ui/*.gd src/ui/*/*.gd src/ui/*/*/*.gd",
+"expect": "total 以外每行 ≤ 300",
+"meaning": "單檔行數"
+},
+{
+"id": "S4b-10",
+"phase": "S4b",
+"command": "py -B -c \"import subprocess,glob,re;o=''.join(subprocess.run(['git','show','HEAD:'+p],capture_output=True).stdout.decode() for p in subprocess.run(['git','ls-tree','-r','--name-only','HEAD','src/ui'],capture_output=True,text=True).stdout.split() if p.endswith('.gd'));n=''.join(open(p,encoding='utf-8').read() for p in glob.glob('src/ui/**/*.gd',recursive=True));c=lambda t:set(re.findall('[\\u4e00-\\u9fff]',t));print(c(n)-c(o))\"",
+"expect": "set()",
+"meaning": "沒有新增舊碼沒有的中文字（font.gd）"
+}
+]
+}

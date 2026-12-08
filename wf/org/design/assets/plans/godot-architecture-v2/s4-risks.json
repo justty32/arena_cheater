@@ -1,0 +1,91 @@
+{
+"contract": "wf-table/1",
+"source": "細化線設計",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"severity",
+"risk",
+"fails_at",
+"guard"
+],
+"rows": [
+{
+"id": "R4-01",
+"severity": "高",
+"risk": "session、hud 經未標型別的 view 存取成員，打錯名字解析期不報",
+"fails_at": "執行期",
+"guard": "函式體逐行搬，self 成員前綴 view.；UI 223 檢查涵蓋 refresh 與回合流程"
+},
+{
+"id": "R4-02",
+"severity": "高",
+"risk": "layout_parts 的節點次序與原 _fill 次序不同，面板內子節點順序改變",
+"fails_at": "執行期，layout 測試才看得到",
+"guard": "次序照 arena_layout.gd:73-82 逐項對；done-check 只能查名字，需主控跑 layout runner"
+},
+{
+"id": "R4-03",
+"severity": "高",
+"risk": "倍速表改用 SimBase.SPEEDS：1、2、3 變 1.0、2.0、3.0，按鈕名與文字跟著變",
+"fails_at": "執行期，沒有測試斷言",
+"guard": "S4 不共用，arena_view.gd:81 保留字面值"
+},
+{
+"id": "R4-04",
+"severity": "中",
+"risk": "屬性轉發的 session 尚未建立就被讀",
+"fails_at": "執行期",
+"guard": "session 用欄位初始化 var session = Session.new()，宣告在四個轉發屬性之前"
+},
+{
+"id": "R4-05",
+"severity": "中",
+"risk": "按鈕或 signal 改連 session 後，連線次序改變影響同一 signal 的多個處理器",
+"fails_at": "執行期",
+"guard": "只改連線目標，不改 connect 的先後"
+},
+{
+"id": "R4-06",
+"severity": "中",
+"risk": "set_speed 加型別 float 會把測試寫入的 int 轉成 float",
+"fails_at": "執行期，靜默",
+"guard": "arena 的 set_speed 參數標 Variant，不轉型、不驗證"
+},
+{
+"id": "R4-07",
+"severity": "中",
+"risk": "搬檔時 .gd.uid 沒有跟著搬或被重生，uid 改變",
+"fails_at": "主控匯入時",
+"guard": "done-check 比對 uid 內容與 HEAD 相同"
+},
+{
+"id": "R4-08",
+"severity": "中",
+"risk": "export include_filter 漏掉新資料夾",
+"fails_at": "PCK 驗證",
+"guard": "src/ui/*.gd 的 * 會比對子資料夾；S4a 後主控跑 PCK"
+},
+{
+"id": "R4-09",
+"severity": "低",
+"risk": "settings_panel 的三個 builder 搬到 widgets 後名稱撞到既有函式",
+"fails_at": "解析期",
+"guard": "新名 scroll_tab、caption_row、spin_box，widgets 現有 add、button、label、box、theme、meter"
+},
+{
+"id": "R4-10",
+"severity": "低",
+"risk": "arena_hand 加 layout_parts 後為 298 行，接近上限",
+"fails_at": "done-check",
+"guard": "寫法固定為 5 行；超過就改由 view 直接讀 hand 成員"
+},
+{
+"id": "R4-11",
+"severity": "低",
+"risk": "font runner 的腳本數因新增 session、hud 而由 47 變 49",
+"fails_at": "驗收比對",
+"guard": "基準已註明 font 腳本數可變，相異中文字數仍要 516"
+}
+]
+}

@@ -1,0 +1,31 @@
+{
+ "contract": "wf-table/1",
+ "source": "task-s1.md",
+ "extracted": "2026-12-08",
+ "columns": ["id", "order", "action", "old", "new", "files", "bytes", "class", "note"],
+ "rows": [
+  {"id": "M01", "order": "1", "action": "git mv", "old": "src/arena/data/arena-balance.json", "new": "data/arena-balance.json", "files": "1", "bytes": "15463", "class": "現役資料", "note": "先建 data/；必須排在 M03 之前"},
+  {"id": "M02", "order": "2", "action": "git mv", "old": "src/arena/data/arena-balance-meta.json", "new": "data/arena-balance-meta.json", "files": "1", "bytes": "86805", "class": "現役資料（只有測試讀）", "note": "搬完 src/arena/data 應為空目錄"},
+  {"id": "M03", "order": "3", "action": "git mv", "old": "src/arena", "new": "legacy/web/src/arena", "files": "47", "bytes": "252310", "class": "舊網頁", "note": "含 README.md 與 3 個 css；先建 legacy/web/src"},
+  {"id": "M04", "order": "4", "action": "git mv", "old": "src/game", "new": "legacy/web/src/game", "files": "6", "bytes": "14994", "class": "舊網頁", "note": ""},
+  {"id": "M05", "order": "5", "action": "git mv", "old": "src/ui", "new": "legacy/web/src/ui", "files": "21", "bytes": "59397", "class": "舊網頁", "note": "含 8 個 css、3 個 README"},
+  {"id": "M06", "order": "6", "action": "git mv", "old": "src/main.ts", "new": "legacy/web/src/main.ts", "files": "1", "bytes": "295", "class": "舊網頁", "note": "index.html 的入口"},
+  {"id": "M07", "order": "7", "action": "git mv", "old": "src/classic.ts", "new": "legacy/web/src/classic.ts", "files": "1", "bytes": "2874", "class": "舊網頁", "note": ""},
+  {"id": "M08", "order": "8", "action": "git mv", "old": "tests/simulation", "new": "legacy/web/tests/simulation", "files": "34", "bytes": "170221", "class": "舊網頁", "note": "先建 legacy/web/tests"},
+  {"id": "M09", "order": "9", "action": "git mv", "old": "tests/e2e", "new": "legacy/web/tests/e2e", "files": "13", "bytes": "79277", "class": "舊網頁", "note": ""},
+  {"id": "M10", "order": "10", "action": "git mv", "old": "index.html", "new": "legacy/web/index.html", "files": "1", "bytes": "507", "class": "舊網頁", "note": "Vite 入口；Pages 匯出的 index.html 是 Godot 產物，無關"},
+  {"id": "M11", "order": "11", "action": "git mv", "old": "package.json", "new": "legacy/web/package.json", "files": "1", "bytes": "464", "class": "舊網頁", "note": ""},
+  {"id": "M12", "order": "12", "action": "git mv", "old": "package-lock.json", "new": "legacy/web/package-lock.json", "files": "1", "bytes": "49128", "class": "舊網頁", "note": ""},
+  {"id": "M13", "order": "13", "action": "git mv", "old": "playwright.config.ts", "new": "legacy/web/playwright.config.ts", "files": "1", "bytes": "820", "class": "舊網頁", "note": ""},
+  {"id": "M14", "order": "14", "action": "git mv", "old": "tsconfig.json", "new": "legacy/web/tsconfig.json", "files": "1", "bytes": "433", "class": "舊網頁", "note": ""},
+  {"id": "M15", "order": "15", "action": "git mv", "old": "vite.config.ts", "new": "legacy/web/vite.config.ts", "files": "1", "bytes": "140", "class": "舊網頁", "note": "兼 vitest 設定；沒有獨立 vitest.config"},
+  {"id": "M16", "order": "16", "action": "新增", "old": "", "new": "legacy/.gdignore", "files": "1", "bytes": "1", "class": "新檔", "note": "內容只有一個 LF，與 wf/.gdignore 相同；未追蹤，主控提交時 git add"},
+  {"id": "K01", "order": "", "action": "留", "old": "src/Core、src/Classic、src/Godot", "new": "", "files": "96", "bytes": "294961", "class": "現役 Godot", "note": "含 .gd.uid 與兩份 README；S2–S4 才動"},
+  {"id": "K02", "order": "", "action": "留", "old": "tests/GodotCore、tests/GodotUI、tests/parity、tests/README.md", "new": "", "files": "78", "bytes": "1298550", "class": "現役 Godot", "note": "parity/fixtures.json 由 tools/parity-oracle.mjs 產生"},
+  {"id": "K03", "order": "", "action": "留", "old": "tools", "new": "", "files": "6", "bytes": "29368", "class": "共用", "note": "parity-oracle.mjs 是 Node 工具，但讀 legacy 寫 tests/parity，留在 tools"},
+  {"id": "K04", "order": "", "action": "留", "old": "scenes、assets、addons、project.godot、export_presets.cfg", "new": "", "files": "107", "bytes": "1123719", "class": "現役 Godot", "note": "repo 根沒有 icon、public/"},
+  {"id": "K05", "order": "", "action": "留", "old": "docs、README.md、PROJECT.md、AGENTS.md、CLAUDE.md", "new": "", "files": "13", "bytes": "480525", "class": "共用文件", "note": "連結修正見 s1-edits.json"},
+  {"id": "K06", "order": "", "action": "留", "old": ".github、.codex、.agents、.gitignore、.gitattributes", "new": "", "files": "42", "bytes": "260246", "class": "共用設定", "note": "皆無舊網頁路徑；.gitignore 的 node_modules/ 等未錨定，legacy/web 下照樣忽略"},
+  {"id": "K07", "order": "", "action": "留", "old": "wf", "new": "", "files": "507", "bytes": "11425418", "class": "工作流", "note": "含 wf/.gdignore"}
+ ]
+}

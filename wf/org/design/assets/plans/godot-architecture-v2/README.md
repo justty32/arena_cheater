@@ -1,8 +1,8 @@
-# Godot 架構 v2：S2／S3 函式級細化
+# Godot 架構 v2：S2–S4 細化
 
 [資產庫](../../README.md)｜規格 [godot-architecture-v2](../../specs/godot-architecture-v2.md)、[佈局與分期](../../specs/godot-architecture-v2-layout.md)
 
-**狀態：細化完成；11 處規格修改已寫回兩份規格，等使用者定案。** 2026-12-08 由細化線產出，範圍只有 S2（圓場核心）與 S3（經典）。全部依 HEAD `3b5aac8` 的原始碼推導，未執行 Godot。規格若改動，或 S1 動到 `src/Core`，要先重跑 `scripts/`，再交給 codex。
+**狀態：架構 v2 已於 2026-12-08 定案；S2、S3 細化完成並寫回規格，S4 細化完成，見 [s4-notes](s4-notes.md)。** 2026-12-08 由細化線產出。以下結論與對帳只談 S2（圓場核心）與 S3（經典）；S1 由另一條細化線負責。全部依 HEAD `3b5aac8` 的原始碼推導，未執行 Godot。規格若改動，或 S1 動到 `src/Core`，要先重跑 `scripts/`，再交給 codex。
 
 ## 結論
 
@@ -46,8 +46,14 @@
 | [risks-spec.md](risks-spec.md)、[risks.json](risks.json)、[spec-changes.json](spec-changes.json) | 風險 13 列、規格修改建議 11 列 |
 | [baseline.md](baseline.md) | S0 測試基準：各 runner 的案例數與檢查數 |
 | [task-s2.md](task-s2.md)、[task-s3.md](task-s3.md) | codex 任務書，冷啟動可照做 |
+| [codex-sandbox.md](codex-sandbox.md) | codex 沙箱條款，S2、S3、S4b 共用 |
+| [s4-notes.md](s4-notes.md)、[s4-view.md](s4-view.md) | S4 結論；拆 view、屬性轉發驗證、去反射 |
+| [task-s4a.md](task-s4a.md)、[task-s4b.md](task-s4b.md) | S4a 純搬檔由 Claude 執行；S4b 改寫派 codex |
+| [s4-moves.json](s4-moves.json)、[s4-edits.json](s4-edits.json)、[s4-view-members.json](s4-view-members.json) | 34 檔去向；S4a 55 行路徑與 S4b 28 處改寫；view 成員對策 |
+| [s4-done-checks.json](s4-done-checks.json)、[s4-risks.json](s4-risks.json) | S4a 5 列、S4b 10 列完成條件；風險 11 列 |
+| `task-s1.md`、`s1-notes*.md`、`s1-moves.json`、`s1-edits.json`、`s1-done-checks.json`、`s1-check.py` | S1 細化線產出（本線不建立、不修改） |
 | [done-checks.json](done-checks.json)、[edits.json](edits.json) | 任務書的完成條件（S2 11 列、S3 8 列）與改動位置（S2 16 列、S3 8 列） |
-| `scripts/` | 產生上述 json 的腳本，在 repo 根目錄用 `py -B` 跑，讀的是 HEAD |
+| `scripts/` | 產生上述 json 的腳本，在 repo 根目錄用 `py -B` 跑，讀的是 HEAD；S4 用 `gen_s4.py`（會載入 `gen_s4b.py`） |
 
 ## 函式表欄位
 
@@ -70,3 +76,4 @@ classic-functions.json 的欄位相同，另以 `static` 欄標出是否改成 s
 1. [spec-changes.json](spec-changes.json) 的 11 條已全數採納，2026-12-08 寫回兩份規格。
 2. S1 提交後重跑 `scripts/gen.py`、`gen2.py`、`gen3.py`、`gen4.py`，確認列數與「無環」結論不變，並依 S1 的實際變動校正 edits.json 的行號。
 3. 再派 [task-s2](task-s2.md)。S2 驗證、提交後，派 [task-s3](task-s3.md)。
+4. S3 提交後重跑 `scripts/gen_s4.py`，校正 s4-edits.json 的行號，再執行 [task-s4a](task-s4a.md)；S4a 提交後派 [task-s4b](task-s4b.md)。

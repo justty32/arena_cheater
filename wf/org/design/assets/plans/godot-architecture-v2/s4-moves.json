@@ -1,0 +1,252 @@
+{
+"contract": "wf-table/1",
+"source": "src/Godot @ HEAD；佈局檔的 src/ui 目錄樹",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"old",
+"new",
+"lines",
+"note"
+],
+"rows": [
+{
+"id": "M01",
+"old": "src/Godot/Classic/classic_board.gd",
+"new": "src/ui/classic/classic_board.gd",
+"lines": "161",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M02",
+"old": "src/Godot/Classic/classic_display.gd",
+"new": "src/ui/classic/classic_display.gd",
+"lines": "115",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M03",
+"old": "src/Godot/Classic/classic_effects.gd",
+"new": "src/ui/classic/classic_effects.gd",
+"lines": "117",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M04",
+"old": "src/Godot/Classic/classic_view.gd",
+"new": "src/ui/classic/classic_view.gd",
+"lines": "299",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M05",
+"old": "src/Godot/Field/arena_field.gd",
+"new": "src/ui/arena/field/arena_field.gd",
+"lines": "299",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M06",
+"old": "src/Godot/Field/field_aim.gd",
+"new": "src/ui/arena/field/field_aim.gd",
+"lines": "91",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M07",
+"old": "src/Godot/Field/field_effects.gd",
+"new": "src/ui/arena/field/field_effects.gd",
+"lines": "174",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M08",
+"old": "src/Godot/Field/field_equipment.gd",
+"new": "src/ui/arena/field/field_equipment.gd",
+"lines": "62",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M09",
+"old": "src/Godot/Field/field_labels.gd",
+"new": "src/ui/arena/field/field_labels.gd",
+"lines": "108",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M10",
+"old": "src/Godot/Field/field_paint.gd",
+"new": "src/ui/arena/field/field_paint.gd",
+"lines": "191",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M11",
+"old": "src/Godot/Field/field_pointer.gd",
+"new": "src/ui/arena/field/field_pointer.gd",
+"lines": "84",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M12",
+"old": "src/Godot/Field/field_puppet.gd",
+"new": "src/ui/arena/field/field_puppet.gd",
+"lines": "152",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M13",
+"old": "src/Godot/Field/field_wizards.gd",
+"new": "src/ui/arena/field/field_wizards.gd",
+"lines": "175",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M14",
+"old": "src/Godot/Input/input_config.gd",
+"new": "src/ui/input/input_config.gd",
+"lines": "248",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M15",
+"old": "src/Godot/Input/settings_panel.gd",
+"new": "src/ui/input/settings_panel.gd",
+"lines": "308",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M16",
+"old": "src/Godot/Layout/arena_layout.gd",
+"new": "src/ui/arena/layout/arena_layout.gd",
+"lines": "279",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M17",
+"old": "src/Godot/Layout/layout_geometry.gd",
+"new": "src/ui/arena/layout/layout_geometry.gd",
+"lines": "146",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M18",
+"old": "src/Godot/Layout/layout_gesture.gd",
+"new": "src/ui/arena/layout/layout_gesture.gd",
+"lines": "143",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M19",
+"old": "src/Godot/Layout/layout_panel.gd",
+"new": "src/ui/arena/layout/layout_panel.gd",
+"lines": "103",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M20",
+"old": "src/Godot/Layout/layout_store.gd",
+"new": "src/ui/arena/layout/layout_store.gd",
+"lines": "109",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M21",
+"old": "src/Godot/Pregame/arena_match_setup.gd",
+"new": "src/ui/arena/pregame/arena_match_setup.gd",
+"lines": "99",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M22",
+"old": "src/Godot/Pregame/opponent_panel.gd",
+"new": "src/ui/arena/pregame/opponent_panel.gd",
+"lines": "35",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M23",
+"old": "src/Godot/Pregame/pregame_panel.gd",
+"new": "src/ui/arena/pregame/pregame_panel.gd",
+"lines": "167",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M24",
+"old": "src/Godot/arena_controls.gd",
+"new": "src/ui/arena/arena_controls.gd",
+"lines": "131",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M25",
+"old": "src/Godot/arena_hand.gd",
+"new": "src/ui/arena/hand/arena_hand.gd",
+"lines": "293",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M26",
+"old": "src/Godot/arena_text.gd",
+"new": "src/ui/arena/arena_text.gd",
+"lines": "98",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M27",
+"old": "src/Godot/arena_view.gd",
+"new": "src/ui/arena/arena_view.gd",
+"lines": "328",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M28",
+"old": "src/Godot/card_art.gd",
+"new": "src/ui/arena/card_art.gd",
+"lines": "32",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M29",
+"old": "src/Godot/card_button.gd",
+"new": "src/ui/arena/hand/card_button.gd",
+"lines": "33",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M30",
+"old": "src/Godot/compact_panels.gd",
+"new": "src/ui/arena/compact_panels.gd",
+"lines": "41",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M31",
+"old": "src/Godot/hand_cards.gd",
+"new": "src/ui/arena/hand/hand_cards.gd",
+"lines": "60",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M32",
+"old": "src/Godot/hand_resources.gd",
+"new": "src/ui/arena/hand/hand_resources.gd",
+"lines": "33",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M33",
+"old": "src/Godot/main.gd",
+"new": "src/ui/main.gd",
+"lines": "64",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+},
+{
+"id": "M34",
+"old": "src/Godot/widgets.gd",
+"new": "src/ui/shared/widgets.gd",
+"lines": "56",
+"note": "連同 .gd.uid 一起搬，uid 內容不變"
+}
+]
+}

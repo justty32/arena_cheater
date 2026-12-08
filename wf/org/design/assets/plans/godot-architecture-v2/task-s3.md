@@ -6,11 +6,11 @@
 
 > 把 `src/Classic/battle_engine.gd` 拆成 `src/sim/classic/` 的 engine、units、brain、combat、grid 五檔，經典的步長、LCG、倍速表改用 `src/sim/common/sim_base.gd`，並刪除 `src/Classic`。行為、state 鍵、亂數次序、事件文案都不變。下方「完成條件」的每一條指令都得到指定輸出才算完成；中途停下就是未完成。
 
-設定方式：提示詞以 `/goal` 開頭，後接上面引文；不可用 `--ephemeral`，goal 需要持久 thread（主控實測 codex-cli 0.174.0）。
+設定方式與沙箱限制見 [codex-sandbox.md](codex-sandbox.md)：提示詞以 `/goal` 開頭，不可用 `--ephemeral`。
 
 ## 完成條件（全部要成立）
 
-[done-checks.json](done-checks.json) 裡 `phase=S3` 的 8 列，每列的 `command` 在 repo 根目錄用 Git Bash 執行，輸出都要符合 `expect`。查法：`py -B wf/tools/tabledb.py wf/org/design/assets/plans/godot-architecture-v2/done-checks.json find phase=S3`。
+[done-checks.json](done-checks.json) 裡 `phase=S3` 的 8 列，每列的 `command` 在 repo 根目錄執行（bash 語法，執行方式見 [codex-sandbox.md](codex-sandbox.md)），輸出都要符合 `expect`。查法：`py -B wf/tools/tabledb.py wf/org/design/assets/plans/godot-architecture-v2/done-checks.json find phase=S3`。
 
 這 8 列檢查的是：
 
@@ -30,8 +30,7 @@
 - **測試。** 不新增、不改邏輯，只改下面列出的路徑。
 - **全程不執行 Godot、Node、npm。** 解析檢查就是主控收件後的第一次 headless 匯入。
 - **不改行為。** state 鍵、`rng` 的抽取次序、事件文案、運算式、陳述式次序都不變。`sort_custom` 的 lambda 原樣保留。
-- **不碰 git 與外部。** 不 commit、不 push、不 stage，不用 `git mv`。不連網，不碰 repo 以外的東西。
-- **暫存位置。** 暫存放 `.tools/codex-s3/`。
+- **沙箱。** 照 [codex-sandbox.md](codex-sandbox.md)：`.git` 唯讀，檔案一律用 `apply_patch`，新檔不手寫 `.uid`。不連網。
 
 ## 步驟
 
@@ -62,7 +61,7 @@
 
 行號以 HEAD 為準；S1、S2 若已移動行號，用 grep 找。CI 不必改。
 
-**4. sol 刪舊。** 確認第 2、3 步做完後，刪除整個 `src/Classic`，包括 `battle_engine.gd`、`battle_engine.gd.uid` 與 README。
+**4. sol 刪舊。** 確認第 2、3 步做完後，用 `apply_patch` 刪除整個 `src/Classic`，包括 `battle_engine.gd`、`battle_engine.gd.uid` 與 README。
 
 ## 回報
 
@@ -73,4 +72,4 @@
 - 五檔各自的行數。
 - 與本計畫不同的地方，逐條附理由。
 
-主控收件後依序：headless 匯入、CI 的 10 支 runner（parity 含經典 4 案）、PCK 驗證（案例數與檢查數要等於[基準](baseline.md)），並把匯入產生的 `.uid` 一起提交。
+主控收件後依序：headless 匯入、CI 的 10 支 runner（parity 含經典 4 案）、PCK 驗證（案例數與檢查數要等於[基準](baseline.md)），並把匯入為新 `.gd` 產生的 `.gd.uid` 一起暫存、提交。

@@ -27,6 +27,16 @@ helper 使用 repo 內的快取、日誌與單一工作鎖。驗收範圍與實�
 
 [export_presets.cfg](../../export_presets.cfg) 包含 Windows Desktop 與 Web。Web 預設停用執行緒，避免依賴跨來源隔離標頭。本機未安裝 Web templates，Web 匯出使用 CI 安裝的版本相符模板。 [部署與驗證紀錄](testing.md#判定與狀態)
 
+## Codex CLI
+
+主控從 PowerShell 派 codex（codex-cli 0.174.0）：提示詞以 `/goal` 開頭，不加 `--ephemeral`；加 `-c 'approval_policy="never"'`；沙箱保持開啟。Store 版 `pwsh` 在沙箱內開不了，所以只在該行程的 `PATH` 拿掉含 `WindowsApps` 的項目，codex 會改用 Windows PowerShell 5.1，不改系統或使用者設定。沙箱內指令加 `-NoProfile`；編輯一律用 `apply_patch`，不用 `Set-Content`、`Out-File` 或重導向（會破壞 UTF-8 與 LF）。`.git` 唯讀，不能 `git add`、`git mv`，`Remove-Item -Force` 也被拒；git 寫入由主控做。codex 不執行 Godot。
+
+```powershell
+$codex = (Get-Command codex).Source; $old = $env:PATH
+$env:PATH = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch 'WindowsApps' }) -join ';'
+try { & $codex exec -s workspace-write -c 'approval_policy="never"' -C <repo 根> -o <輸出檔> '/goal …' } finally { $env:PATH = $old }
+```
+
 ## Done when
 
 在 fresh checkout 完成 Godot 匯入與 [測試規定](testing.md) 的對應驗證，命令與 [程式碼導航](common/code-map.md) 一致。Web 匯出另以實際產物和瀏覽器載入結果驗收。

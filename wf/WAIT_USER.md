@@ -10,8 +10,6 @@
 
 ## 待使用者項
 
-- [refactor] 請定案架構 v2 與七題建議（舊 TS 去留、parity、UI 測試耦合、驗證時機、aos 與部門文件封存、已實作 spec 封存、測試檔不拆）→ 定案後派 codex 做 S1。[待定案表](org/design/assets/specs/godot-architecture-v2-layout.md#待使用者定案)
-- [refactor] codex 沙箱在本機開不了 `pwsh`（Store 版，`CreateProcessAsUserW failed: 5`），請選：自己開 codex、允許關閉沙箱、或改用非 Store 版 PowerShell 7 → 選定後才能派 codex 正式工作。
 - [game] 請在 [Godot Pages](https://justty32.github.io/arena_cheater/) 試玩捕獸夾，回饋趣味、停追與反擊是否清楚、夾子圖示（舊版 390 寬幾乎看不見）是否放大或重畫。Godot 實機、手機觸控及滑鼠拖曳待驗 → 派 design／dev 小修。
 - [game] 請策劃確認四題與後續機制／數值暫定值，及 PD08～PD10：300 秒按 hp 比例裁決、原數值熊勝率 98%、卡色是主因，現有換石使其由 37% 降至 5.6%，數值未改 → 派 design 依裁示調整。[11-25 決策](workflows/decisions.md)｜[細項](org/design/assets/pending-defaults.md)
 - [org] 舊環境與 mecha-srpg 共用 Node 鎖無公平性，請選公平排隊或由你排時段 → 改工具或記規矩。

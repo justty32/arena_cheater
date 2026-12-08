@@ -1,0 +1,763 @@
+{
+"contract": "wf-table/1",
+"source": "S4a：grep res://src/Godot @ HEAD，改後字串以 S3 完成後為準；S4b：細化線設計",
+"extracted": "2026-12-08",
+"columns": [
+"id",
+"phase",
+"file",
+"line",
+"before",
+"after",
+"recheck"
+],
+"rows": [
+{
+"id": "E01",
+"phase": "S4a",
+"file": "src/Godot/Field/arena_field.gd",
+"line": "18",
+"before": "var _defaults = preload(\"res://src/Godot/Input/input_config.gd\").new()",
+"after": "var _defaults = preload(\"res://src/ui/input/input_config.gd\").new()",
+"recheck": ""
+},
+{
+"id": "E02",
+"phase": "S4a",
+"file": "src/Godot/Field/field_aim.gd",
+"line": "3",
+"before": "const Text = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const Text = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E03",
+"phase": "S4a",
+"file": "src/Godot/Input/settings_panel.gd",
+"line": "6",
+"before": "const InputConfig = preload(\"res://src/Godot/Input/input_config.gd\")",
+"after": "const InputConfig = preload(\"res://src/ui/input/input_config.gd\")",
+"recheck": ""
+},
+{
+"id": "E04",
+"phase": "S4a",
+"file": "src/Godot/Input/settings_panel.gd",
+"line": "7",
+"before": "const Widgets = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const Widgets = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E05",
+"phase": "S4a",
+"file": "src/Godot/Layout/arena_layout.gd",
+"line": "8",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E06",
+"phase": "S4a",
+"file": "src/Godot/Layout/layout_panel.gd",
+"line": "4",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E07",
+"phase": "S4a",
+"file": "src/Godot/Pregame/arena_match_setup.gd",
+"line": "5",
+"before": "const TEXT = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const TEXT = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E08",
+"phase": "S4a",
+"file": "src/Godot/Pregame/opponent_panel.gd",
+"line": "4",
+"before": "const TEXT = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const TEXT = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E09",
+"phase": "S4a",
+"file": "src/Godot/Pregame/pregame_panel.gd",
+"line": "6",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E10",
+"phase": "S4a",
+"file": "src/Godot/arena_controls.gd",
+"line": "3",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E11",
+"phase": "S4a",
+"file": "src/Godot/arena_controls.gd",
+"line": "12",
+"before": "config = preload(\"res://src/Godot/Input/input_config.gd\").new()",
+"after": "config = preload(\"res://src/ui/input/input_config.gd\").new()",
+"recheck": ""
+},
+{
+"id": "E12",
+"phase": "S4a",
+"file": "src/Godot/arena_controls.gd",
+"line": "16",
+"before": "settings = preload(\"res://src/Godot/Input/settings_panel.gd\").new()",
+"after": "settings = preload(\"res://src/ui/input/settings_panel.gd\").new()",
+"recheck": ""
+},
+{
+"id": "E13",
+"phase": "S4a",
+"file": "src/Godot/arena_hand.gd",
+"line": "3",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E14",
+"phase": "S4a",
+"file": "src/Godot/arena_hand.gd",
+"line": "4",
+"before": "const HandCards = preload(\"res://src/Godot/hand_cards.gd\")",
+"after": "const HandCards = preload(\"res://src/ui/arena/hand/hand_cards.gd\")",
+"recheck": ""
+},
+{
+"id": "E15",
+"phase": "S4a",
+"file": "src/Godot/arena_hand.gd",
+"line": "5",
+"before": "const HandResources = preload(\"res://src/Godot/hand_resources.gd\")",
+"after": "const HandResources = preload(\"res://src/ui/arena/hand/hand_resources.gd\")",
+"recheck": ""
+},
+{
+"id": "E16",
+"phase": "S4a",
+"file": "src/Godot/arena_hand.gd",
+"line": "7",
+"before": "const TEXT = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const TEXT = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E17",
+"phase": "S4a",
+"file": "src/Godot/arena_hand.gd",
+"line": "40",
+"before": "var panels = preload(\"res://src/Godot/compact_panels.gd\").new()",
+"after": "var panels = preload(\"res://src/ui/arena/compact_panels.gd\").new()",
+"recheck": ""
+},
+{
+"id": "E18",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "3",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E19",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "4",
+"before": "const TEXT = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const TEXT = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E20",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "6",
+"before": "const Field = preload(\"res://src/Godot/Field/arena_field.gd\")",
+"after": "const Field = preload(\"res://src/ui/arena/field/arena_field.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E21",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "7",
+"before": "const Hand = preload(\"res://src/Godot/arena_hand.gd\")",
+"after": "const Hand = preload(\"res://src/ui/arena/hand/arena_hand.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E22",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "8",
+"before": "const MatchSetup = preload(\"res://src/Godot/Pregame/arena_match_setup.gd\")",
+"after": "const MatchSetup = preload(\"res://src/ui/arena/pregame/arena_match_setup.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E23",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "9",
+"before": "const PregamePanel = preload(\"res://src/Godot/Pregame/pregame_panel.gd\")",
+"after": "const PregamePanel = preload(\"res://src/ui/arena/pregame/pregame_panel.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E24",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "10",
+"before": "const OpponentPanel = preload(\"res://src/Godot/Pregame/opponent_panel.gd\")",
+"after": "const OpponentPanel = preload(\"res://src/ui/arena/pregame/opponent_panel.gd\")",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E25",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "16",
+"before": "var panels = preload(\"res://src/Godot/compact_panels.gd\").new()",
+"after": "var panels = preload(\"res://src/ui/arena/compact_panels.gd\").new()",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E26",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "74",
+"before": "preload(\"res://src/Godot/arena_controls.gd\").build_result(self,field_wrap)",
+"after": "preload(\"res://src/ui/arena/arena_controls.gd\").build_result(self,field_wrap)",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E27",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "111",
+"before": "controls = preload(\"res://src/Godot/arena_controls.gd\").new()",
+"after": "controls = preload(\"res://src/ui/arena/arena_controls.gd\").new()",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E28",
+"phase": "S4a",
+"file": "src/Godot/arena_view.gd",
+"line": "113",
+"before": "layout_host = preload(\"res://src/Godot/Layout/arena_layout.gd\").new()",
+"after": "layout_host = preload(\"res://src/ui/arena/layout/arena_layout.gd\").new()",
+"recheck": "S1 改 :11、S2 改 :5"
+},
+{
+"id": "E29",
+"phase": "S4a",
+"file": "src/Godot/compact_panels.gd",
+"line": "3",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E30",
+"phase": "S4a",
+"file": "src/Godot/hand_cards.gd",
+"line": "3",
+"before": "const CardButton = preload(\"res://src/Godot/card_button.gd\")",
+"after": "const CardButton = preload(\"res://src/ui/arena/hand/card_button.gd\")",
+"recheck": ""
+},
+{
+"id": "E31",
+"phase": "S4a",
+"file": "src/Godot/hand_cards.gd",
+"line": "4",
+"before": "const CardArt = preload(\"res://src/Godot/card_art.gd\")",
+"after": "const CardArt = preload(\"res://src/ui/arena/card_art.gd\")",
+"recheck": ""
+},
+{
+"id": "E32",
+"phase": "S4a",
+"file": "src/Godot/hand_cards.gd",
+"line": "5",
+"before": "const Text = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const Text = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E33",
+"phase": "S4a",
+"file": "src/Godot/hand_cards.gd",
+"line": "6",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E34",
+"phase": "S4a",
+"file": "src/Godot/hand_resources.gd",
+"line": "3",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E35",
+"phase": "S4a",
+"file": "src/Godot/hand_resources.gd",
+"line": "4",
+"before": "const Text = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const Text = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E36",
+"phase": "S4a",
+"file": "src/Godot/main.gd",
+"line": "3",
+"before": "const UI = preload(\"res://src/Godot/widgets.gd\")",
+"after": "const UI = preload(\"res://src/ui/shared/widgets.gd\")",
+"recheck": ""
+},
+{
+"id": "E37",
+"phase": "S4a",
+"file": "src/Godot/main.gd",
+"line": "4",
+"before": "const Arena = preload(\"res://src/Godot/arena_view.gd\")",
+"after": "const Arena = preload(\"res://src/ui/arena/arena_view.gd\")",
+"recheck": ""
+},
+{
+"id": "E38",
+"phase": "S4a",
+"file": "src/Godot/main.gd",
+"line": "5",
+"before": "const Classic = preload(\"res://src/Godot/Classic/classic_view.gd\")",
+"after": "const Classic = preload(\"res://src/ui/classic/classic_view.gd\")",
+"recheck": ""
+},
+{
+"id": "E39",
+"phase": "S4a",
+"file": "tests/GodotCore/copy.gd",
+"line": "3",
+"before": "const Hand = preload(\"res://src/Godot/arena_hand.gd\")",
+"after": "const Hand = preload(\"res://src/ui/arena/hand/arena_hand.gd\")",
+"recheck": ""
+},
+{
+"id": "E40",
+"phase": "S4a",
+"file": "tests/GodotCore/copy.gd",
+"line": "4",
+"before": "const Text = preload(\"res://src/Godot/arena_text.gd\")",
+"after": "const Text = preload(\"res://src/ui/arena/arena_text.gd\")",
+"recheck": ""
+},
+{
+"id": "E41",
+"phase": "S4a",
+"file": "tests/GodotCore/geometry.gd",
+"line": "3",
+"before": "const Field = preload(\"res://src/Godot/Field/arena_field.gd\")",
+"after": "const Field = preload(\"res://src/ui/arena/field/arena_field.gd\")",
+"recheck": ""
+},
+{
+"id": "E42",
+"phase": "S4a",
+"file": "tests/GodotCore/geometry.gd",
+"line": "4",
+"before": "const Labels = preload(\"res://src/Godot/Field/field_labels.gd\")",
+"after": "const Labels = preload(\"res://src/ui/arena/field/field_labels.gd\")",
+"recheck": ""
+},
+{
+"id": "E43",
+"phase": "S4a",
+"file": "tests/GodotUI/field_controls_cases.gd",
+"line": "4",
+"before": "const Field = preload(\"res://src/Godot/Field/arena_field.gd\")",
+"after": "const Field = preload(\"res://src/ui/arena/field/arena_field.gd\")",
+"recheck": "S2 改 :3"
+},
+{
+"id": "E44",
+"phase": "S4a",
+"file": "tests/GodotUI/field_controls_cases.gd",
+"line": "5",
+"before": "const Wizards = preload(\"res://src/Godot/Field/field_wizards.gd\")",
+"after": "const Wizards = preload(\"res://src/ui/arena/field/field_wizards.gd\")",
+"recheck": "S2 改 :3"
+},
+{
+"id": "E45",
+"phase": "S4a",
+"file": "tests/GodotUI/hand_pages_cases.gd",
+"line": "5",
+"before": "const Hand = preload(\"res://src/Godot/arena_hand.gd\")",
+"after": "const Hand = preload(\"res://src/ui/arena/hand/arena_hand.gd\")",
+"recheck": "S2 改 :4"
+},
+{
+"id": "E46",
+"phase": "S4a",
+"file": "tests/GodotUI/hand_pages_cases.gd",
+"line": "6",
+"before": "const InputConfig = preload(\"res://src/Godot/Input/input_config.gd\")",
+"after": "const InputConfig = preload(\"res://src/ui/input/input_config.gd\")",
+"recheck": "S2 改 :4"
+},
+{
+"id": "E47",
+"phase": "S4a",
+"file": "tests/GodotUI/input_config_cases.gd",
+"line": "3",
+"before": "const InputConfig = preload(\"res://src/Godot/Input/input_config.gd\")",
+"after": "const InputConfig = preload(\"res://src/ui/input/input_config.gd\")",
+"recheck": ""
+},
+{
+"id": "E48",
+"phase": "S4a",
+"file": "tests/GodotUI/layout_cases.gd",
+"line": "4",
+"before": "const Arena = preload(\"res://src/Godot/arena_view.gd\")",
+"after": "const Arena = preload(\"res://src/ui/arena/arena_view.gd\")",
+"recheck": ""
+},
+{
+"id": "E49",
+"phase": "S4a",
+"file": "tests/GodotUI/layout_cases.gd",
+"line": "5",
+"before": "const Store = preload(\"res://src/Godot/Layout/layout_store.gd\")",
+"after": "const Store = preload(\"res://src/ui/arena/layout/layout_store.gd\")",
+"recheck": ""
+},
+{
+"id": "E50",
+"phase": "S4a",
+"file": "tests/GodotUI/layout_cases.gd",
+"line": "6",
+"before": "const InputConfig = preload(\"res://src/Godot/Input/input_config.gd\")",
+"after": "const InputConfig = preload(\"res://src/ui/input/input_config.gd\")",
+"recheck": ""
+},
+{
+"id": "E51",
+"phase": "S4a",
+"file": "tests/GodotUI/run.gd",
+"line": "256",
+"before": "var classic = preload(\"res://src/Godot/Classic/classic_view.gd\").new()",
+"after": "var classic = preload(\"res://src/ui/classic/classic_view.gd\").new()",
+"recheck": ""
+},
+{
+"id": "E52",
+"phase": "S4a",
+"file": "scenes/main.tscn",
+"line": "3",
+"before": "[ext_resource type=\"Script\" path=\"res://src/Godot/main.gd\" id=\"1\"]",
+"after": "[ext_resource type=\"Script\" path=\"res://src/ui/main.gd\" id=\"1\"]",
+"recheck": ""
+},
+{
+"id": "E53",
+"phase": "S4a",
+"file": "export_presets.cfg",
+"line": "8",
+"before": "include_filter 中的 src/Godot/*.gd,src/Godot/*.gd.uid",
+"after": "src/ui/*.gd,src/ui/*.gd.uid（* 會比對子資料夾，與現在的寫法同義）",
+"recheck": "S1、S2、S3 都改同一行"
+},
+{
+"id": "E54",
+"phase": "S4a",
+"file": "export_presets.cfg",
+"line": "23",
+"before": "同上",
+"after": "同上",
+"recheck": "S1、S2、S3 都改同一行"
+},
+{
+"id": "E55",
+"phase": "S4a",
+"file": "tools/subset-ui-font.py",
+"line": "18",
+"before": "資料夾清單中的 \"src/Godot\"",
+"after": "\"src/ui\"",
+"recheck": "S2、S3 已改同一行"
+},
+{
+"id": "E56",
+"phase": "S4b",
+"file": "src/ui/arena/arena_session.gd",
+"line": "新檔",
+"before": "",
+"after": "extends RefCounted。持有 engine、state、selected_id、round_number、status_before_press、refresh_time 與 _view；收 view 的回合流程與所有對核心的指令，見 s4-view.md",
+"recheck": ""
+},
+{
+"id": "E57",
+"phase": "S4b",
+"file": "src/ui/arena/arena_hud.gd",
+"line": "新檔",
+"before": "",
+"after": "extends RefCounted，只有 static：refresh(view) 收 arena_view.gd:280-328 的函式體，rebuild_roster(view) 收 :148-152",
+"recheck": ""
+},
+{
+"id": "E58",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "5、11、12-15、18、42",
+"before": "EngineScript、BALANCE_PATH 常數與 engine、state、selected_id、round_number、refresh_time、status_before_press 欄位",
+"after": "常數移到 session；四個欄位改成轉發到 session 的屬性（型別標註照舊）；refresh_time、status_before_press 移到 session",
+"recheck": ""
+},
+{
+"id": "E59",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "55",
+"before": "engine = EngineScript.new(FileAccess.get_file_as_string(BALANCE_PATH))",
+"after": "session.setup(self)，在 setup 內建立 engine",
+"recheck": ""
+},
+{
+"id": "E60",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "56",
+"before": "var page = UI.add(self,VBoxContainer.new(),\"Page\")",
+"after": "page = UI.add(…)，page 改成成員，供 layout_parts 使用",
+"recheck": ""
+},
+{
+"id": "E61",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "17、131",
+"before": "var small = false；small = size.x < 790",
+"after": "刪除（只寫不讀）；_layout 只剩 refresh()",
+"recheck": ""
+},
+{
+"id": "E62",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "73、245-247",
+"before": "field.card_dropped.connect(drop_card)；func drop_card",
+"after": "刪除",
+"recheck": ""
+},
+{
+"id": "E63",
+"phase": "S4b",
+"file": "src/ui/arena/field/arena_field.gd",
+"line": "6",
+"before": "signal card_dropped(hand_id: int, target: Dictionary)",
+"after": "刪除（全 repo 沒有 emit）",
+"recheck": ""
+},
+{
+"id": "E64",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "215-224",
+"before": "func open_details",
+"after": "刪除（全 repo 沒有呼叫者）",
+"recheck": ""
+},
+{
+"id": "E65",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "134-213、226-243、257-277",
+"before": "回合流程與指令函式",
+"after": "函式體移到 session；start_round、install_round、reset_round、toggle_battle、begin_round、set_speed、pause_on_focus_loss、select_fighter 在 view 留一行轉發；其餘按鈕與 signal 直接連 session",
+"recheck": ""
+},
+{
+"id": "E66",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "279-328",
+"before": "func refresh 的函式體",
+"after": "func refresh() -> void: Hud.refresh(self)",
+"recheck": ""
+},
+{
+"id": "E67",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd",
+"line": "新函式",
+"before": "",
+"after": "func layout_parts() -> Dictionary，寫法見 s4-view.md",
+"recheck": ""
+},
+{
+"id": "E68",
+"phase": "S4b",
+"file": "src/ui/arena/hand/arena_hand.gd",
+"line": "新函式",
+"before": "",
+"after": "func layout_parts() -> Dictionary，回傳 cards、payment、effect、exchange 四組節點，次序同 arena_layout.gd:73-77",
+"recheck": ""
+},
+{
+"id": "E69",
+"phase": "S4b",
+"file": "src/ui/arena/layout/arena_layout.gd",
+"line": "48-87、102-108",
+"before": "view.get(\"…\") 13 個、hand.get(\"…\") 10 個、\"pager\" in hand、get_node_or_null(\"Page\")",
+"after": "var parts: Dictionary = view.layout_parts()，依原次序 _fill；_make_commands 改收 parts",
+"recheck": ""
+},
+{
+"id": "E70",
+"phase": "S4b",
+"file": "src/ui/arena/layout/arena_layout.gd",
+"line": "272",
+"before": "_view.call(\"pregame_open\")",
+"after": "_view.pregame_open()",
+"recheck": ""
+},
+{
+"id": "E71",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd→session",
+"line": "137",
+"before": "solo.supportedId = supported",
+"after": "engine.set_supported(solo, supported)",
+"recheck": ""
+},
+{
+"id": "E72",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd→session",
+"line": "138",
+"before": "solo.speed = speed",
+"after": "engine.set_speed(solo, speed)",
+"recheck": ""
+},
+{
+"id": "E73",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd→session",
+"line": "203",
+"before": "state.speed = speed",
+"after": "engine.set_speed(state, speed)",
+"recheck": ""
+},
+{
+"id": "E74",
+"phase": "S4b",
+"file": "src/ui/arena/arena_view.gd→session",
+"line": "210",
+"before": "state.pendingDeliberation.resumeOnChoice = false",
+"after": "engine.keep_deliberation_paused(state)，外層 if 保留",
+"recheck": ""
+},
+{
+"id": "E75",
+"phase": "S4b",
+"file": "src/ui/arena/pregame/arena_match_setup.gd",
+"line": "93",
+"before": "ready_state.speed = _view.state.speed",
+"after": "_view.engine.set_speed(ready_state, _view.state.speed)",
+"recheck": ""
+},
+{
+"id": "E76",
+"phase": "S4b",
+"file": "src/ui/classic/classic_view.gd",
+"line": "179",
+"before": "_state.speed = speed",
+"after": "_engine.set_speed(_state, speed)",
+"recheck": "S3 改 :5，行號不變"
+},
+{
+"id": "E77",
+"phase": "S4b",
+"file": "src/ui/classic/classic_view.gd",
+"line": "204",
+"before": "_state.speed = speed",
+"after": "_engine.set_speed(_state, speed)",
+"recheck": "S3 改 :5，行號不變"
+},
+{
+"id": "E78",
+"phase": "S4b",
+"file": "src/sim/arena/engine.gd",
+"line": "新函式",
+"before": "",
+"after": "func set_speed(state: Dictionary, speed: Variant) -> void: state.speed = speed；func set_supported(state: Dictionary, fighter_id: String) -> void: state.supportedId = fighter_id",
+"recheck": ""
+},
+{
+"id": "E79",
+"phase": "S4b",
+"file": "src/sim/classic/engine.gd",
+"line": "新函式",
+"before": "",
+"after": "func set_speed(state: Dictionary, speed: float) -> void: state.speed = speed",
+"recheck": ""
+},
+{
+"id": "E80",
+"phase": "S4b",
+"file": "src/ui/arena/compact_panels.gd",
+"line": "14-19",
+"before": "func set_compact",
+"after": "刪除（沒有呼叫者）；compact 欄位與讀取它的分支保留",
+"recheck": ""
+},
+{
+"id": "E81",
+"phase": "S4b",
+"file": "src/ui/arena/field/field_effects.gd",
+"line": "6",
+"before": "const INVALID",
+"after": "刪除（沒有引用）",
+"recheck": ""
+},
+{
+"id": "E82",
+"phase": "S4b",
+"file": "src/ui/input/settings_panel.gd",
+"line": "166-191",
+"before": "_add_tab、_add_row、_add_spin",
+"after": "函式體原樣搬到 shared/widgets.gd，改成 static scroll_tab、caption_row、spin_box；呼叫處 :88、90、94、96、99、109、110、111 改成 Widgets.*",
+"recheck": ""
+},
+{
+"id": "E83",
+"phase": "S4b",
+"file": "src/ui/arena/layout/layout_gesture.gd、src/ui/arena/field/field_pointer.gd",
+"line": "檔頭",
+"before": "",
+"after": "英文註解：與 arena_layout／arena_field 同一類別的分檔，允許存取其 _ 成員",
+"recheck": ""
+}
+]
+}

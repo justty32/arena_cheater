@@ -6,11 +6,11 @@
 
 > 把 `src/Core` 的圓場核心改寫成 `src/sim/arena` 下的 static 規則模組與單一 engine 門面，並刪除 `src/Core`。行為、state 鍵、亂數次序、日誌文案都不變。下方「完成條件」的每一條指令都得到指定輸出才算完成；中途停下就是未完成。
 
-設定方式：提示詞以 `/goal` 開頭，後接上面引文；不可用 `--ephemeral`，goal 需要持久 thread（主控實測 codex-cli 0.174.0）。
+設定方式與沙箱限制見 [codex-sandbox.md](codex-sandbox.md)：提示詞以 `/goal` 開頭，不可用 `--ephemeral`。
 
 ## 完成條件（全部要成立）
 
-[done-checks.json](done-checks.json) 裡 `phase=S2` 的 11 列，每列的 `command` 在 repo 根目錄用 Git Bash 執行，輸出都要符合 `expect`。查法：`py -B wf/tools/tabledb.py wf/org/design/assets/plans/godot-architecture-v2/done-checks.json find phase=S2`。
+[done-checks.json](done-checks.json) 裡 `phase=S2` 的 11 列，每列的 `command` 在 repo 根目錄執行（bash 語法，執行方式見 [codex-sandbox.md](codex-sandbox.md)），輸出都要符合 `expect`。查法：`py -B wf/tools/tabledb.py wf/org/design/assets/plans/godot-architecture-v2/done-checks.json find phase=S2`。
 
 這 11 列檢查的是：
 
@@ -29,8 +29,7 @@
 - **測試。** 不新增測試，不改測試邏輯，只改下面列出的路徑與引數。
 - **全程不執行 Godot、Node、npm。** 解析檢查就是主控收件後的第一次 headless 匯入。
 - **不改行為。** state 鍵、亂數抽取次序、日誌與效果文案、運算式、陳述式次序都不變。
-- **不碰 git 與外部。** 不 commit、不 push、不 stage，不用 `git mv`，用一般檔案操作。不連網，不碰 repo 以外的東西。
-- **暫存位置。** 暫存放 `.tools/codex-s2/`。
+- **沙箱。** 照 [codex-sandbox.md](codex-sandbox.md)：`.git` 唯讀，檔案一律用 `apply_patch` 建、改、刪，新檔不手寫 `.uid`。不連網，不碰 repo 以外。
 
 ## 步驟
 
@@ -79,7 +78,7 @@
 
 行號以 HEAD 為準；S1 若已移動行號，用 grep 找。CI 的 `.github/workflows/pages.yml` 只引用 tests 路徑，不必改。
 
-**6. sol 刪舊。** 確認第 2–5 步做完後，刪除整個 `src/Core`，包括 12 個 `.gd`、12 個 `.gd.uid` 與 README。
+**6. sol 刪舊。** 確認第 2–5 步做完後，用 `apply_patch` 刪除整個 `src/Core`，包括 12 個 `.gd`、12 個 `.gd.uid` 與 README。
 
 ## 回報
 
@@ -90,4 +89,4 @@
 - 每個新檔的行數。
 - 與本計畫不同的地方，逐條附理由。
 
-主控收件後依序：headless 匯入、CI 的 10 支 runner、PCK 驗證（案例數與檢查數要等於[基準](baseline.md)），並把匯入產生的 `.uid` 一起提交。
+主控收件後依序：headless 匯入、CI 的 10 支 runner、PCK 驗證（案例數與檢查數要等於[基準](baseline.md)），並把匯入為新 `.gd` 產生的 `.gd.uid` 一起暫存、提交。

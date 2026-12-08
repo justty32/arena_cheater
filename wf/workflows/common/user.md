@@ -41,7 +41,7 @@ commit 前確認 git 追蹤檔沒有超過 1 MB 的大檔，有就拆分。注�
 
 本輪任務：由 Claude 做 tidy 並重新設計架構。順序是先定新架構，再依新架構定拆檔方式，程式拆檔交 codex。本輪沒有新增 push 授權。
 
-codex 由主控（Claude）用 PowerShell 呼叫 codex CLI 開啟。本機為 codex-cli 0.174.0，`goals` 功能為 stable、已啟用。能力對應：astra 約等同 opus，sol 約等同 sonnet。正規派線流程照此嫁接到 codex：astra 帶隊，sol 做簡單工作與雜活。派 codex 時一定要設置 goal，因為 astra 與 sol 容易做到一半就停下來。派 codex（GPT 系模型）時，任務書要明寫盡量少寫測試、少跑測試，只做必要的；GPT 系模型容易把大部分時間花在寫測試與跑測試上。
+codex 由主控（Claude）用 PowerShell 呼叫 codex CLI 開啟。本機為 codex-cli 0.174.0，`goals` 功能為 stable、已啟用。能力對應：astra 約等同 opus，sol 約等同 sonnet。正規派線流程照此嫁接到 codex：astra 帶隊，sol 做簡單工作與雜活。派 codex 時一定要設置 goal，因為 astra 與 sol 容易做到一半就停下來。派 codex（GPT 系模型）時，任務書要明寫盡量少寫測試、少跑測試，只做必要的；GPT 系模型容易把大部分時間花在寫測試與跑測試上。架構 v2 與七題已照建議定案；codex 的開法由主控決定，做法見 [dev-env](../dev-env.md#codex-cli)。
 
 2026-12-08 使用者原文：
 
@@ -58,6 +58,10 @@ codex 由主控（Claude）用 PowerShell 呼叫 codex CLI 開啟。本機為 co
 > 好，那就你開。codex這塊，其模型的能力評級大約是：astra等同opus，sol等同sonnet，派線方式可以嫁接入我們先前提到的那個。然後請一定要設置goal，因為astra/sol都很容易做到一半就停下來。
 
 > 還有，gpt系模型很喜歡寫測試和做測試，搞到有八成的時間都浪費在測試上，請讓他盡量少寫測試、做測試，只做必要的就好。
+
+2026-12-08 使用者原文（回覆架構定案與 codex 沙箱兩題）：
+
+> 1.可以。2.都可以，隨你
 
 ## Godot GDScript 遷移
 

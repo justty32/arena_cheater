@@ -1,0 +1,287 @@
+{
+"contract": "wf-table/1",
+"source": "src/Godot/arena_view.gd @ HEAD；子 agent 盤點並經細化線核對",
+"extracted": "2026-12-08",
+"columns": [
+"member",
+"kind",
+"used_by",
+"after",
+"how"
+],
+"rows": [
+{
+"member": "field",
+"kind": "var",
+"used_by": "layout get；controls 10 種用法；match_setup；UI 測試",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "hand",
+"kind": "var",
+"used_by": "layout get；controls；UI 測試",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "support_name",
+"kind": "var Label",
+"used_by": "layout get、取 parent",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "detail",
+"kind": "var Label",
+"used_by": "layout get、取 parent；run.gd",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "feedback",
+"kind": "var Label",
+"used_by": "layout get、reparent；controls 寫 text",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "recent",
+"kind": "var Label",
+"used_by": "layout get、reparent；integration_cards",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "roster",
+"kind": "var HFlowContainer",
+"used_by": "layout get、reparent；run.gd、integration_cards",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "support_hp",
+"kind": "var ProgressBar",
+"used_by": "layout get、reparent",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "logs",
+"kind": "var Label",
+"used_by": "layout get、reparent",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "opponent_panel",
+"kind": "var",
+"used_by": "layout get、reparent；layout_cases",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "toggle",
+"kind": "var Button",
+"used_by": "layout get、取 parent；match_setup；UI 測試 emit",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "speed_box",
+"kind": "var HFlowContainer",
+"used_by": "layout get、reparent；run.gd:85",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "clock_label",
+"kind": "var Label",
+"used_by": "layout get、reparent、寫屬性",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "layout_host",
+"kind": "var",
+"used_by": "controls；match_setup；UI 測試寫 save_path、input_config",
+"after": "view",
+"how": "留在 view，原樣（組裝者建立的節點）"
+},
+{
+"member": "result_box",
+"kind": "var PanelContainer",
+"used_by": "controls.build_result 賦值；UI 測試",
+"after": "view",
+"how": "留在 view，原樣（被外部賦值）"
+},
+{
+"member": "result_title",
+"kind": "var Label",
+"used_by": "controls.build_result 賦值",
+"after": "view",
+"how": "留在 view，原樣（被外部賦值）"
+},
+{
+"member": "result_reason",
+"kind": "var Label",
+"used_by": "controls.build_result 賦值",
+"after": "view",
+"how": "留在 view，原樣（被外部賦值）"
+},
+{
+"member": "controls",
+"kind": "var",
+"used_by": "UI 測試讀 config、settings、edit_button",
+"after": "view",
+"how": "留在 view，原樣"
+},
+{
+"member": "pregame",
+"kind": "var PregamePanel",
+"used_by": "UI 測試",
+"after": "view",
+"how": "留在 view，原樣"
+},
+{
+"member": "seed_input",
+"kind": "var LineEdit",
+"used_by": "integration_controls",
+"after": "view",
+"how": "留在 view，原樣"
+},
+{
+"member": "state",
+"kind": "var Dictionary",
+"used_by": "controls、match_setup 讀；UI 測試讀與巢狀寫入",
+"after": "session",
+"how": "view 屬性 get／set 轉發；Dictionary 是參考型別，巢狀寫入與 is_same 都不變"
+},
+{
+"member": "engine",
+"kind": "var",
+"used_by": "match_setup 呼叫；UI 測試",
+"after": "session",
+"how": "view 屬性 get／set 轉發"
+},
+{
+"member": "selected_id",
+"kind": "var String",
+"used_by": "UI 測試讀",
+"after": "session",
+"how": "view 屬性 get／set 轉發"
+},
+{
+"member": "round_number",
+"kind": "var",
+"used_by": "match_setup 做 +=；UI 測試讀",
+"after": "session",
+"how": "view 屬性 get／set 轉發；+= 會先 get 再 set"
+},
+{
+"member": "pregame_open",
+"kind": "func",
+"used_by": "layout call；controls；UI 測試",
+"after": "view",
+"how": "留在 view（只讀 pregame 節點）"
+},
+{
+"member": "refresh",
+"kind": "func",
+"used_by": "controls、match_setup、signal；UI 測試",
+"after": "view",
+"how": "一行轉發到 Hud.refresh(self)"
+},
+{
+"member": "toggle_battle",
+"kind": "func",
+"used_by": "controls",
+"after": "session",
+"how": "view 一行轉發"
+},
+{
+"member": "set_speed",
+"kind": "func",
+"used_by": "controls；速度按鈕",
+"after": "session",
+"how": "view 一行轉發"
+},
+{
+"member": "reset_round",
+"kind": "func",
+"used_by": "controls.build_result 取 Callable 再 bind",
+"after": "session",
+"how": "view 一行轉發；Callable 綁的是 view 的方法"
+},
+{
+"member": "install_round",
+"kind": "func",
+"used_by": "match_setup",
+"after": "session",
+"how": "view 一行轉發"
+},
+{
+"member": "begin_round",
+"kind": "func",
+"used_by": "match_setup",
+"after": "session",
+"how": "view 一行轉發"
+},
+{
+"member": "start_round",
+"kind": "func",
+"used_by": "run.gd:78",
+"after": "session",
+"how": "view 一行轉發"
+},
+{
+"member": "select_fighter",
+"kind": "func",
+"used_by": "integration_controls；名單按鈕",
+"after": "session",
+"how": "view 一行轉發"
+},
+{
+"member": "pause_on_focus_loss",
+"kind": "func",
+"used_by": "main.gd has_method 後呼叫",
+"after": "session",
+"how": "view 一行轉發；has_method 需要 view 上的真方法"
+},
+{
+"member": "workspace、stage、sidebar、panels、support、fighter_hp、fighter_stamina、change_support、match_setup",
+"kind": "var",
+"used_by": "無外部存取",
+"after": "view",
+"how": "留在 view（hud 經 view 讀寫）"
+},
+{
+"member": "small、open_details、drop_card",
+"kind": "var／func",
+"used_by": "無",
+"after": "刪",
+"how": "死碼"
+},
+{
+"member": "refresh_time、status_before_press",
+"kind": "var",
+"used_by": "無外部存取",
+"after": "session",
+"how": "移動，不轉發"
+},
+{
+"member": "open_pregame、support_selected、inspect_target、aim_at、_start_pressed、_toggle_active_round、_field_card",
+"kind": "func",
+"used_by": "只有 view 內部的按鈕與 signal",
+"after": "session",
+"how": "移動，不轉發；按鈕與 signal 直接連 session 的方法"
+},
+{
+"member": "_ready、_exit_tree、_layout、_edit_seed、_input、_unhandled_input、_process",
+"kind": "func",
+"used_by": "引擎回呼與內部",
+"after": "view",
+"how": "留在 view；_process 只呼叫 session.tick(delta)"
+}
+]
+}

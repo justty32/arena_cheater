@@ -1,0 +1,23 @@
+{
+ "contract": "wf-table/1",
+ "source": "task-s1.md",
+ "extracted": "2026-12-08",
+ "columns": ["id", "phase", "command", "expect", "meaning"],
+ "rows": [
+  {"id": "S1-01", "phase": "S1", "command": "for p in src/arena src/game src/ui src/main.ts src/classic.ts tests/simulation tests/e2e index.html package.json package-lock.json playwright.config.ts tsconfig.json vite.config.ts; do test -e \"$p\" && echo \"LEFT $p\"; done", "expect": "無輸出", "meaning": "舊位置全清空"},
+  {"id": "S1-02", "phase": "S1", "command": "git ls-files legacy/web | wc -l", "expect": "129", "meaning": "舊網頁 129 檔都在新位置（git mv 已記入 index）"},
+  {"id": "S1-03", "phase": "S1", "command": "git ls-files data", "expect": "data/arena-balance-meta.json 與 data/arena-balance.json 兩行", "meaning": "資料搬到 data/"},
+  {"id": "S1-04", "phase": "S1", "command": "git ls-files src | grep -vcE '^src/(Core|Classic|Godot)/'", "expect": "0", "meaning": "src/ 只剩現役 Godot（共 96 檔）"},
+  {"id": "S1-05", "phase": "S1", "command": "git diff --cached -M --name-status | grep -vc '^R100'", "expect": "0（另 git diff --cached --name-only | wc -l 為 131）", "meaning": "index 只有 131 筆純改名，沒有其他 stage"},
+  {"id": "S1-06", "phase": "S1", "command": "wc -c < legacy/.gdignore", "expect": "1", "meaning": "legacy/ 不參與 Godot 匯入"},
+  {"id": "S1-07", "phase": "S1", "command": "grep -rnE 'src/(arena|game)|tests/(simulation|e2e)' src tests tools export_presets.cfg .github project.godot | grep -vE 'legacy/web/(src|tests)/'", "expect": "0 行", "meaning": "現役程式、測試、工具、設定沒有舊路徑"},
+  {"id": "S1-08", "phase": "S1", "command": "py -B wf/org/design/assets/plans/godot-architecture-v2/s1-check.py meta", "expect": "[]", "meaning": "meta 201 列：141 列改成 legacy 前綴、0 列殘留 src/，每個 source_path 都存在"},
+  {"id": "S1-09", "phase": "S1", "command": "py -B wf/org/design/assets/plans/godot-architecture-v2/s1-check.py resref", "expect": "[]", "meaning": "src、tests 的 .gd 中每個 res://….json／.ts 字串都指向存在的檔"},
+  {"id": "S1-10", "phase": "S1", "command": "py -B wf/org/design/assets/plans/godot-architecture-v2/s1-check.py tsjson", "expect": "[]", "meaning": "舊 TS 的 4 個 JSON import 都解析得到 data/"},
+  {"id": "S1-11", "phase": "S1", "command": "py -B wf/org/design/assets/plans/godot-architecture-v2/s1-check.py links", "expect": "[]", "meaning": "12 份受影響 md 的相對連結全部存在"},
+  {"id": "S1-12", "phase": "S1", "command": "py -B wf/tools/tabledb.py check tests/GodotCore/coverage.json; echo rc=$?", "expect": "[] 與 rc=0", "meaning": "coverage.json 的 181 個 old_path 連結有效"},
+  {"id": "S1-13", "phase": "S1", "command": "grep -c 'data/arena-balance.json' export_presets.cfg; grep -c 'src/arena' export_presets.cfg", "expect": "2 與 0", "meaning": "兩個 preset 都改收 data/ 的 JSON"},
+  {"id": "S1-14", "phase": "S1", "command": "grep -c \"resolve(root,'data/arena-balance.json')\" tools/parity-oracle.mjs; grep -c \"allow: \\['../..'\\]\" legacy/web/vite.config.ts", "expect": "1 與 1", "meaning": "oracle 與 Vite 讀得到根目錄 data/"},
+  {"id": "S1-15", "phase": "S1", "command": "git diff --name-only | wc -l; git status --short --untracked-files=all | grep '^??' | grep -v ' wf/'", "expect": "27；?? legacy/.gdignore 一行", "meaning": "只改了 s1-edits.json 列出的 27 個檔，只新增 .gdignore"}
+ ]
+}
