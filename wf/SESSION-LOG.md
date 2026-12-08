@@ -15,7 +15,7 @@
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與 org 角色卡已於 2026-12-08 封存，見[封存索引](archive/README.md)。
 
-- [refactor] 2026-12-08 架構 v2 的 S1–S4b 與 S5 文件同步都已提交到本機，每期 headless 匯入＋10 支 runner＋PCK 與[基準](org/design/assets/plans/godot-architecture-v2/baseline.md)相同 → 尚未 push（等使用者授權，push 後看 CI 與 Web 匯出）；介面只做過 headless 驗證，拆 view 後的實機畫面與操作待人看；舊 TS 工具鏈搬到 `legacy/web/` 後未實跑（本機無 Node）。[規格](org/design/assets/specs/godot-architecture-v2.md)｜[計畫](org/design/assets/plans/godot-architecture-v2/README.md)
+- [refactor] 2026-12-08 架構 v2 的 S1–S4b 與 S5 文件同步都已提交到本機，每期 headless 匯入＋10 支 runner＋PCK 與[基準](org/design/assets/plans/godot-architecture-v2/baseline.md)相同 → 尚未 push（等使用者授權，push 後看 CI 與 Web 匯出）；介面只做過 headless 驗證，拆 view 後的實機畫面與操作待人看；舊 TS 工具鏈搬到 `legacy/web/` 後未實跑（本機無 Node）。獨立審查（唯讀，223 處成員存取逐一核對）未發現會壞的問題；留三個小尾巴待下輪決定：`src/ui/arena/layout/arena_layout.gd` 的 `ensure_module` 已無呼叫者、`compact_panels.gd` 的 `compact` 恆為 false、門面少了舊 engine 的 `redraw_cooldown` 屬性（無外部使用者）。本機未追蹤的 `.tools/` smoke 腳本仍 preload 舊路徑，手動跑會失敗。[規格](org/design/assets/specs/godot-architecture-v2.md)｜[計畫](org/design/assets/plans/godot-architecture-v2/README.md)
 - [tidy] 2026-12-08 文件 tidy 已做：連結與索引修正、`wf/aos` 與 org 角色卡封存、code-map 重寫 → 剩超過 8192 B 的活 md 瘦身，清單見 [彙總](notes/investigations/arch-refactor-2026-12-08/summary/docs-tidy.md)。
 - [game] 碰撞直徑 1 m 為候選 → 排入前由 art／dev 核對畫面與碰撞。[V3 第一切片結論](workflows/decisions.md)
 - [design] PD10 固定換石政策待策劃／真人回看，確認方向。[PD10 分析結論](org/design/assets/audits/pd10-2026-11-25/conclusions.md)
