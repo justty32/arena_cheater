@@ -103,8 +103,11 @@ func run() -> void:
 	arena.refresh()
 	press(arena.result_box.find_child("Retry",true,false))
 	check(pregame.visible and arena.state.status == "finished","retry opens preparation before replacing the round")
+	var previous_light: float = arena.field._wizards.player_light
 	press(pregame.start_button)
 	check(arena.state.status == "running" and arena.state.time == 0 and arena.state.seed == 42,"retry starts the same seed")
+	check(previous_light > 0.0 and is_zero_approx(arena.field._wizards.player_light),
+		"retry clears the active staff flash from the previous round's throw")
 	check(arena.state.hand == entry and arena.state.stones == first_stones,"retry restores the seeded opening")
 	check(arena.state.speed == 2 and arena.state.supportedId == fighter_id
 		and arena.state.get("opponents",[]).is_empty(),"retry preserves speed, supporter and solo mode")

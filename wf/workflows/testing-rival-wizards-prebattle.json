@@ -42,8 +42,8 @@
    "id": "ui",
    "scope": "UI 整合",
    "status": "passed",
-   "result": "最終重測 220 項，0 失敗，stderr 空。",
-   "evidence": "f034e1896a4f40f3b560265290538f92",
+   "result": "場邊巫師版 223 項，0 失敗，stderr 空。",
+   "evidence": "216e700f895d49719eea0984c8e8e563",
    "runner_path": "../../tests/GodotUI/run.gd"
   },
   {
@@ -58,8 +58,8 @@
    "id": "layout",
    "scope": "布局",
    "status": "passed",
-   "result": "83 項，0 失敗。",
-   "evidence": "d348bc98a6f6498d9f0037d063b63bd1",
+   "result": "83 項，0 失敗，stderr 空。",
+   "evidence": "55a187e7f2ca499da574cb7c7009834f",
    "runner_path": "../../tests/GodotUI/layout_cases.gd"
   },
   {
@@ -74,8 +74,8 @@
    "id": "field",
    "scope": "場地視角與瞄準",
    "status": "passed",
-   "result": "22 項，0 失敗。",
-   "evidence": "d41b85c6bdf945698d0caa7a7f9488a8",
+   "result": "場邊巫師版最終重測 145 項，0 失敗，stderr 空。",
+   "evidence": "6d83463672664739a35a44b9f1e9bf03",
    "runner_path": "../../tests/GodotUI/field_controls_cases.gd"
   },
   {
@@ -90,8 +90,8 @@
    "id": "font",
    "scope": "UI 字型",
    "status": "passed",
-   "result": "43 份腳本、516 個不同中文字，0 失敗，stderr 空。隨附字型 178,128 bytes。",
-   "evidence": "80898dc0b8634f2dab0b6f93f0d2c63e",
+   "result": "44 份腳本、516 個不同中文字，0 失敗，stderr 空。無新增中文字，沿用 178,128 bytes 的字型。",
+   "evidence": "7c587208f9d147a8bad93c1f24f01560",
    "runner_path": "../../tests/GodotUI/font.gd"
   },
   {
@@ -114,32 +114,57 @@
    "id": "pck-export",
    "scope": "Windows PCK 匯出",
    "status": "passed",
-   "result": "最終匯出完成，stderr 空。",
-   "evidence": "2a4a851eb89a4a2c8a6a9ba5343b0f33",
+   "result": "場邊巫師版匯出完成，stderr 空。",
+   "evidence": "4ebeabe1c2bf431c8b35964ed3e2cbbe",
    "runner_path": ""
   },
   {
    "id": "pck-packed",
    "scope": "Windows PCK 流程",
    "status": "passed",
-   "result": "在隔離目錄 `.tools/packed-opponents-final` 執行外部 runner。圓場預設戰前配置確認後，含三名對手的對局完成。圓場與經典兩種模式均通過，stderr 空。",
-   "evidence": "6774957936234894a6f8c5e639951dde",
+   "result": "場邊巫師版在隔離目錄以外部 runner 驗證圓場與經典兩種模式，0 失敗，stderr 空。",
+   "evidence": "a8029823d61b4ea7bb4d87a582608f23",
    "runner_path": "../../tests/GodotUI/packed.gd"
   },
   {
    "id": "ci",
-   "scope": "GitHub Actions 與 Pages 部署",
+   "scope": "場邊巫師版 GitHub Actions 與 Pages 部署",
    "status": "pending",
-   "result": "待主控提供本輪結果。",
+   "result": "本機驗證已完成，待部署新版。",
    "evidence": "",
    "runner_path": ""
   },
   {
    "id": "live",
-   "scope": "Pages 正式站互動驗證",
+   "scope": "場邊巫師版 Pages 正式站互動驗證",
    "status": "pending",
-   "result": "待部署後驗證戰前配置、對手出手與暫停、重開取消及零對手開局。",
+   "result": "待部署後確認 3 名、6 名、6 名窄畫面及 0 名對手時的場邊巫師呈現。",
    "evidence": "",
+   "runner_path": ""
+  },
+  {
+   "id": "ci-initial",
+   "scope": "對手巫師初版 Pages 部署",
+   "status": "passed",
+   "result": "d6f3204 的 GitHub Actions 通過並部署至 Pages。",
+   "evidence": {
+    "revision": "d6f3204",
+    "actionsRun": "47981937161"
+   },
+   "runner_path": ""
+  },
+  {
+   "id": "live-initial",
+   "scope": "對手巫師初版正式站驗證",
+   "status": "passed",
+   "result": "正式站驗證桌面與 390×844 戰前介面、3／6／0 名對手開局、重開後取消返回對局，以及暫停畫面一致。6 名高難度案例確認 NPC 實際出手，三輪 Chrome 的 runtimeErrors 均空。",
+   "evidence": {
+    "revision": "d6f3204",
+    "directory": ".tools/pages-pregame-cdp",
+    "viewportRun": "ccc7123ddc6249c4933b04e16054c37f",
+    "roundsRun": "9a76b68f01044e57b2dc3e69e398f55a",
+    "hardRun": "19c173989b7c48c3aabcd6dd48357ad4"
+   },
    "runner_path": ""
   }
  ]

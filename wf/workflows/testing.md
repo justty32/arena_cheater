@@ -25,8 +25,10 @@ runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 
 
 ### 對手巫師與戰前介面
 
-[本輪驗證紀錄](testing-rival-wizards-prebattle.json) 共 16 列，12 項通過、2 項負向自測按預期退出 1。覆審已通過。最終 UI 整合重測和 Windows PCK 的圓場、經典流程均通過。本輪尚未部署，GitHub Actions 與正式站互動待驗證。
+[本輪驗證紀錄](testing-rival-wizards-prebattle.json) 共 18 列，14 項通過、2 項負向自測按預期退出 1、2 項待驗證。對手巫師初版 `d6f3204` 已部署，正式站戰前流程與對手出手驗證通過。 [Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47981937161)
 
-`id` 與 `scope` 識別驗證項目，`status` 與 `result` 記結果，`evidence` 記日誌 ID，`runner_path` 導向驗證入口。本機日誌位於 `.tools/godot-runs/<日誌 ID>/`。介面 runner 與範圍見 [Godot UI 驗證範圍](../../tests/GodotUI/README.md)。
+場邊巫師版的本機 UI、Field、布局、字型及 Windows PCK 流程已通過。新版部署及正式站場邊呈現仍待驗證。
+
+`id` 與 `scope` 識別驗證項目，`status` 與 `result` 記結果，`evidence` 記日誌 ID、部署版本或瀏覽器產物，`runner_path` 導向驗證入口。本機日誌位於 `.tools/godot-runs/<日誌 ID>/`。介面 runner 與範圍見 [Godot UI 驗證範圍](../../tests/GodotUI/README.md)。
 
 前一輪可自訂競技場 UI 的部署版本為 `1ffa697`，詳見[歷史 Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47976077196)。

@@ -4,9 +4,9 @@
 
 現役專案為 Godot 4.7.2 與純 GDScript，從 [主場景](scenes/main.tscn) 進入圓場或切換經典棋盤。移植以七人圓場、十八種卡、V3 戰鬥切片以及 8 × 8 經典玩法為驗收基準。舊 TypeScript／Vite 程式與測試保留供同 seed 的行為對照。
 
-Godot／GDScript 移植已完成本機 headless 驗證。主線通過核心 103 案（含舊版 parity）、UI 121 項檢查、乾淨無 Node 副本匯入，以及最新 PCK 在隔離目錄中兩種模式從開戰到結算。Godot Web 字型修正版（`bc4e980`）已部署至 Pages，Windows 原生 Chrome headless 載入與啟動通過，主線從主遊戲截圖確認中文可讀。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。現行入口與證據見 [README](README.md) 和 [驗證](wf/workflows/testing.md)。
+戰前準備與場邊 AI 對手已隨 `d6f3204` 部署並通過本機與正式站初驗。預設 3 名 AI 對手，可調 0–6 名，各自持有獨立牌石並支持不同鬥士。開戰與換局由戰前確認，取消保留當前戰局。「對手巫師」模組與結算呈現對手行動及支持結果。 [玩家操作](docs/combat-prototype.md#試玩操作)｜[驗證與部署紀錄](wf/workflows/testing.md)
 
-圓場已接入戰前準備與場邊 AI 對手，預設 3 名、可調 0–6 名，本機驗收進行中。AI 以獨立牌石按同一套規則介入，各自支持的鬥士陣亡後停止出手。開戰與換局由戰前確認，取消保留當前戰局。「對手巫師」模組與結算提供對手行動及支持結果。巫師職業能力、正式下注與跨局養成留待後續。 [玩家操作](docs/combat-prototype.md#試玩操作)｜[實作規格](wf/org/design/assets/specs/rival-wizards-prebattle.md)
+本機已接入場邊巫師視覺初版。玩家與 NPC 站在競技場外緣，標示名稱與支持對象，跟隨場地鏡頭，並在出手時亮起。NPC 支持的鬥士陣亡後，該 NPC 停止出手並灰化。此增量仍待驗收與部署。巫師職業能力、正式下注與跨局養成留待後續。 [實作規格](wf/org/design/assets/specs/rival-wizards-prebattle.md)
 
 ## 原始需求
 

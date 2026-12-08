@@ -51,6 +51,7 @@ func run(arena) -> void:
 	input.button(at + Vector2(28,-12),MOUSE_BUTTON_RIGHT,false)
 	input.check.call(victim.hp == hp and hand.selected == first.id and input.resources(arena) == before,
 		"invalid right drag leaves HP, hand, payment, deck and RNG intact")
+	input.check.call(is_zero_approx(field._wizards.player_light),"rejected payment does not light the player's staff")
 
 	press.call(hand.actions.get_node("AutoPay"))
 	input.move(at)
@@ -62,6 +63,7 @@ func run(arena) -> void:
 	arena.layout_host.set_editing(false)
 	input.click(at,MOUSE_BUTTON_RIGHT)
 	input.check.call(victim.hp < hp and first not in arena.state.hand,"right confirm resolves paused targeted spell")
+	input.check.call(field._wizards.player_light > 0.0,"committed lightning lights the player's staff")
 	input.check.call(arena.state.stones.size() == count+1,"one spent and two drawn")
 	var after_cast := input.resources(arena)
 	var after_hp: float = victim.hp

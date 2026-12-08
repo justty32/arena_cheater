@@ -6,6 +6,7 @@ const HandResources = preload("res://src/Godot/hand_resources.gd")
 const PAGE_SIZE: int = 4
 const TEXT = preload("res://src/Godot/arena_text.gd")
 signal changed
+signal cast_committed(card_id: String, target: Dictionary)
 signal confirm_requested
 signal feedback(message: String)
 var engine
@@ -185,6 +186,7 @@ func play(target: Dictionary) -> bool:
 			hits.append(f.id)
 	if not engine.play_card(state,selected,target,stones):
 		return false
+	cast_committed.emit(c.id, target)
 	var message = c.name+"已施放。"
 	if c.target == "area":
 		message += "命中 %d 位鬥士%s。" % [hits.size(),"，包括你的支持者" if state.supportedId in hits else ""]

@@ -2,6 +2,7 @@ extends SceneTree
 ## Standalone headless runner. The main agent schedules this with --script.
 const Arena = preload("res://src/Core/arena_engine.gd")
 const Field = preload("res://src/Godot/Field/arena_field.gd")
+const Wizards = preload("res://src/Godot/Field/field_wizards.gd")
 var host: SubViewport
 var field: Field
 var engine = Arena.new()
@@ -87,8 +88,55 @@ func run() -> void:
 	check(chosen.back() == {},"empty selection clears inspector")
 	test_targets()
 	test_areas()
+	test_wizard_seats()
 	print("Field controls: %d checks, %d failures"%[checks,failed])
 	quit(1 if failed else 0)
+
+func test_wizard_seats() -> void:
+	var match_state = engine.create_arena(42)
+	var configured = engine.configure_match(match_state, {"supportedId":match_state.fighters[0].id,"opponentCount":6,"difficulty":"normal"})
+	check(configured and match_state.get("opponents", []).size() == 6, "six wizards configured")
+	if not configured:
+		return
+	var original = match_state.duplicate(true)
+	field.present(engine, match_state, "", {})
+	for dimensions in [Vector2(240,160), Vector2(360,230), Vector2(640,420), Vector2(960,540)]:
+		field.size = dimensions
+		field.reset_camera()
+		var labels = field._wizards.labels(field, match_state)
+		check(labels.size() == 7, "all seven named wizards")
+		var previous: Array = []
+		for label in labels:
+			var detail = "%s at %s, bounds %s" % [label.text, dimensions, label.bounds]
+			check(label.visible and Rect2(Vector2.ZERO, dimensions).encloses(label.bounds), "complete label in frame: " + detail)
+			check(not previous.any(func(r): return r.intersects(label.bounds)), "separate wizard labels: " + detail)
+			previous.append(label.bounds)
+		for i in range(7):
+			var seat = Wizards.seat(field.radius, i)
+			var foot = field.project(seat)
+			var hat = foot + Vector2.UP * 40 * field.field_scale / 32.0
+			check(seat.length() > field.radius and Rect2(Vector2.ZERO, dimensions).has_point(hat)
+				and Rect2(Vector2.ZERO, dimensions).has_point(foot), "default frame contains exterior wizard %d" % i)
+			field.select_at(foot)
+			check(chosen.back() == {}, "wizard has no fighter hitbox")
+	field.pan_by(Vector2(-30,20))
+	field.zoom_at(field.center,2)
+	var world = Wizards.seat(field.radius, 4)
+	check(field.world_point(field.project(world)).is_equal_approx(world), "wizard uses field camera transform")
+	field.notice_cast("stone", {})
+	check(field._wizards.player_light > 0 and match_state == original, "player staff flashes without mutating simulation")
+	var npc: Dictionary = match_state.opponents[0]
+	match_state.status = "paused"
+	npc.lastAction = {"kind":"cast", "time":match_state.time}
+	field.present(engine, match_state, "", {})
+	check(field._wizards.npc_lights.get(npc.id) == 1.0, "NPC staff flashes on cast")
+	field._wizards.npc_pulses[npc.id].custom_step(1.0)
+	field.present(engine, match_state, "", {})
+	check(field._wizards.npc_lights.get(npc.id) == 0.0, "paused simulation permits visual fade without replay")
+	field.present(engine, engine.create_arena(1), "", {})
+	check(field._wizards.player_light == 0 and field._wizards.seen_casts.is_empty(), "new match clears staff flashes")
+	field.size = Vector2.ONE
+	check(field._wizards.labels(field, field._state).all(func(p): return not p.visible), "one-pixel layout limit hides labels too large to fit")
 
 func prepare(id: String) -> void:
 	state.hand[0].cardId = id

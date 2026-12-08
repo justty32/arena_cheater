@@ -9,7 +9,7 @@ const Paint = preload("field_paint.gd")
 const Puppet = preload("field_puppet.gd")
 const Effects = preload("field_effects.gd")
 const Labels = preload("field_labels.gd")
-
+var _wizards = preload("field_wizards.gd").new()
 var _engine: Object
 var _state: Dictionary = {}
 var _selected_id: String = ""
@@ -37,7 +37,6 @@ var _pointer = preload("field_pointer.gd").new()
 var _venue: Node2D
 var preview_message: String = ""
 var _labels = Labels.new()
-
 var center: Vector2
 var field_scale: float = 1.0
 var radius: float = 7.5
@@ -67,10 +66,13 @@ func present(engine, state: Dictionary, selected_id: String, card: Dictionary) -
 	var new_battle: bool = not is_same(_state, state) or float(state.get("time", 0.0)) < sim_time
 	if new_battle or _supported_id != support:
 		_labels.reset()
+	if new_battle:
+		_wizards.reset()
 	if new_battle or _card.get("id") != card.get("id"):
 		clear_interaction()
 	_engine = engine
 	_state = state
+	_wizards.observe(self, state)
 	_selected_id = selected_id
 	_supported_id = support
 	_card = card
@@ -92,10 +94,10 @@ func present(engine, state: Dictionary, selected_id: String, card: Dictionary) -
 func _update_projection() -> void:
 	var previous: Vector2 = center
 	var previous_scale: float = field_scale
-	center = Vector2(size.x * 0.5, size.y * 0.53) + pan_offset
+	center = Vector2(size.x * 0.5, size.y * 0.52) + pan_offset
 	var radius_ratio: float = 7.5 / maxf(radius, 0.1)
-	field_scale = maxf(0.01, minf((size.x - 40.0) / 19.0,
-		(size.y - 35.0) / 14.5) * radius_ratio) * zoom
+	field_scale = maxf(0.01, minf((size.x - 64.0) / 20.0,
+		(size.y - 78.0) / 16.6) * radius_ratio) * zoom
 	if _venue != null and (previous != center or previous_scale != field_scale):
 		_venue.queue_redraw()
 	queue_redraw()
@@ -252,12 +254,16 @@ func clear_interaction() -> void:
 func _draw_venue() -> void:
 	Paint.venue(_venue,self)
 
+func notice_cast(_card_id: String, _target: Dictionary) -> void:
+	_wizards.notice(self)
+
 func _draw() -> void:
 	if size.x <= 0.0 or size.y <= 0.0:
 		return
 	Paint.flames(self)
 	if _state.is_empty():
 		return
+	_wizards.paint(self, _state)
 	Effects.traps(self, _state.get("traps", []))
 	Effects.preview(self,_engine,_card,preview,_aim)
 	var highlighted: Array = preview.get("affected",[])

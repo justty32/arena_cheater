@@ -12,11 +12,7 @@
 
 ## 開發與發布狀態
 
-對手巫師與戰前介面已接入，本機驗收進行中，正式站發布狀態待主控更新。巫師職業能力與養成仍待後續。
-
-Godot／GDScript 移植已完成本機 headless 驗證。主線通過核心 103 案（含舊版 parity）與 UI 121 項檢查。乾淨無 Node 副本也通過匯入和當時的 UI 117 項檢查。最新 Windows PCK 在無原始碼目錄通過圓場與經典模式從按下開始到結算的驗證。指令見 [開發環境](wf/workflows/dev-env.md)，日誌與驗收範圍見 [驗證](wf/workflows/testing.md)。
-
-舊 TypeScript／Vite 程式與測試保留供對照。先前的 Godot 字型修正版（`bc4e980`）已發布至 GitHub Pages。Windows 原生 Chrome headless 載入與啟動通過，主線從主遊戲截圖確認中文可讀。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。 [部署紀錄](https://github.com/justty32/arena_cheater/actions/runs/47963012654)
+戰前介面與 AI 對手已隨 `d6f3204` 發布並通過初驗。新增的場邊視覺已接入本機版本，玩家與 NPC 巫師會站在場邊，顯示支持對象並在出手時亮起。這批視覺仍待驗收與部署。 [正式站](https://justty32.github.io/arena_cheater/)｜[驗證與部署紀錄](wf/workflows/testing.md)｜[開發環境](wf/workflows/dev-env.md)
 
 ## 專案文件
 

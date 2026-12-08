@@ -89,6 +89,7 @@ func _ready() -> void:
 	hand = UI.add(hand_layout,Hand.new(),"Hand")
 	hand.feedback.connect(func(message): feedback.text = message)
 	hand.changed.connect(refresh)
+	hand.cast_committed.connect(field.notice_cast)
 	hand.confirm_requested.connect(func(): field.confirm_saved_target())
 	sidebar = UI.add(workspace,VBoxContainer.new(),"Sidebar")
 	sidebar.size_flags_horizontal = Control.SIZE_EXPAND_FILL

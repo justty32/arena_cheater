@@ -15,6 +15,7 @@
 | 圓場介面與手牌 | [arena_view.gd](../../../src/Godot/arena_view.gd)、[arena_hand.gd](../../../src/Godot/arena_hand.gd)、[hand_cards.gd](../../../src/Godot/hand_cards.gd)、[hand_resources.gd](../../../src/Godot/hand_resources.gd) | 組裝場景與 HUD、管理四槽手牌分頁及付款與換石、呈現石盤及資源摘要。 |
 | 圓場輸入 | [arena_controls.gd](../../../src/Godot/arena_controls.gd)、[input_config.gd](../../../src/Godot/Input/input_config.gd)、[settings_panel.gd](../../../src/Godot/Input/settings_panel.gd) | 命名動作、情境路由、改鍵衝突、操作設定及本機保存。 |
 | 場地視角與瞄準 | [arena_field.gd](../../../src/Godot/Field/arena_field.gd)、[field_pointer.gd](../../../src/Godot/Field/field_pointer.gd)、[field_aim.gd](../../../src/Godot/Field/field_aim.gd) | 投影與縮放、點選和平移手勢、觸控目標保存、施法預覽與驗證。 |
+| 場邊巫師繪圖 | [field_wizards.gd](../../../src/Godot/Field/field_wizards.gd) | 以場地投影繪製玩家與 NPC 巫師、支持標籤、出手亮起與退出灰化。玩家成功出牌後，手牌的 `cast_committed` 經圓場視圖接到 Field，只觸發視覺。NPC 亮起讀取既有行動紀錄。 |
 | 介面布局 | [arena_layout.gd](../../../src/Godot/Layout/arena_layout.gd)、[layout_panel.gd](../../../src/Godot/Layout/layout_panel.gd)、[layout_store.gd](../../../src/Godot/Layout/layout_store.gd) | 組裝面板與模組，管理折疊、比例與保存。幾何模組負責浮動位置、停靠排列與場地可用空間，手勢模組處理拖曳、調整尺寸及停靠。 |
 | UI 字型 | [Arena Sans TC](../../../assets/fonts/README.md)、[共用 theme](../../../src/Godot/widgets.gd)、[子集重建工具](../../../tools/subset-ui-font.py)、[缺字 runner](../../../tests/GodotUI/font.gd) | 共用 theme 預載隨附的繁體字型。介面文字變更後重建字型子集，並停用系統字型 fallback 驗證字元覆蓋。 |
 | 經典棋盤 | [battle_engine.gd](../../../src/Classic/battle_engine.gd)、[classic_view.gd](../../../src/Godot/Classic/classic_view.gd) | 雙方／四方即時戰鬥、格位、資源、投射物和棋盤操作。 |
