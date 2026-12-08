@@ -1,0 +1,150 @@
+{
+ "contract": "wf-table/1",
+ "source": "testing.md",
+ "extracted": "2026-12-08",
+ "link_columns": [
+  "runner_path",
+  "details_path"
+ ],
+ "columns": [
+  "id",
+  "scope",
+  "status",
+  "result",
+  "evidence",
+  "runner_path",
+  "details_path"
+ ],
+ "rows": [
+  {
+   "id": "import",
+   "scope": "Godot 匯入",
+   "status": "passed",
+   "result": "匯入完成，stderr 空。",
+   "evidence": "b53c5e27cb5b48aea04f7092de19b751",
+   "runner_path": "",
+   "details_path": ""
+  },
+  {
+   "id": "core",
+   "scope": "核心與舊版 parity",
+   "status": "passed",
+   "result": "103 案，0 失敗。",
+   "evidence": "14002358f02a47bd87f31d793d1e8cb9",
+   "runner_path": "../../tests/GodotCore/run.gd",
+   "details_path": ""
+  },
+  {
+   "id": "npc",
+   "scope": "原有對手巫師回歸",
+   "status": "passed",
+   "result": "463 項，0 失敗。",
+   "evidence": "4f0b28b1b2dd4f67b3f86f5eaef2e030",
+   "runner_path": "../../tests/GodotCore/opponent_cases.gd",
+   "details_path": ""
+  },
+  {
+   "id": "strategy",
+   "scope": "策略固定場景",
+   "status": "passed",
+   "result": "最終加 --benchmark 共 72 項，0 失敗。",
+   "evidence": "1406ce7d7aca4192be9c86c4f70bf62f",
+   "runner_path": "../../tests/GodotCore/opponent_strategy_cases.gd",
+   "details_path": ""
+  },
+  {
+   "id": "benchmark",
+   "scope": "六席同時決策合成壓力",
+   "status": "passed",
+   "result": "120 個樣本，p95 27,861 µs、p99 42,466 µs、最大 42,934 µs。",
+   "evidence": "1406ce7d7aca4192be9c86c4f70bf62f",
+   "runner_path": "../../tests/GodotCore/opponent_strategy_cases.gd",
+   "details_path": "../org/qa/assets/opponent-evaluation.md"
+  },
+  {
+   "id": "strategy-negative",
+   "scope": "策略 runner 負向自測",
+   "status": "expected_failure",
+   "result": "故意觸發失敗，按預期退出 1。",
+   "evidence": "e84efbcbb957465b9240f083341030ab",
+   "runner_path": "../../tests/GodotCore/opponent_strategy_cases.gd",
+   "details_path": ""
+  },
+  {
+   "id": "ui",
+   "scope": "UI 整合",
+   "status": "passed",
+   "result": "223 項，0 失敗，stderr 空。",
+   "evidence": "fb40ace09c2641dcb87dbe7a761558e8",
+   "runner_path": "../../tests/GodotUI/run.gd",
+   "details_path": ""
+  },
+  {
+   "id": "pregame",
+   "scope": "戰前介面",
+   "status": "passed",
+   "result": "67 項，0 失敗，stderr 空。",
+   "evidence": "cf39899b27894b56bf8070a116dc0d29",
+   "runner_path": "../../tests/GodotUI/pregame_cases.gd",
+   "details_path": ""
+  },
+  {
+   "id": "font",
+   "scope": "UI 字型",
+   "status": "passed",
+   "result": "47 份腳本、516 個不同中文字，0 失敗，stderr 空。隨附字型 178,128 bytes。",
+   "evidence": "7815b7a1e3354e949455088b700f2ec6",
+   "runner_path": "../../tests/GodotUI/font.gd",
+   "details_path": ""
+  },
+  {
+   "id": "candidate",
+   "scope": "新版固定矩陣",
+   "status": "passed",
+   "result": "新版 60 局皆完成結算且通過玩家資源隔離檢查。零對手 12 局除耗時外逐欄一致。到期 tick 尾部及地面牌分布的變化見 QA 對照。 Seed 99 另做三輪定點複測，78.88 ms 未重現。六席 hard 同時到期的尾部仍列效能追蹤，複測與原矩陣分開保存。",
+   "evidence": {
+    "comparison": "opponent-evaluation-comparison.json",
+    "batches": 10,
+    "cases": 60
+   },
+   "runner_path": "../../tests/GodotCore/opponent_evaluation.gd",
+   "details_path": "../org/qa/assets/opponent-evaluation.md"
+  },
+  {
+   "id": "pck-export",
+   "scope": "Windows PCK 匯出",
+   "status": "passed",
+   "result": "本輪 Windows PCK 匯出完成，stderr 空。",
+   "evidence": "c0be3286e4d24a2a9fc86092444476c6",
+   "runner_path": "",
+   "details_path": ""
+  },
+  {
+   "id": "pck-packed",
+   "scope": "Windows PCK 隔離跑版",
+   "status": "passed",
+   "result": "本輪 Windows PCK 隔離跑版，圓場與經典兩種模式均通過，stderr 空。",
+   "evidence": "2301a55ec9644d3289b797173ce5f554",
+   "runner_path": "../../tests/GodotUI/packed.gd",
+   "details_path": ""
+  },
+  {
+   "id": "ci",
+   "scope": "GitHub Actions 與 Pages 部署",
+   "status": "pending",
+   "result": "待本輪部署。",
+   "evidence": "",
+   "runner_path": "",
+   "details_path": ""
+  },
+  {
+   "id": "live",
+   "scope": "Pages 正式站",
+   "status": "pending",
+   "result": "待新版部署後補正式站證據。",
+   "evidence": "",
+   "runner_path": "",
+   "details_path": ""
+  }
+ ]
+}

@@ -1,101 +1,181 @@
 extends RefCounted
 
+const Resources = preload("arena_opponent_resources.gd")
+const Geometry = preload("arena_opponent_geometry.gd")
+const Tactics = preload("arena_opponent_tactics.gd")
+
 static func choose_offer(engine, session: Dictionary, ally: Dictionary, candidates: Array) -> int:
-	# Model the next decision with offer indices as temporary hand IDs.
-	# choose() only reads inventory and world state.
 	var preview = session.duplicate()
+	# A standalone offer preview may omit empty world collections.
+	preview.get_or_add("items", [])
+	preview.get_or_add("traps", [])
 	preview.erase("pendingDeliberation")
 	preview.status = "running"
 	preview.hand = []
+	var counts = Resources.inventory(session.stones)
 	var easiest = 0
 	var least_missing = INF
-	var colors: Dictionary = {}
-	for stone in session.stones:
-		colors[stone.color] = colors.get(stone.color, 0) + 1
 	for i in range(candidates.size()):
 		preview.hand.append({"id": i, "cardId": candidates[i]})
-		var cost: Dictionary = engine.cards[candidates[i]].cost
-		var total: int = cost.generic
-		var missing_colors = 0
-		for color in cost.colored:
-			total += int(cost.colored[color])
-			missing_colors += maxi(0, cost.colored[color] - colors.get(color, 0))
-		var missing = maxi(missing_colors, total - session.stones.size())
+		var missing = Resources.missing(engine.cards[candidates[i]].cost, counts, session.stones.size())
 		if missing < least_missing:
 			least_missing = missing
 			easiest = i
-	var best = choose(engine, preview, ally)
-	return best.get("handId", easiest)
+	return choose(engine, preview, ally).get("handId", easiest)
 
 static func choose(engine, session: Dictionary, ally: Dictionary) -> Dictionary:
+	return plan(engine, session, ally, false).get("play", {})
+
+static func plan(engine, session: Dictionary, ally: Dictionary, allow_exchange: bool) -> Dictionary:
+	var context = Tactics.assess(engine, session, ally)
 	var best: Dictionary = {}
-	for hand_card in session.hand:
-		var card: Dictionary = engine.cards[hand_card.cardId]
-		var payment = engine.find_payment(session, card.cost)
-		if payment == null:
-			continue
-		for candidate in _candidates(engine, session, ally, card):
-			if candidate.score <= best.get("score", -INF):
+	var keep = {}
+	var options = {}
+	var waiting_for_window = false
+	for entry in session.hand:
+		var card: Dictionary = engine.cards[entry.cardId]
+		if not options.has(card.id):
+			options[card.id] = _options(engine, session, ally, card, context)
+		var payment = Resources.payment(engine, session, entry)
+		if payment != null and card.target == "ground" and not engine.throw_profiles[card.id].disposable:
+			if _pickup_delay(engine, session, ally) > 0 and options[card.id].is_empty():
+				# Hold equipment only if recovery would actually open a safe delivery.
+				var recovered = ally.duplicate()
+				recovered.pose = "idle"
+				if not _equipment(engine, session, recovered, card).is_empty():
+					waiting_for_window = true
+		keep[entry.id] = 0.0
+		for candidate in options[card.id]:
+			keep[entry.id] = maxf(keep[entry.id], candidate.score)
+			if payment == null or candidate.score <= 0:
 				continue
-			if engine.validate_card_play(session, hand_card.id, candidate.target, payment).ok:
-				best = candidate
-				best.merge({"handId": hand_card.id, "cardId": card.id, "payment": payment})
-	return best
+			if not best.is_empty():
+				var rescue: bool = candidate.get("rescue", false)
+				var prior_rescue: bool = best.get("rescue", false)
+				if prior_rescue and not rescue:
+					continue
+				if prior_rescue == rescue and best.score > candidate.score:
+					continue
+				if prior_rescue == rescue and best.score == candidate.score:
+					var prevented: float = candidate.get("prevented", 0.0)
+					var previous: float = best.get("prevented", 0.0)
+					if prevented < previous or (prevented == previous and best.handId <= entry.id):
+						continue
+			if engine.validate_card_play(session, entry.id, candidate.target, payment).ok:
+				best = candidate.duplicate()
+				best.merge({"handId": entry.id, "cardId": card.id, "payment": payment})
+	if not best.is_empty():
+		return {"play": best}
+	if allow_exchange and not waiting_for_window:
+		return {"exchange": Resources.exchange(engine, session, keep)}
+	return {}
 
 static func _option(target: Dictionary, label: String, score: float) -> Dictionary:
 	return {"target": target, "label": label, "score": score}
 
-static func _candidates(engine, session: Dictionary, ally: Dictionary, card: Dictionary) -> Array:
+static func _options(engine, state: Dictionary, ally: Dictionary, card: Dictionary, ctx: Dictionary) -> Array:
 	if card.target == "self":
-		if card.id == "intuition" and session.knownUpcomingCount > 0:
+		if card.id == "intuition" and state.knownUpcomingCount > 0:
 			return []
-		return [_option({}, session.name, 25)]
+		return [_option({}, state.name, 1)]
 	if card.id == "growth":
-		return [_option({"fighterId": ally.id}, ally.name, 65 + ally.maxHp - ally.hp)]
+		var heal = _option({"fighterId": ally.id}, ally.name, Tactics.heal_value(engine, ctx, ally))
+		var after = minf(ally.maxHp, ally.hp + engine.balance.growthHeal)
+		heal.rescue = ctx.inFlight >= ally.hp and ctx.incoming < after
+		return [heal]
 	if card.id == "bloodlust":
-		if engine.has_buff(ally, "bloodlust"):
-			return []
-		return [_option({"fighterId": ally.id}, ally.name, 55)]
+		return [_option({"fighterId": ally.id}, ally.name, Tactics.buff_value(engine, ctx, state, ally))]
 	if card.target == "ground" and not engine.throw_profiles[card.id].disposable:
-		return _equipment(engine, session, ally, card)
+		return _equipment(engine, state, ally, card)
 	var options: Array = []
-	for enemy in session.fighters:
-		if enemy.hp <= 0 or enemy.id == ally.id:
-			continue
-		var point = {"x": enemy.x, "y": enemy.y}
-		var priority: float = 8.0 / (1 + engine.distance(ally, enemy)) + 5.0 * (1 - enemy.hp / enemy.maxHp)
+	if card.target == "area":
+		for center in Geometry.area_centers(engine, ctx.enemies, ally, card):
+			var hits: Array = engine.area_spell_targets(state.fighters, card, center)
+			if hits.is_empty() or hits.has(ally):
+				continue
+			var value = 0.0
+			var prevented = 0.0
+			for enemy in hits:
+				value += Tactics.damage_value(engine, ctx, enemy, card.damage)
+				if enemy.hp <= card.damage:
+					prevented += float(ctx.attacks.get(enemy.id, 0.0))
+			var option = _option(center, hits[0].name, value)
+			option.prevented = prevented
+			options.append(option)
+		return options
+	for enemy in ctx.enemies:
 		match card.target:
 			"fighter":
-				options.append(_option({"fighterId": enemy.id}, enemy.name, 50 + priority))
-			"area":
-				var hits: Array = engine.area_spell_targets(session.fighters, card, point)
-				if not hits.is_empty() and not hits.has(ally):
-					options.append(_option(point, enemy.name, 42 + 10 * hits.size() + priority))
+				var score = Tactics.damage_value(engine, ctx, enemy, engine.balance.lightningDamage)
+				var option = _option({"fighterId": enemy.id}, enemy.name, score)
+				if enemy.hp <= engine.balance.lightningDamage:
+					option.prevented = ctx.attacks.get(enemy.id, 0.0)
+				options.append(option)
 			"trap":
-				if engine.distance(point, ally) > engine.spike_pit_radius + ally.radius:
-					if not session.traps.any(func(t): return engine.distance(t, point) < engine.spike_pit_radius):
-						options.append(_option(point, enemy.name, 38 + priority))
+				var aim = Geometry.predicted(engine, state, enemy, engine.balance.trapArm)
+				var supporter = Geometry.predicted(engine, state, ally, engine.balance.trapArm)
+				if engine.distance(aim, supporter) <= engine.spike_pit_radius + ally.radius:
+					continue
+				if state.traps.any(func(t): return engine.distance(t, aim) < engine.spike_pit_radius):
+					continue
+				if engine.is_trap_target(card, aim):
+					options.append(_option(aim, enemy.name, Tactics.trap_value(engine, ctx, state, card, enemy)))
 			"ground":
-				var contact = engine.preview_throw_contact(card, point, session.fighters)
-				if contact != null and contact.id == enemy.id:
-					options.append(_option(point, enemy.name, 43 + priority))
+				var aim = Geometry.predicted(engine, state, enemy, Geometry.flight_duration(engine, enemy))
+				if not engine.is_throwable_target(card, aim):
+					continue
+				var duration = Geometry.flight_duration(engine, aim)
+				var first = Geometry.first_fighter(engine, state, aim, duration)
+				if first == null or first.id != enemy.id:
+					continue
+				var score = Tactics.projectile_value(engine, ctx, state, card, enemy)
+				if Geometry.crosses_item(engine, state, aim, duration):
+					score *= 0.25
+				options.append(_option(aim, enemy.name, score / (1.0 + duration)))
 	return options
 
-static func _equipment(engine, session: Dictionary, ally: Dictionary, card: Dictionary) -> Array:
+static func _pickup_delay(engine, state: Dictionary, ally: Dictionary) -> float:
+	if ally.pose not in ["fallen", "rising", "airborne"]:
+		return 0.0
+	var ready_at: float = ally.poseUntil
+	if ally.pose == "airborne":
+		ready_at += engine.balance.fallenDuration
+	if ally.pose != "rising":
+		ready_at += engine.balance.risingDuration
+	return maxf(0.0, ready_at - state.time)
+
+static func _equipment(engine, state: Dictionary, ally: Dictionary, card: Dictionary) -> Array:
 	if not engine.can_equip(ally, card.id):
 		return []
-	var options: Array = []
+	var duration = Geometry.flight_duration(engine, ally)
+	var delay = _pickup_delay(engine, state, ally)
+	var dest = Geometry.predicted(engine, state, ally, duration)
 	var gap: float = ally.radius + engine.balance.pickupGap
+	for item in state.items:
+		if item.weapon == card.id and engine.distance({"x": item.toX, "y": item.toY}, dest) <= gap:
+			return []
+	var options: Array = []
 	for offset in [Vector2.ZERO, Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-		var point = {"x": ally.x + offset.x * gap * 0.95, "y": ally.y + offset.y * gap * 0.95}
-		if not engine.is_throwable_target(card, point):
+		var aim = {"x": dest.x + offset.x * gap * 0.95, "y": dest.y + offset.y * gap * 0.95}
+		if not engine.is_throwable_target(card, aim):
 			continue
-		var first = engine.preview_throw_contact(card, point, session.fighters)
+		duration = Geometry.flight_duration(engine, aim)
+		if delay > duration:
+			continue
+		var first = Geometry.first_fighter(engine, state, aim, duration)
 		if first != null and (first.id != ally.id or engine.throw_profiles[card.id].damage > 0):
 			continue
-		var distance: float = engine.distance(ally, point)
-		var rival_nearer = session.fighters.any(func(f):
-			return f.id != ally.id and engine.can_equip(f, card.id) and engine.distance(f, point) <= distance)
-		if not rival_nearer:
-			options.append(_option(point, ally.name, 51 - distance))
+		if Geometry.crosses_item(engine, state, aim, duration):
+			continue
+		var d: float = engine.distance(Geometry.predicted(engine, state, ally, duration), aim)
+		if d > gap:
+			continue
+		var contested = false
+		for rival in state.fighters:
+			if rival.id != ally.id and engine.can_equip(rival, card.id):
+				if engine.distance(Geometry.predicted(engine, state, rival, duration), aim) <= d:
+					contested = true
+					break
+		if not contested:
+			options.append(_option(aim, ally.name, engine.attack_damage(ally) / (1 + d + duration)))
 	return options

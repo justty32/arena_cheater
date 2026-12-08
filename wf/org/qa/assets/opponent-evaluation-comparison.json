@@ -1,0 +1,1094 @@
+{
+ "contract": "wf-table/1",
+ "source": "opponent-evaluation.md",
+ "extracted": "2026-12-08",
+ "baselineRevision": "06016fe",
+ "reportSchemaVersion": 1,
+ "matrix": {
+  "configurations": [
+   [
+    0,
+    "normal"
+   ],
+   [
+    3,
+    "normal"
+   ],
+   [
+    3,
+    "hard"
+   ],
+   [
+    6,
+    "normal"
+   ],
+   [
+    6,
+    "hard"
+   ]
+  ],
+  "player_commands": 0,
+  "seeds": [
+   1,
+   2,
+   7,
+   42,
+   99,
+   2026,
+   73021,
+   73022,
+   81203,
+   195101,
+   20261029,
+   4294967295
+  ],
+  "support": "same fighter for all configurations of each seed; rotates through the seven entry IDs",
+  "total_matches": 60
+ },
+ "environment": {
+  "display": "headless",
+  "engine": "4.7.2-stable (official)",
+  "os": "Windows",
+  "tick_seconds": 0.03333333333333333,
+  "window_ticks_cap": 60
+ },
+ "pairedMatches": 60,
+ "zeroOpponentIdenticalExcludingTiming": 12,
+ "candidateBatches": [
+  {
+   "offset": 0,
+   "matches": 6,
+   "wallMs": 26189,
+   "logId": "1edbc98db88f468cafc1528f46c4d5cb",
+   "rawFilename": "candidate-00-06-2026-12-08T04-52-33-18940.json"
+  },
+  {
+   "offset": 6,
+   "matches": 6,
+   "wallMs": 17347,
+   "logId": "a41bbbb2de2845e091f1d71978ffeccf",
+   "rawFilename": "candidate-06-06-2026-12-08T04-53-39-9244.json"
+  },
+  {
+   "offset": 12,
+   "matches": 6,
+   "wallMs": 20139,
+   "logId": "ac7cb74c28fb45d38c2e5ae8d65c4029",
+   "rawFilename": "candidate-12-06-2026-12-08T04-54-00-18696.json"
+  },
+  {
+   "offset": 18,
+   "matches": 6,
+   "wallMs": 21577,
+   "logId": "dc068f1483af4d7ca37d6ebeb0de7194",
+   "rawFilename": "candidate-18-06-2026-12-08T04-54-23-17084.json"
+  },
+  {
+   "offset": 24,
+   "matches": 6,
+   "wallMs": 21756,
+   "logId": "b0f760e778e14b28bab8398270b11936",
+   "rawFilename": "candidate-24-06-2026-12-08T04-54-46-25860.json"
+  },
+  {
+   "offset": 30,
+   "matches": 6,
+   "wallMs": 22328,
+   "logId": "deaf44633c0d45f59371e74d500c2f4f",
+   "rawFilename": "candidate-30-06-2026-12-08T04-55-10-8820.json"
+  },
+  {
+   "offset": 36,
+   "matches": 6,
+   "wallMs": 21965,
+   "logId": "2dcbd66c18774126b94c12700062829a",
+   "rawFilename": "candidate-36-06-2026-12-08T04-55-33-27204.json"
+  },
+  {
+   "offset": 42,
+   "matches": 6,
+   "wallMs": 31330,
+   "logId": "5a053e06f7f34368a8782c735a93f8b0",
+   "rawFilename": "candidate-42-06-2026-12-08T04-56-05-11556.json"
+  },
+  {
+   "offset": 48,
+   "matches": 6,
+   "wallMs": 27004,
+   "logId": "a2ced1940a6d49e3b8158b3ebda783d4",
+   "rawFilename": "candidate-48-06-2026-12-08T04-56-34-11080.json"
+  },
+  {
+   "offset": 54,
+   "matches": 6,
+   "wallMs": 18040,
+   "logId": "343f7b7d0cf14982a812e39ca1305981",
+   "rawFilename": "candidate-54-06-2026-12-08T04-56-53-2060.json"
+  }
+ ],
+ "rawDirectory": ".tools/opponent-evaluation",
+ "candidateBatchWallMsTotal": 227675,
+ "columns": [
+  "configuration",
+  "matched",
+  "baseline",
+  "candidate"
+ ],
+ "rows": [
+  {
+   "configuration": "0/normal",
+   "matched": 12,
+   "baseline": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 247.231,
+    "outcomes": {
+     "playerSupportedWins": 2,
+     "opponentSupportedWins": 0,
+     "unsupportedWins": 10,
+     "draws": 0,
+     "reasons": {
+      "last-survivor": 12
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 0,
+     "blockedByResolution": 0,
+     "casts": 0,
+     "decisionTurns": 0,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 0,
+     "redraws": 0,
+     "redrawsWithProbedAlternative": 0,
+     "skipsWithProbedAlternative": 0,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": null,
+    "distinctCastCards": 0,
+    "castByCard": {},
+    "castByTargetKind": {},
+    "redrawByCard": {},
+    "probedAlternativeByCard": {},
+    "timings": {
+     "window2sUs": {
+      "count": 1477,
+      "p95": 83845,
+      "p99": 131713,
+      "max": 172324
+     },
+     "dueTickUs": {
+      "count": 0,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "fullSeatDueTickUs": {
+      "count": 0,
+      "p95": null,
+      "p99": null,
+      "max": null
+     }
+    }
+   },
+   "candidate": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 247.231,
+    "outcomes": {
+     "playerSupportedWins": 2,
+     "opponentSupportedWins": 0,
+     "unsupportedWins": 10,
+     "draws": 0,
+     "reasons": {
+      "last-survivor": 12
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 0,
+     "blockedByResolution": 0,
+     "casts": 0,
+     "decisionTurns": 0,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 0,
+     "redraws": 0,
+     "redrawsWithProbedAlternative": 0,
+     "skipsWithProbedAlternative": 0,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": null,
+    "distinctCastCards": 0,
+    "castByCard": {},
+    "castByTargetKind": {},
+    "redrawByCard": {},
+    "probedAlternativeByCard": {},
+    "timings": {
+     "window2sUs": {
+      "count": 1477,
+      "p95": 66570,
+      "p99": 95187,
+      "max": 154118
+     },
+     "dueTickUs": {
+      "count": 0,
+      "p95": null,
+      "p99": null,
+      "max": null
+     },
+     "fullSeatDueTickUs": {
+      "count": 0,
+      "p95": null,
+      "p99": null,
+      "max": null
+     }
+    }
+   }
+  },
+  {
+   "configuration": "3/normal",
+   "matched": 12,
+   "baseline": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 270.039,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 10,
+     "unsupportedWins": 2,
+     "draws": 0,
+     "reasons": {
+      "last-survivor": 5,
+      "hp-ratio": 7
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 0,
+     "blockedByResolution": 12,
+     "casts": 1073,
+     "decisionTurns": 1782,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 0,
+     "redraws": 709,
+     "redrawsWithProbedAlternative": 0,
+     "skipsWithProbedAlternative": 0,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.6021324354657688,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "bloodlust": 90,
+     "intuition": 107,
+     "lightning": 112,
+     "shield": 35,
+     "spike-pit": 107,
+     "stone": 64,
+     "sword": 12,
+     "bear-trap": 99,
+     "deliberate": 97,
+     "dung": 61,
+     "growth": 108,
+     "lightning-rain": 93,
+     "spear": 11,
+     "divine-wrath": 30,
+     "pot": 19,
+     "bow": 9,
+     "club": 5,
+     "hatchet": 14
+    },
+    "castByTargetKind": {
+     "fighter": 310,
+     "ground": 230,
+     "self": 204,
+     "trap": 206,
+     "area": 123
+    },
+    "redrawByCard": {
+     "bloodlust": 15,
+     "club": 86,
+     "divine-wrath": 60,
+     "lightning": 6,
+     "lightning-rain": 13,
+     "pot": 73,
+     "shield": 57,
+     "bow": 80,
+     "dung": 39,
+     "hatchet": 74,
+     "spear": 75,
+     "sword": 83,
+     "stone": 35,
+     "growth": 5,
+     "deliberate": 6,
+     "intuition": 2
+    },
+    "probedAlternativeByCard": {},
+    "timings": {
+     "window2sUs": {
+      "count": 1615,
+      "p95": 76856,
+      "p99": 119342,
+      "max": 243664
+     },
+     "dueTickUs": {
+      "count": 775,
+      "p95": 10448,
+      "p99": 15649,
+      "max": 29388
+     },
+     "fullSeatDueTickUs": {
+      "count": 387,
+      "p95": 11677,
+      "p99": 16760,
+      "max": 26291
+     },
+     "worstDueTickMatch": {
+      "index": 26,
+      "seed": 2026,
+      "us": 29388
+     }
+    }
+   },
+   "candidate": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 274.875,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 11,
+     "unsupportedWins": 1,
+     "draws": 0,
+     "reasons": {
+      "hp-ratio": 7,
+      "last-survivor": 5
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 2,
+     "blockedByResolution": 13,
+     "casts": 1164,
+     "decisionTurns": 1908,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 0,
+     "redraws": 744,
+     "redrawsWithProbedAlternative": 0,
+     "skipsWithProbedAlternative": 0,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.610062893081761,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "growth": 123,
+     "intuition": 107,
+     "lightning": 119,
+     "shield": 35,
+     "spike-pit": 114,
+     "stone": 51,
+     "sword": 16,
+     "bear-trap": 107,
+     "bloodlust": 121,
+     "deliberate": 106,
+     "divine-wrath": 72,
+     "dung": 52,
+     "lightning-rain": 109,
+     "spear": 10,
+     "pot": 2,
+     "bow": 6,
+     "club": 5,
+     "hatchet": 9
+    },
+    "castByTargetKind": {
+     "fighter": 363,
+     "ground": 186,
+     "self": 213,
+     "trap": 221,
+     "area": 181
+    },
+    "redrawByCard": {
+     "club": 92,
+     "divine-wrath": 4,
+     "lightning-rain": 9,
+     "pot": 95,
+     "shield": 69,
+     "spear": 86,
+     "bow": 94,
+     "hatchet": 85,
+     "intuition": 6,
+     "lightning": 1,
+     "sword": 93,
+     "stone": 53,
+     "dung": 54,
+     "growth": 2,
+     "deliberate": 1
+    },
+    "probedAlternativeByCard": {},
+    "timings": {
+     "window2sUs": {
+      "count": 1647,
+      "p95": 63129,
+      "p99": 98850,
+      "max": 174620
+     },
+     "dueTickUs": {
+      "count": 813,
+      "p95": 14357,
+      "p99": 28031,
+      "max": 40401
+     },
+     "fullSeatDueTickUs": {
+      "count": 398,
+      "p95": 15955,
+      "p99": 30287,
+      "max": 38806
+     },
+     "worstDueTickMatch": {
+      "index": 1,
+      "seed": 1,
+      "us": 40401
+     }
+    }
+   }
+  },
+  {
+   "configuration": "3/hard",
+   "matched": 12,
+   "baseline": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 263.256,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 12,
+     "unsupportedWins": 0,
+     "draws": 0,
+     "reasons": {
+      "last-survivor": 5,
+      "hp-ratio": 7
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 1,
+     "blockedByResolution": 13,
+     "casts": 1847,
+     "decisionTurns": 3864,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 642,
+     "redraws": 1375,
+     "redrawsWithProbedAlternative": 2,
+     "skipsWithProbedAlternative": 2,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.4780020703933747,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "bear-trap": 190,
+     "bloodlust": 182,
+     "deliberate": 187,
+     "dung": 83,
+     "growth": 189,
+     "intuition": 185,
+     "lightning": 201,
+     "shield": 41,
+     "spike-pit": 185,
+     "stone": 89,
+     "sword": 15,
+     "divine-wrath": 75,
+     "lightning-rain": 166,
+     "spear": 9,
+     "pot": 22,
+     "bow": 9,
+     "club": 5,
+     "hatchet": 14
+    },
+    "castByTargetKind": {
+     "fighter": 572,
+     "ground": 287,
+     "self": 372,
+     "trap": 375,
+     "area": 241
+    },
+    "redrawByCard": {
+     "bloodlust": 16,
+     "club": 160,
+     "divine-wrath": 98,
+     "lightning": 7,
+     "lightning-rain": 21,
+     "pot": 134,
+     "shield": 127,
+     "spear": 151,
+     "bow": 146,
+     "dung": 101,
+     "hatchet": 134,
+     "sword": 161,
+     "stone": 87,
+     "deliberate": 6,
+     "growth": 13,
+     "bear-trap": 5,
+     "spike-pit": 5,
+     "intuition": 3
+    },
+    "probedAlternativeByCard": {
+     "shield": 1,
+     "growth": 1
+    },
+    "timings": {
+     "window2sUs": {
+      "count": 1577,
+      "p95": 72458,
+      "p99": 131768,
+      "max": 191608
+     },
+     "dueTickUs": {
+      "count": 1577,
+      "p95": 10176,
+      "p99": 15267,
+      "max": 31598
+     },
+     "fullSeatDueTickUs": {
+      "count": 824,
+      "p95": 12037,
+      "p99": 17094,
+      "max": 31598
+     },
+     "worstDueTickMatch": {
+      "index": 37,
+      "seed": 73022,
+      "us": 31598
+     }
+    }
+   },
+   "candidate": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 263.3,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 12,
+     "unsupportedWins": 0,
+     "draws": 0,
+     "reasons": {
+      "last-survivor": 6,
+      "hp-ratio": 6
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 0,
+     "blockedByResolution": 12,
+     "casts": 1956,
+     "decisionTurns": 3909,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 609,
+     "redraws": 1344,
+     "redrawsWithProbedAlternative": 2,
+     "skipsWithProbedAlternative": 2,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.5003837298541827,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "bear-trap": 195,
+     "bloodlust": 213,
+     "deliberate": 186,
+     "dung": 77,
+     "growth": 206,
+     "intuition": 184,
+     "lightning": 196,
+     "shield": 37,
+     "spike-pit": 203,
+     "stone": 73,
+     "sword": 14,
+     "divine-wrath": 136,
+     "lightning-rain": 185,
+     "spear": 12,
+     "pot": 16,
+     "bow": 8,
+     "club": 4,
+     "hatchet": 11
+    },
+    "castByTargetKind": {
+     "fighter": 615,
+     "ground": 252,
+     "self": 370,
+     "trap": 398,
+     "area": 321
+    },
+    "redrawByCard": {
+     "club": 164,
+     "divine-wrath": 6,
+     "lightning-rain": 13,
+     "pot": 149,
+     "shield": 137,
+     "spear": 154,
+     "sword": 159,
+     "bow": 170,
+     "dung": 102,
+     "hatchet": 162,
+     "intuition": 5,
+     "lightning": 2,
+     "stone": 108,
+     "growth": 6,
+     "bear-trap": 2,
+     "spike-pit": 4,
+     "deliberate": 1
+    },
+    "probedAlternativeByCard": {
+     "growth": 1,
+     "dung": 1
+    },
+    "timings": {
+     "window2sUs": {
+      "count": 1578,
+      "p95": 72398,
+      "p99": 106609,
+      "max": 148760
+     },
+     "dueTickUs": {
+      "count": 1578,
+      "p95": 14036,
+      "p99": 21870,
+      "max": 78877
+     },
+     "fullSeatDueTickUs": {
+      "count": 874,
+      "p95": 14632,
+      "p99": 22939,
+      "max": 78877
+     },
+     "worstDueTickMatch": {
+      "index": 22,
+      "seed": 99,
+      "us": 78877
+     }
+    }
+   }
+  },
+  {
+   "configuration": "6/normal",
+   "matched": 12,
+   "baseline": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 257.683,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 12,
+     "unsupportedWins": 0,
+     "draws": 0,
+     "reasons": {
+      "last-survivor": 5,
+      "hp-ratio": 7
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 3,
+     "blockedByResolution": 15,
+     "casts": 1839,
+     "decisionTurns": 2967,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 0,
+     "redraws": 1128,
+     "redrawsWithProbedAlternative": 0,
+     "skipsWithProbedAlternative": 0,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.6198179979777553,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "bear-trap": 172,
+     "bloodlust": 154,
+     "growth": 177,
+     "intuition": 161,
+     "lightning": 172,
+     "pot": 85,
+     "shield": 72,
+     "spike-pit": 178,
+     "stone": 107,
+     "bow": 22,
+     "deliberate": 151,
+     "divine-wrath": 46,
+     "dung": 90,
+     "hatchet": 28,
+     "lightning-rain": 150,
+     "spear": 31,
+     "sword": 24,
+     "club": 19
+    },
+    "castByTargetKind": {
+     "fighter": 503,
+     "ground": 478,
+     "self": 312,
+     "trap": 350,
+     "area": 196
+    },
+    "redrawByCard": {
+     "bloodlust": 19,
+     "club": 126,
+     "divine-wrath": 102,
+     "lightning": 11,
+     "lightning-rain": 34,
+     "shield": 87,
+     "bow": 130,
+     "dung": 67,
+     "hatchet": 122,
+     "pot": 82,
+     "spear": 110,
+     "stone": 63,
+     "sword": 134,
+     "deliberate": 13,
+     "growth": 9,
+     "intuition": 9,
+     "bear-trap": 6,
+     "spike-pit": 4
+    },
+    "probedAlternativeByCard": {},
+    "timings": {
+     "window2sUs": {
+      "count": 1544,
+      "p95": 95299,
+      "p99": 135639,
+      "max": 228150
+     },
+     "dueTickUs": {
+      "count": 770,
+      "p95": 13676,
+      "p99": 18197,
+      "max": 25764
+     },
+     "fullSeatDueTickUs": {
+      "count": 210,
+      "p95": 14346,
+      "p99": 18197,
+      "max": 25764
+     },
+     "worstDueTickMatch": {
+      "index": 53,
+      "seed": 20261029,
+      "us": 25764
+     }
+    }
+   },
+   "candidate": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 263.747,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 12,
+     "unsupportedWins": 0,
+     "draws": 0,
+     "reasons": {
+      "hp-ratio": 8,
+      "last-survivor": 4
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 6,
+     "blockedByResolution": 17,
+     "casts": 1893,
+     "decisionTurns": 2964,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 1,
+     "redraws": 1070,
+     "redrawsWithProbedAlternative": 8,
+     "skipsWithProbedAlternative": 8,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.638663967611336,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "club": 15,
+     "intuition": 174,
+     "lightning": 164,
+     "shield": 66,
+     "spike-pit": 183,
+     "stone": 96,
+     "bear-trap": 181,
+     "bloodlust": 184,
+     "deliberate": 168,
+     "divine-wrath": 106,
+     "dung": 105,
+     "growth": 181,
+     "lightning-rain": 159,
+     "sword": 27,
+     "spear": 23,
+     "hatchet": 22,
+     "pot": 31,
+     "bow": 8
+    },
+    "castByTargetKind": {
+     "fighter": 529,
+     "ground": 393,
+     "self": 342,
+     "trap": 364,
+     "area": 265
+    },
+    "redrawByCard": {
+     "divine-wrath": 7,
+     "lightning-rain": 14,
+     "pot": 121,
+     "shield": 100,
+     "bow": 145,
+     "club": 144,
+     "dung": 62,
+     "hatchet": 130,
+     "intuition": 5,
+     "lightning": 5,
+     "spear": 121,
+     "stone": 65,
+     "sword": 141,
+     "deliberate": 3,
+     "bear-trap": 6,
+     "growth": 1
+    },
+    "probedAlternativeByCard": {
+     "shield": 8
+    },
+    "timings": {
+     "window2sUs": {
+      "count": 1581,
+      "p95": 61797,
+      "p99": 90329,
+      "max": 143183
+     },
+     "dueTickUs": {
+      "count": 790,
+      "p95": 17069,
+      "p99": 29715,
+      "max": 44356
+     },
+     "fullSeatDueTickUs": {
+      "count": 194,
+      "p95": 23275,
+      "p99": 36089,
+      "max": 44292
+     },
+     "worstDueTickMatch": {
+      "index": 3,
+      "seed": 1,
+      "us": 44356
+     }
+    }
+   }
+  },
+  {
+   "configuration": "6/hard",
+   "matched": 12,
+   "baseline": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 287.719,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 12,
+     "unsupportedWins": 0,
+     "draws": 0,
+     "reasons": {
+      "hp-ratio": 9,
+      "last-survivor": 3
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 4,
+     "blockedByResolution": 19,
+     "casts": 3144,
+     "decisionTurns": 6332,
+     "idleWithProbedAlternative": 0,
+     "malformedActionRecords": 0,
+     "noAction": 1012,
+     "redraws": 2176,
+     "redrawsWithProbedAlternative": 0,
+     "skipsWithProbedAlternative": 0,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.4965255843335439,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "bear-trap": 311,
+     "bloodlust": 308,
+     "deliberate": 294,
+     "divine-wrath": 108,
+     "dung": 159,
+     "growth": 327,
+     "intuition": 278,
+     "lightning": 318,
+     "lightning-rain": 266,
+     "shield": 85,
+     "spike-pit": 308,
+     "stone": 175,
+     "sword": 23,
+     "spear": 28,
+     "hatchet": 21,
+     "club": 17,
+     "pot": 100,
+     "bow": 18
+    },
+    "castByTargetKind": {
+     "area": 374,
+     "fighter": 953,
+     "ground": 626,
+     "self": 572,
+     "trap": 619
+    },
+    "redrawByCard": {
+     "bloodlust": 21,
+     "bow": 229,
+     "club": 255,
+     "divine-wrath": 168,
+     "hatchet": 249,
+     "lightning": 20,
+     "lightning-rain": 58,
+     "pot": 184,
+     "shield": 200,
+     "spear": 233,
+     "sword": 251,
+     "dung": 135,
+     "stone": 121,
+     "deliberate": 11,
+     "intuition": 12,
+     "growth": 13,
+     "bear-trap": 7,
+     "spike-pit": 9
+    },
+    "probedAlternativeByCard": {},
+    "timings": {
+     "window2sUs": {
+      "count": 1725,
+      "p95": 79908,
+      "p99": 121921,
+      "max": 192574
+     },
+     "dueTickUs": {
+      "count": 1725,
+      "p95": 12315,
+      "p99": 18214,
+      "max": 40745
+     },
+     "fullSeatDueTickUs": {
+      "count": 376,
+      "p95": 14168,
+      "p99": 19542,
+      "max": 28387
+     },
+     "worstDueTickMatch": {
+      "index": 39,
+      "seed": 73022,
+      "us": 40745
+     }
+    }
+   },
+   "candidate": {
+    "finished": 12,
+    "playerResourcesIntact": 12,
+    "meanGameSeconds": 267.289,
+    "outcomes": {
+     "playerSupportedWins": 0,
+     "opponentSupportedWins": 11,
+     "unsupportedWins": 0,
+     "draws": 1,
+     "reasons": {
+      "last-survivor": 4,
+      "hp-ratio": 7,
+      "draw": 1
+     }
+    },
+    "decisions": {
+     "blockedByDeath": 8,
+     "blockedByResolution": 20,
+     "casts": 3059,
+     "decisionTurns": 5881,
+     "idleWithProbedAlternative": 1,
+     "malformedActionRecords": 0,
+     "noAction": 857,
+     "redraws": 1965,
+     "redrawsWithProbedAlternative": 9,
+     "skipsWithProbedAlternative": 10,
+     "unclassifiedDue": 0
+    },
+    "castRatePerDecision": 0.5201496344159157,
+    "distinctCastCards": 18,
+    "castByCard": {
+     "bear-trap": 294,
+     "bloodlust": 313,
+     "club": 16,
+     "deliberate": 288,
+     "growth": 313,
+     "intuition": 291,
+     "lightning": 293,
+     "shield": 78,
+     "spike-pit": 317,
+     "stone": 119,
+     "sword": 22,
+     "divine-wrath": 204,
+     "dung": 122,
+     "lightning-rain": 280,
+     "spear": 25,
+     "hatchet": 23,
+     "pot": 47,
+     "bow": 14
+    },
+    "castByTargetKind": {
+     "fighter": 919,
+     "ground": 466,
+     "self": 579,
+     "trap": 611,
+     "area": 484
+    },
+    "redrawByCard": {
+     "divine-wrath": 7,
+     "lightning-rain": 18,
+     "pot": 214,
+     "shield": 196,
+     "spear": 232,
+     "bow": 235,
+     "club": 246,
+     "dung": 150,
+     "hatchet": 231,
+     "intuition": 7,
+     "lightning": 13,
+     "stone": 151,
+     "sword": 248,
+     "deliberate": 3,
+     "growth": 2,
+     "bear-trap": 6,
+     "spike-pit": 6
+    },
+    "probedAlternativeByCard": {
+     "shield": 7,
+     "bloodlust": 1,
+     "stone": 1,
+     "dung": 1
+    },
+    "timings": {
+     "window2sUs": {
+      "count": 1603,
+      "p95": 62304,
+      "p99": 92871,
+      "max": 155927
+     },
+     "dueTickUs": {
+      "count": 1603,
+      "p95": 16550,
+      "p99": 27928,
+      "max": 37526
+     },
+     "fullSeatDueTickUs": {
+      "count": 318,
+      "p95": 19571,
+      "p99": 29163,
+      "max": 37526
+     },
+     "worstDueTickMatch": {
+      "index": 44,
+      "seed": 81203,
+      "us": 37526
+     }
+    }
+   }
+  }
+ ]
+}

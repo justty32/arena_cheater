@@ -1,0 +1,309 @@
+{
+ "contract": "wf-table/1",
+ "source": "opponent-evaluation.md",
+ "extracted": "2026-12-08",
+ "seed": 99,
+ "rawDirectory": ".tools/opponent-evaluation",
+ "unit": "microseconds",
+ "batches": [
+  {
+   "label": "perf-a",
+   "logId": "e26dbcc61bd240ac9757555fd2248678",
+   "rawFilename": "perf-a-22-03-2026-12-08T05-01-57-25736.json",
+   "wallMs": 12152
+  },
+  {
+   "label": "perf-b",
+   "logId": "8ffec78847494a7bbc892db8ae5db6c0",
+   "rawFilename": "perf-b-22-03-2026-12-08T05-02-11-8320.json",
+   "wallMs": 12345
+  },
+  {
+   "label": "perf-c",
+   "logId": "ad7e8bc0588c494081a008e50ae70984",
+   "rawFilename": "perf-c-22-03-2026-12-08T05-02-25-22232.json",
+   "wallMs": 12905
+  }
+ ],
+ "matchedExcludingTiming": 9,
+ "columns": [
+  "matrix_index",
+  "configuration",
+  "baseline_seed99",
+  "original_candidate_seed99",
+  "rounds",
+  "pooled"
+ ],
+ "rows": [
+  {
+   "matrix_index": "22",
+   "configuration": "3/hard",
+   "baseline_seed99": {
+    "due": {
+     "n": 150,
+     "p95": 6047,
+     "p99": 14084,
+     "max": 14854
+    },
+    "fullSeatsDue": {
+     "n": 21,
+     "p95": 6968,
+     "p99": 8480,
+     "max": 8480
+    }
+   },
+   "original_candidate_seed99": {
+    "due": {
+     "n": 150,
+     "p95": 13061,
+     "p99": 30393,
+     "max": 78877
+    },
+    "fullSeatsDue": {
+     "n": 21,
+     "p95": 13425,
+     "p99": 78877,
+     "max": 78877
+    }
+   },
+   "rounds": {
+    "perf-a": {
+     "due": {
+      "n": 150,
+      "p95": 10983,
+      "p99": 13309,
+      "max": 13773
+     },
+     "fullSeatsDue": {
+      "n": 21,
+      "p95": 10983,
+      "p99": 11771,
+      "max": 11771
+     }
+    },
+    "perf-b": {
+     "due": {
+      "n": 150,
+      "p95": 11176,
+      "p99": 14946,
+      "max": 18136
+     },
+     "fullSeatsDue": {
+      "n": 21,
+      "p95": 7164,
+      "p99": 12231,
+      "max": 12231
+     }
+    },
+    "perf-c": {
+     "due": {
+      "n": 150,
+      "p95": 14808,
+      "p99": 26806,
+      "max": 28390
+     },
+     "fullSeatsDue": {
+      "n": 21,
+      "p95": 12775,
+      "p99": 26806,
+      "max": 26806
+     }
+    }
+   },
+   "pooled": {
+    "due": {
+     "n": 450,
+     "p95": 12187,
+     "p99": 21338,
+     "max": 28390
+    },
+    "fullSeatsDue": {
+     "n": 63,
+     "p95": 12231,
+     "p99": 26806,
+     "max": 26806
+    }
+   }
+  },
+  {
+   "matrix_index": "23",
+   "configuration": "6/normal",
+   "baseline_seed99": {
+    "due": {
+     "n": 75,
+     "p95": 12202,
+     "p99": 15814,
+     "max": 15814
+    },
+    "fullSeatsDue": {
+     "n": 10,
+     "p95": 12549,
+     "p99": 12549,
+     "max": 12549
+    }
+   },
+   "original_candidate_seed99": {
+    "due": {
+     "n": 75,
+     "p95": 13936,
+     "p99": 22687,
+     "max": 22687
+    },
+    "fullSeatsDue": {
+     "n": 12,
+     "p95": 22687,
+     "p99": 22687,
+     "max": 22687
+    }
+   },
+   "rounds": {
+    "perf-a": {
+     "due": {
+      "n": 75,
+      "p95": 13142,
+      "p99": 16640,
+      "max": 16640
+     },
+     "fullSeatsDue": {
+      "n": 12,
+      "p95": 16640,
+      "p99": 16640,
+      "max": 16640
+     }
+    },
+    "perf-b": {
+     "due": {
+      "n": 75,
+      "p95": 21569,
+      "p99": 32280,
+      "max": 32280
+     },
+     "fullSeatsDue": {
+      "n": 12,
+      "p95": 15543,
+      "p99": 15543,
+      "max": 15543
+     }
+    },
+    "perf-c": {
+     "due": {
+      "n": 75,
+      "p95": 15082,
+      "p99": 29756,
+      "max": 29756
+     },
+     "fullSeatsDue": {
+      "n": 12,
+      "p95": 29756,
+      "p99": 29756,
+      "max": 29756
+     }
+    }
+   },
+   "pooled": {
+    "due": {
+     "n": 225,
+     "p95": 15543,
+     "p99": 25945,
+     "max": 32280
+    },
+    "fullSeatsDue": {
+     "n": 36,
+     "p95": 18250,
+     "p99": 29756,
+     "max": 29756
+    }
+   }
+  },
+  {
+   "matrix_index": "24",
+   "configuration": "6/hard",
+   "baseline_seed99": {
+    "due": {
+     "n": 150,
+     "p95": 7554,
+     "p99": 11526,
+     "max": 15312
+    },
+    "fullSeatsDue": {
+     "n": 45,
+     "p95": 10802,
+     "p99": 15312,
+     "max": 15312
+    }
+   },
+   "original_candidate_seed99": {
+    "due": {
+     "n": 150,
+     "p95": 18902,
+     "p99": 31073,
+     "max": 31368
+    },
+    "fullSeatsDue": {
+     "n": 25,
+     "p95": 13246,
+     "p99": 14770,
+     "max": 14770
+    }
+   },
+   "rounds": {
+    "perf-a": {
+     "due": {
+      "n": 150,
+      "p95": 20085,
+      "p99": 43461,
+      "max": 43823
+     },
+     "fullSeatsDue": {
+      "n": 25,
+      "p95": 22585,
+      "p99": 43823,
+      "max": 43823
+     }
+    },
+    "perf-b": {
+     "due": {
+      "n": 150,
+      "p95": 16815,
+      "p99": 23813,
+      "max": 30162
+     },
+     "fullSeatsDue": {
+      "n": 25,
+      "p95": 20772,
+      "p99": 22379,
+      "max": 22379
+     }
+    },
+    "perf-c": {
+     "due": {
+      "n": 150,
+      "p95": 20045,
+      "p99": 26240,
+      "max": 29221
+     },
+     "fullSeatsDue": {
+      "n": 25,
+      "p95": 20679,
+      "p99": 21556,
+      "max": 21556
+     }
+    }
+   },
+   "pooled": {
+    "due": {
+     "n": 450,
+     "p95": 19858,
+     "p99": 29221,
+     "max": 43823
+    },
+    "fullSeatsDue": {
+     "n": 75,
+     "p95": 21556,
+     "p99": 43823,
+     "max": 43823
+    }
+   }
+  }
+ ]
+}

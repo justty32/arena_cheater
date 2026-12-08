@@ -4,7 +4,7 @@ const Policy = preload("res://src/Core/arena_opponent_policy.gd")
 const INTERVAL = {"easy": 6.0, "normal": 4.0, "hard": 2.0}
 const RESOURCES = ["hand", "stones", "deck", "discard", "randomState", "knownUpcomingCount",
 	"redrawAvailableAt", "latestThrow", "nextId"]
-const WORLD = ["fighters", "items", "traps", "effects", "logs", "time", "status", "nextId"]
+const WORLD = ["fighters", "items", "traps", "arrows", "effects", "logs", "time", "status", "nextId"]
 
 func match_options(state: Dictionary) -> Dictionary:
 	return {"supportedId": state.supportedId, "opponentCount": state.get("opponents", []).size(),
@@ -67,17 +67,17 @@ func _opponent_turn(state: Dictionary, actor: Dictionary, ally: Dictionary) -> v
 	var session = actor.duplicate(true)
 	for key in WORLD:
 		session[key] = state[key]
-	var play = Policy.choose(self, session, ally)
+	var decision = Policy.plan(self, session, ally, true)
+	var play: Dictionary = decision.get("play", {})
 	var kind = "cast"
 	if play.is_empty():
-		if session.hand.is_empty() or session.stones.is_empty():
+		var exchange: Dictionary = decision.get("exchange", {})
+		if exchange.is_empty():
 			return
-		var discarded: Dictionary = session.hand[0]
-		var exchanged = [session.stones[0].id]
-		if not redraw_stones(session, discarded.id, exchanged):
+		if not redraw_stones(session, exchange.handId, exchange.stones):
 			return
 		kind = "redraw"
-		play = {"cardId": discarded.cardId, "target": {}, "label": "換石"}
+		play = {"cardId": exchange.cardId, "target": {}, "label": "換石"}
 	else:
 		if not play_card(session, play.handId, play.target, play.payment):
 			return

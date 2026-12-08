@@ -125,6 +125,12 @@ func _catalog() -> bool:
 		rival.x = 0.0
 		rival.y = engine.throw_origin.y - 1.2
 		var card: Dictionary = engine.cards[card_id]
+		if card_id == "bloodlust":
+			# The throw fixture puts the rival near the gate. For the buff,
+			# give the supporter an actual melee opportunity during its duration.
+			rival.y = ally.radius + rival.radius
+			ally.facing = PI / 2.0
+			ally.nextAttack = state.time
 		if card.target == "ground" and not engine.throw_profiles[card_id].disposable:
 			rival.x = -3.0
 			rival.y = -1.0
@@ -138,6 +144,8 @@ func _catalog() -> bool:
 		engine.advance_opponents(state)
 		check(actor.lastAction.get("kind") == "cast" and actor.lastAction.get("cardId") == card_id, "legal cast " + card_id)
 		check(ally.hp >= ally_hp, "preserve supporter " + card_id)
+		if card_id == "bloodlust":
+			check(engine.has_buff(ally, "bloodlust"), "supporter receives the combat buff")
 		if card.target == "trap":
 			check(state.traps.size() == 1, "one trap placed " + card_id)
 			var trap: Dictionary = state.traps[0]

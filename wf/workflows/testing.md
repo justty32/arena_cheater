@@ -23,6 +23,10 @@ Godot 4.7.2 是現役驗證入口。所有 Godot 與舊 Node 工作由主 agent 
 
 runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 或行首 `ERROR:` 時判失敗。保留 stdout、stderr 和實跑指令。
 
+### 對手巫師 AI 改進
+
+[本輪驗證紀錄](testing-rival-wizard-ai.json) 共 14 列，11 項通過、1 項負向自測按預期退出 1、2 項待驗證。候選 60 局與 Windows PCK 圓場、經典流程均通過，待部署與正式站結果。[QA 對局評估](../org/qa/assets/opponent-evaluation.md) 保存矩陣對照與到期 tick 尾部的待查項目。
+
 ### 對手巫師與戰前介面
 
 [本輪驗證紀錄](testing-rival-wizards-prebattle.json) 共 18 列，16 項通過、2 項負向自測按預期退出 1。對手巫師初版 `d6f3204` 已部署，正式站戰前流程與對手出手驗證通過。 [Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47981937161)

@@ -64,6 +64,7 @@ jobs:
           run_godot import --import
           run_godot core --script res://tests/GodotCore/run.gd
           run_godot opponents --script res://tests/GodotCore/opponent_cases.gd
+          run_godot opponent-strategy --script res://tests/GodotCore/opponent_strategy_cases.gd
           run_godot ui --script res://tests/GodotUI/run.gd
           run_godot pregame --script res://tests/GodotUI/pregame_cases.gd
           run_godot input --script res://tests/GodotUI/input_config_cases.gd

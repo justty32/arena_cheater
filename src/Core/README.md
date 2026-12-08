@@ -18,6 +18,19 @@ engine.advance_arena(state, elapsed_seconds)
 
 三個難度共用決策與支付規則，決策間隔依序為 6、4、2 秒遊戲時間。固定步進先處理鬥士與陷阱，再按對手次序決策，每名存活支持者的巫師每次到期最多施法或換石一次。落地與拾取依施法者及世界物件 ID 回寫。支持者死亡停止後續決策，已發射的箭仍按原鬥士歸屬結算擊殺獎勵。
 
+可用 `advance_opponents(state)` 驗證單次到期決策。施法與換石成功時才更新 `lastAction`。到期後等待只推進該對手的 `nextActionAt`；暫停、玩家待選牌、支持者死亡或正在結算時，該對手的決策時鐘也保持原值。整局重播使用 `advance_arena(state, elapsed_seconds)`。
+
+#### 對手策略檔案導航
+
+- [arena_opponents.gd](arena_opponents.gd) 負責組局、排程、隔離各施法者資源，以及透過共用核心提交施法、換石與選牌。
+- [arena_opponent_policy.gd](arena_opponent_policy.gd) 負責為手牌與謹慎思考候選挑選行動及目標。
+
+每次到期決策與謹慎思考的候選評估共用以下策略。評估只讀取場內公開狀態、自身手牌與石，以及合法揭示的牌。
+
+- [arena_opponent_tactics.gd](arena_opponent_tactics.gd) 讀取公開戰況，估算迫近攻擊、可生效的傷害與治療，以及控制和持傷延長後的收益。
+- [arena_opponent_geometry.gd](arena_opponent_geometry.gd) 產生有限的範圍圓心，依飛行或武裝延遲估計短距移動，檢查投送首撞與在途物件交會。命中與拾取仍由核心物理結算。
+- [arena_opponent_resources.gd](arena_opponent_resources.gd) 依指定色、其他手牌與已揭示的下一張牌挑選付款石，並依保留價值選擇換石時的棄牌與石。規劃過程不推進 RNG。
+
 所有狀態、卡面、點與回傳物件逐鍵沿用 src/arena/shared/types.ts 與 src/arena/items 的 camelCase 字典。完整欄位如下，? 表示鍵可省略，用 get 存取。物件 id 為 int，鬥士 id、卡牌種類、姿勢、事件與結果理由為原字串。座標是兩個 float 欄位 x/y。
 
 ```
