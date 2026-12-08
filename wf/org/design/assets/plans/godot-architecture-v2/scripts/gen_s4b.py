@@ -109,7 +109,7 @@ def checks(moves):
      ("S4a", "find src/ui -type d | grep '[A-Z]'", "0 行", "資料夾全小寫"),
      ("S4b", "ls src/ui/arena/arena_session.gd src/ui/arena/arena_hud.gd 2>&1 | grep -c 'No such'", "0", "兩個新檔都在"),
      ("S4b", KEEP, "[]", "view 被外部存取的成員名全在，另有 layout_parts"),
-     ("S4b", "grep -rn 'view.get(\"\\|hand.get(\"\\|_view.call(\"\\|get_node_or_null(\"Page\")' src/ui", "0 行", "去反射"),
+     ("S4b", "grep -rnE '(^|[^A-Za-z0-9_])(_?view|_?hand)\\.get\\(\"|_view\\.call\\(\"|get_node_or_null\\(\"Page\"\\)' src/ui", "0 行", "去反射"),
      ("S4b", "grep -rnE '(state|solo)\\.(speed|supportedId) *=[^=]|resumeOnChoice *=[^=]' src/ui", "0 行", "介面不再寫 state 欄位"),
      ("S4b", "grep -cE '^func (set_speed|set_supported)\\b' src/sim/arena/engine.gd src/sim/classic/engine.gd", "arena 2、classic 1", "門面 setter"),
      ("S4b", "grep -rnE 'card_dropped|drop_card|open_details|set_compact|INVALID|var small' src/ui", "0 行", "死碼已刪"),

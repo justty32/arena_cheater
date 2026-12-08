@@ -15,7 +15,7 @@
 | [data-files.md](data-files.md) | 資料檔契約 `wf-table/1`：給 AI 消化的條列 >1 KB 抽 `.json`／`.csv`、`tabledb.py` 讀寫；給人導航的連結表留 md | kernel |
 | [data-files-fmt.md](data-files-fmt.md) | json 值裡跨層路徑用 `$fmt` 代號展開，省 `../../../` | kernel |
 | [conventions.md](conventions.md) | 程式碼慣例；碰原始碼的工作流共用 | dev 包 |
-| [code-map.md](code-map.md) | 程式碼導航 index：`領域 \| 檔案 \| 職責` ＋ 維護鏈 | dev 包 |
+| [code-map.md](code-map.md) | 程式碼導航 index：分層依賴、領域表、測試與工具入口；逐檔職責在 [code-map-files.json](code-map-files.json) | dev 包 |
 <!-- wf-insert:COMMON -->
 
 > 過時文檔封存進 `wf/archive/`（索引 [archive/README.md](../../archive/README.md)，見 [STRUCTURE](../../STRUCTURE.md)）。

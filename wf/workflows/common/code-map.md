@@ -2,28 +2,65 @@
 
 [common/README](README.md)｜[INDEX](../../INDEX.md)
 
-現役目標為 Godot 4.7.2 純 GDScript。主要場景預設進入七人圓場，並提供 8 × 8 經典棋盤切換。表列程式入口與分工，實跑結果由 [驗證](../testing.md) 管理。
+現役為 Godot 4.7.2 純 GDScript。主場景預設進入七人圓場，可切到 8 × 8 經典棋盤。架構依 [架構 v2 規格](../../org/design/assets/specs/godot-architecture-v2.md)；實跑結果由 [testing](../testing.md) 管理。
+
+## 分層與依賴
+
+模擬（`src/sim`）不碰節點，介面（`src/ui`）只經兩個 engine 門面操作狀態。完整圖與理由見[規格的分層與依賴規則](../../org/design/assets/specs/godot-architecture-v2.md#分層與依賴規則)。
+
+| 層 | 可以依賴 | 不可以 |
+|---|---|---|
+| `src/ui` | 兩個 engine 門面、`ui/shared` | 規則模組內部；寫 state 欄位 |
+| `sim/arena/engine` | rules、opponents、config | ui |
+| `sim/arena/opponents` | rules、config | engine、ui |
+| `sim/arena/rules` | 排在自己下面的 rules、config、common | engine、opponents、ui、節點 |
+| `sim/classic` | common | arena、ui、節點 |
+| `sim/common` | 無 | 其他一切 |
+
+## 逐檔職責
+
+`src/` 下每支現役 `.gd` 一列（層、路徑、一句職責）已抽到 [code-map-files.json](code-map-files.json)（64 列）。欄位：`layer` 所在層、`file_path` 相對本檔的連結、`role` 職責。統計：sim/common 1、sim/arena 4、rules 12、opponents 6、sim/classic 5、ui 36（含 S4b 新增的 `arena_session.gd`、`arena_hud.gd`）。
 
 ## 領域表
 
 <!-- wf-nav -->
-| 領域 | 檔案 | 職責 |
+| 領域 | 位置 | 說明 |
 |------|------|------|
-| 主場景與模式 | [project.godot](../../../project.godot)、[main.tscn](../../../scenes/main.tscn)、[main.gd](../../../src/Godot/main.gd) | 入口、預設圓場與經典模式切換。 |
-| 圓場核心 | [arena_engine.gd](../../../src/Core/arena_engine.gd)、[Core](../../../src/Core/README.md) | 開局、seed、模擬步進、清算與結算。共用狀態、卡牌、投送、戰鬥與傷害位於同目錄。 |
-| 對手巫師與戰前準備 | [arena_opponents.gd](../../../src/Core/arena_opponents.gd)、[arena_opponent_policy.gd](../../../src/Core/arena_opponent_policy.gd)、[arena_match_setup.gd](../../../src/Godot/Pregame/arena_match_setup.gd)、[pregame_panel.gd](../../../src/Godot/Pregame/pregame_panel.gd)、[opponent_panel.gd](../../../src/Godot/Pregame/opponent_panel.gd) | 本場配置、獨立牌石與固定步進 AI；戰前草稿與確認、取消及重試；對手狀態與賭客結果。驗證入口為 [對手核心案例](../../../tests/GodotCore/opponent_cases.gd) 與 [戰前介面案例](../../../tests/GodotUI/pregame_cases.gd)。 |
-| 對手策略評估 | [arena_opponent_tactics.gd](../../../src/Core/arena_opponent_tactics.gd)、[arena_opponent_geometry.gd](../../../src/Core/arena_opponent_geometry.gd)、[arena_opponent_resources.gd](../../../src/Core/arena_opponent_resources.gd) | Tactics 評估公開威脅與卡牌效果，Geometry 產生有限的區域、投送與陷阱候選，Resources 選擇保色付款與換石。Policy 整合出牌、換石、等待及謹慎思考；只用公開戰況、自身牌石及已揭示的牌。 |
-| 圓場介面與手牌 | [arena_view.gd](../../../src/Godot/arena_view.gd)、[arena_hand.gd](../../../src/Godot/arena_hand.gd)、[hand_cards.gd](../../../src/Godot/hand_cards.gd)、[hand_resources.gd](../../../src/Godot/hand_resources.gd) | 組裝場景與 HUD、管理四槽手牌分頁及付款與換石、呈現石盤及資源摘要。 |
-| 圓場輸入 | [arena_controls.gd](../../../src/Godot/arena_controls.gd)、[input_config.gd](../../../src/Godot/Input/input_config.gd)、[settings_panel.gd](../../../src/Godot/Input/settings_panel.gd) | 命名動作、情境路由、改鍵衝突、操作設定及本機保存。 |
-| 場地視角與瞄準 | [arena_field.gd](../../../src/Godot/Field/arena_field.gd)、[field_pointer.gd](../../../src/Godot/Field/field_pointer.gd)、[field_aim.gd](../../../src/Godot/Field/field_aim.gd) | 投影與縮放、點選和平移手勢、觸控目標保存、施法預覽與驗證。 |
-| 場邊巫師繪圖 | [field_wizards.gd](../../../src/Godot/Field/field_wizards.gd) | 以場地投影繪製玩家與 NPC 巫師、支持標籤、出手亮起與退出灰化。玩家成功出牌後，手牌的 `cast_committed` 經圓場視圖接到 Field，只觸發視覺。NPC 亮起讀取既有行動紀錄。 |
-| 介面布局 | [arena_layout.gd](../../../src/Godot/Layout/arena_layout.gd)、[layout_panel.gd](../../../src/Godot/Layout/layout_panel.gd)、[layout_store.gd](../../../src/Godot/Layout/layout_store.gd) | 組裝面板與模組，管理折疊、比例與保存。幾何模組負責浮動位置、停靠排列與場地可用空間，手勢模組處理拖曳、調整尺寸及停靠。 |
-| UI 字型 | [Arena Sans TC](../../../assets/fonts/README.md)、[共用 theme](../../../src/Godot/widgets.gd)、[子集重建工具](../../../tools/subset-ui-font.py)、[缺字 runner](../../../tests/GodotUI/font.gd) | 共用 theme 預載隨附的繁體字型。介面文字變更後重建字型子集，並停用系統字型 fallback 驗證字元覆蓋。 |
-| 經典棋盤 | [battle_engine.gd](../../../src/Classic/battle_engine.gd)、[classic_view.gd](../../../src/Godot/Classic/classic_view.gd) | 雙方／四方即時戰鬥、格位、資源、投射物和棋盤操作。 |
-| 數值資料 | [arena-balance.json](../../../data/arena-balance.json)、[metadata](../../../data/arena-balance-meta.json) | 圓場共用數值與來源記錄，Godot 匯出須涵蓋執行期 JSON。 |
-| 測試與環境 | [核心 runner](../../../tests/GodotCore/run.gd)、[Godot UI runners](../../../tests/GodotUI/README.md)、[parity fixtures](../../../tests/parity/fixtures.json)、[PowerShell helper](../../../tools/godot-env.ps1)、[匯出預設](../../../export_presets.cfg) | 核心、對照回歸、介面切片與整合測試、本機 headless 排程及匯出設定。 |
-| 舊版對照 | [legacy/web/src/arena](../../../legacy/web/src/arena/README.md)、[legacy/web/src/game](../../../legacy/web/src/game/)、[舊測試](../../../tests/README.md)、[oracle](../../../tools/parity-oracle.mjs) | 保留 TypeScript 模擬、Vite 介面、Vitest／Playwright 與對照資料產生器。 |
+| 入口 | [project.godot](../../../project.godot)、[main.tscn](../../../scenes/main.tscn)、[main.gd](../../../src/ui/main.gd) | 啟動、預設圓場與經典模式切換。 |
+| 數值資料 | [arena-balance.json](../../../data/arena-balance.json)、[metadata](../../../data/arena-balance-meta.json) | 圓場執行期數值與來源記錄，由 `sim/arena/config.gd` 載入；Godot 匯出須涵蓋。 |
+| 共用模擬 | `src/sim/common/` | 兩模式共用的 LCG。 |
+| 圓場模擬 | `src/sim/arena/`、[契約 README](../../../src/sim/arena/README.md) | `engine.gd` 是唯一門面；`config`／`catalog`／`setup` 管數值與開局。 |
+| 圓場規則 | `src/sim/arena/rules/` | 12 個 static 規則模組：石、牌庫、出牌、幾何、投送、陷阱、戰鬥、傷害、狀態、裝備、回饋、結算。 |
+| 對手 AI | `src/sim/arena/opponents/` | roster、turn 管組局與排程；policy、tactics、candidates、resources 只讀公開戰況與自身牌石做決策。 |
+| 經典模擬 | `src/sim/classic/`、[API README](../../../src/sim/classic/README.md) | engine 門面＋units、brain、combat、grid。 |
+| 介面根 | `src/ui/`、`src/ui/shared/` | 主場景與共用元件／theme。 |
+| 圓場介面 | `src/ui/arena/` 與 `hand/`、`field/`、`layout/`、`pregame/` | 畫面組裝、對局流程與 HUD；手牌付款；場地投影、瞄準與繪圖；可移動面板；戰前設定與對手資訊。 |
+| 輸入 | `src/ui/input/` | 命名動作、改鍵與操作設定。 |
+| 經典介面 | `src/ui/classic/` | 經典棋盤畫面、繪製與特效。 |
+| UI 字型 | [Arena Sans TC](../../../assets/fonts/README.md)、[子集重建工具](../../../tools/subset-ui-font.py) | 共用 theme 預載隨附字型；介面文字變更後重建子集。 |
+
+## 測試
+
+導航見 [tests/README](../../../tests/README.md)。CI 跑的 10 支 runner（清單以 [pages.yml](../../../.github/workflows/pages.yml) 為準）：
+
+<!-- wf-nav -->
+- GodotCore：[run.gd](../../../tests/GodotCore/run.gd)（核心、經典、回歸與 parity）、[opponent_cases.gd](../../../tests/GodotCore/opponent_cases.gd)、[opponent_strategy_cases.gd](../../../tests/GodotCore/opponent_strategy_cases.gd)。其餘 `.gd` 是 run.gd 載入的案例分檔；範圍見 [舊案例對照](../../../tests/GodotCore/coverage.md)，固定資料在 `tests/GodotCore/Fixtures/`。
+- GodotUI：[run.gd](../../../tests/GodotUI/run.gd)、[pregame_cases.gd](../../../tests/GodotUI/pregame_cases.gd)、[input_config_cases.gd](../../../tests/GodotUI/input_config_cases.gd)、[field_controls_cases.gd](../../../tests/GodotUI/field_controls_cases.gd)、[hand_pages_cases.gd](../../../tests/GodotUI/hand_pages_cases.gd)、[layout_cases.gd](../../../tests/GodotUI/layout_cases.gd)、[font.gd](../../../tests/GodotUI/font.gd)（缺字）。範圍見 [GodotUI README](../../../tests/GodotUI/README.md)。
+- parity：[fixtures.json](../../../tests/parity/fixtures.json)，由 [parity-oracle.mjs](../../../tools/parity-oracle.mjs) 從舊版產生。
+
+## 工具與匯出
+
+<!-- wf-nav -->
+- [godot-env.ps1](../../../tools/godot-env.ps1)：本機 headless 執行（單一工作鎖、逾時、快取導向 `.tools/`），用法見 [dev-env](../dev-env.md)。
+- [godot-mcp.ps1](../../../tools/godot-mcp.ps1) 與 [GODOT-TOOLS.md](../../../tools/GODOT-TOOLS.md)：Native MCP 與專案內 skills。
+- [check-tracked-size.ps1](../../../tools/check-tracked-size.ps1)：commit 前檢查追蹤檔不超過 1,000,000 bytes。
+- [subset-ui-font.py](../../../tools/subset-ui-font.py)：重建 UI 字型子集。
+- [export_presets.cfg](../../../export_presets.cfg)：Windows Desktop 與 Web 匯出設定。
+
+## 舊版對照
+
+`legacy/web/` 是凍結的 TypeScript／Vite 原型與 Vitest／Playwright 案例，只供行為與資料對照（[圓場模擬](../../../legacy/web/src/arena/README.md)）。
 
 ## 真相層與維護鏈
 
-目前行為以程式及對應測試為準，來源需求見 [PROJECT](../../../PROJECT.md)。修改前用本表定位責任，修改後同步該領域的導航和文件。生成產物不得作為唯一依據。
+行為以程式及對應測試為準，來源需求見 [PROJECT](../../../PROJECT.md)。修改前用本檔與 json 定位責任；新增、搬移或刪除 `src/**/*.gd` 時同步更新 [code-map-files.json](code-map-files.json) 與上表。

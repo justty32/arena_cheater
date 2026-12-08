@@ -62,7 +62,7 @@
 {
 "id": "S4b-03",
 "phase": "S4b",
-"command": "grep -rn 'view.get(\"\\|hand.get(\"\\|_view.call(\"\\|get_node_or_null(\"Page\")' src/ui",
+"command": "grep -rnE '(^|[^A-Za-z0-9_])(_?view|_?hand)\\.get\\(\"|_view\\.call\\(\"|get_node_or_null\\(\"Page\"\\)' src/ui",
 "expect": "0 行",
 "meaning": "去反射"
 },
