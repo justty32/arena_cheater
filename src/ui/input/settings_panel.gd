@@ -3,8 +3,8 @@ extends Window
 signal ui_scale_requested(value: float)
 signal layout_reset_requested
 
-const InputConfig = preload("res://src/Godot/Input/input_config.gd")
-const Widgets = preload("res://src/Godot/widgets.gd")
+const InputConfig = preload("res://src/ui/input/input_config.gd")
+const Widgets = preload("res://src/ui/shared/widgets.gd")
 const OPTION_LABELS := {
 	"invert_wheel": "反轉滾輪縮放",
 	"zoom_step": "縮放倍率",

@@ -1,6 +1,6 @@
 extends RefCounted
 ## On narrow windows each section remembers its open state independently.
-const UI = preload("res://src/Godot/widgets.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
 var compact = false
 var sections: Dictionary = {}
 

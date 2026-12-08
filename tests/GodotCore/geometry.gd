@@ -1,7 +1,7 @@
 extends RefCounted
 
-const Field = preload("res://src/Godot/Field/arena_field.gd")
-const Labels = preload("res://src/Godot/Field/field_labels.gd")
+const Field = preload("res://src/ui/arena/field/arena_field.gd")
+const Labels = preload("res://src/ui/arena/field/field_labels.gd")
 var engine
 var test
 

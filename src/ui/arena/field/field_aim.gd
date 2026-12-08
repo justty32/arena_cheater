@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Text = preload("res://src/Godot/arena_text.gd")
+const Text = preload("res://src/ui/arena/arena_text.gd")
 const DAMAGE = Color("#ef8074")
 const BENEFIT = Color("#8cd6a3")
 const OTHER = Color("#83bafa")

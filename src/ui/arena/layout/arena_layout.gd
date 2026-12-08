@@ -5,7 +5,7 @@ signal editing_changed(enabled: bool)
 signal message(text: String)
 signal ui_scale_changed(value: float)
 
-const UI = preload("res://src/Godot/widgets.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
 const PanelView = preload("layout_panel.gd")
 const Store = preload("layout_store.gd")
 const Geometry = preload("layout_geometry.gd")

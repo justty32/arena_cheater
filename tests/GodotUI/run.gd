@@ -253,7 +253,7 @@ func test_viewport_input(arena) -> void:
 
 func test_motion_preference() -> void:
 	for reduced: bool in [true,false]:
-		var classic = preload("res://src/Godot/Classic/classic_view.gd").new()
+		var classic = preload("res://src/ui/classic/classic_view.gd").new()
 		classic.motion_preference = func(): return reduced
 		host.add_child(classic)
 		var toggle: CheckButton = classic.find_child("ReducedMotion",true,false)

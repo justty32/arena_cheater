@@ -1,19 +1,19 @@
 extends Control
 
-const UI = preload("res://src/Godot/widgets.gd")
-const TEXT = preload("res://src/Godot/arena_text.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
+const TEXT = preload("res://src/ui/arena/arena_text.gd")
 const EngineScript = preload("res://src/sim/arena/engine.gd")
-const Field = preload("res://src/Godot/Field/arena_field.gd")
-const Hand = preload("res://src/Godot/arena_hand.gd")
-const MatchSetup = preload("res://src/Godot/Pregame/arena_match_setup.gd")
-const PregamePanel = preload("res://src/Godot/Pregame/pregame_panel.gd")
-const OpponentPanel = preload("res://src/Godot/Pregame/opponent_panel.gd")
+const Field = preload("res://src/ui/arena/field/arena_field.gd")
+const Hand = preload("res://src/ui/arena/hand/arena_hand.gd")
+const MatchSetup = preload("res://src/ui/arena/pregame/arena_match_setup.gd")
+const PregamePanel = preload("res://src/ui/arena/pregame/pregame_panel.gd")
+const OpponentPanel = preload("res://src/ui/arena/pregame/opponent_panel.gd")
 const BALANCE_PATH = "res://data/arena-balance.json"
 var engine
 var state: Dictionary
 var selected_id: String
 var round_number = 1
-var panels = preload("res://src/Godot/compact_panels.gd").new()
+var panels = preload("res://src/ui/arena/compact_panels.gd").new()
 var small = false
 var refresh_time = 0.0
 var workspace: BoxContainer
@@ -71,7 +71,7 @@ func _ready() -> void:
 	field.targeted.connect(inspect_target)
 	field.cast_requested.connect(aim_at)
 	field.card_dropped.connect(drop_card)
-	preload("res://src/Godot/arena_controls.gd").build_result(self,field_wrap)
+	preload("res://src/ui/arena/arena_controls.gd").build_result(self,field_wrap)
 	var commands = UI.add(stage,HFlowContainer.new(),"Controls")
 	toggle = UI.button(commands,"Start","開始混戰",_start_pressed)
 	toggle.button_down.connect(func(): status_before_press = state.status)
@@ -108,9 +108,9 @@ func _ready() -> void:
 	opponent_panel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resized.connect(_layout)
 	install_round(engine.create_arena(73021))
-	controls = preload("res://src/Godot/arena_controls.gd").new()
+	controls = preload("res://src/ui/arena/arena_controls.gd").new()
 	controls.setup(self,commands)
-	layout_host = preload("res://src/Godot/Layout/arena_layout.gd").new()
+	layout_host = preload("res://src/ui/arena/layout/arena_layout.gd").new()
 	add_child(layout_host)
 	layout_host.input_config = controls.config
 	layout_host.install(self)

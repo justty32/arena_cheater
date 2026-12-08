@@ -1,8 +1,8 @@
 extends MarginContainer
 
-const UI = preload("res://src/Godot/widgets.gd")
-const Arena = preload("res://src/Godot/arena_view.gd")
-const Classic = preload("res://src/Godot/Classic/classic_view.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
+const Arena = preload("res://src/ui/arena/arena_view.gd")
+const Classic = preload("res://src/ui/classic/classic_view.gd")
 var mode = ""
 var view
 var content: Control

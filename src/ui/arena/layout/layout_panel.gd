@@ -1,7 +1,7 @@
 extends Panel
 ## A compact title bar stays reachable while the scrollable content scales.
 
-const UI = preload("res://src/Godot/widgets.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
 const HEADER = 34.0
 const MIN_WIDTH = 124.0
 const MIN_HEIGHT = 74.0

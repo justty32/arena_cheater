@@ -1,6 +1,6 @@
 extends RefCounted
 ## Routes global arena actions after GUI controls have had first refusal.
-const UI = preload("res://src/Godot/widgets.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
 var view
 var config
 var settings
@@ -9,11 +9,11 @@ var reset_button: Button
 
 func setup(owner_view, commands: Control) -> void:
 	view = owner_view
-	config = preload("res://src/Godot/Input/input_config.gd").new()
+	config = preload("res://src/ui/input/input_config.gd").new()
 	config.load_settings()
 	view.field.input_config = config
 	view.hand.input_config = config
-	settings = preload("res://src/Godot/Input/settings_panel.gd").new()
+	settings = preload("res://src/ui/input/settings_panel.gd").new()
 	view.add_child(settings)
 	settings.configure(config)
 	settings.visibility_changed.connect(_settings_changed)

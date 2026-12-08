@@ -2,8 +2,8 @@ extends SceneTree
 ## godot --headless --path . --script res://tests/GodotUI/hand_pages_cases.gd
 
 const Core = preload("res://src/sim/arena/engine.gd")
-const Hand = preload("res://src/Godot/arena_hand.gd")
-const InputConfig = preload("res://src/Godot/Input/input_config.gd")
+const Hand = preload("res://src/ui/arena/hand/arena_hand.gd")
+const InputConfig = preload("res://src/ui/input/input_config.gd")
 
 var host: SubViewport
 var engine

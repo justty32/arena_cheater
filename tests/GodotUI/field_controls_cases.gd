@@ -1,8 +1,8 @@
 extends SceneTree
 ## Standalone headless runner. The main agent schedules this with --script.
 const Arena = preload("res://src/sim/arena/engine.gd")
-const Field = preload("res://src/Godot/Field/arena_field.gd")
-const Wizards = preload("res://src/Godot/Field/field_wizards.gd")
+const Field = preload("res://src/ui/arena/field/arena_field.gd")
+const Wizards = preload("res://src/ui/arena/field/field_wizards.gd")
 var host: SubViewport
 var field: Field
 var engine = Arena.new()

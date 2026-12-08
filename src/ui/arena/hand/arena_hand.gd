@@ -1,10 +1,10 @@
 extends VBoxContainer
 
-const UI = preload("res://src/Godot/widgets.gd")
-const HandCards = preload("res://src/Godot/hand_cards.gd")
-const HandResources = preload("res://src/Godot/hand_resources.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
+const HandCards = preload("res://src/ui/arena/hand/hand_cards.gd")
+const HandResources = preload("res://src/ui/arena/hand/hand_resources.gd")
 const PAGE_SIZE: int = 4
-const TEXT = preload("res://src/Godot/arena_text.gd")
+const TEXT = preload("res://src/ui/arena/arena_text.gd")
 signal changed
 signal cast_committed(card_id: String, target: Dictionary)
 signal confirm_requested
@@ -37,7 +37,7 @@ var upcoming: Label
 var signature: Array = []
 var cooldown: Button
 var can_refresh = false
-var panels = preload("res://src/Godot/compact_panels.gd").new()
+var panels = preload("res://src/ui/arena/compact_panels.gd").new()
 var effect: Label
 var stone_summary: Label
 var exchange_actions: HFlowContainer

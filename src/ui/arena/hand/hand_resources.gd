@@ -1,7 +1,7 @@
 extends RefCounted
 
-const UI = preload("res://src/Godot/widgets.gd")
-const Text = preload("res://src/Godot/arena_text.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
+const Text = preload("res://src/ui/arena/arena_text.gd")
 
 static func show_stones(row: HFlowContainer, summary_label: Label, available: Array, selected: Array,
 		locked: bool, toggle: Callable) -> void:

@@ -2,7 +2,7 @@ extends Node
 ## Owns the draft and only installs a configured ready state on confirmation.
 
 const PregamePanel = preload("pregame_panel.gd")
-const TEXT = preload("res://src/Godot/arena_text.gd")
+const TEXT = preload("res://src/ui/arena/arena_text.gd")
 const MAX_EXACT_SEED := 9007199254740991
 
 var _view

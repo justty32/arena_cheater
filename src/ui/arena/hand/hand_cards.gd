@@ -1,9 +1,9 @@
 extends RefCounted
 
-const CardButton = preload("res://src/Godot/card_button.gd")
-const CardArt = preload("res://src/Godot/card_art.gd")
-const Text = preload("res://src/Godot/arena_text.gd")
-const UI = preload("res://src/Godot/widgets.gd")
+const CardButton = preload("res://src/ui/arena/hand/card_button.gd")
+const CardArt = preload("res://src/ui/arena/card_art.gd")
+const Text = preload("res://src/ui/arena/arena_text.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
 
 static func show_page(hand, visible_cards: Array, slot_labels: Array[String], locked: bool) -> void:
 	var row: HBoxContainer = hand.cards_row

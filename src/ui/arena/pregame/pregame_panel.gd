@@ -3,7 +3,7 @@ extends Window
 signal draft_changed
 signal start_requested
 
-const UI = preload("res://src/Godot/widgets.gd")
+const UI = preload("res://src/ui/shared/widgets.gd")
 const DIFFICULTIES := ["easy", "normal", "hard"]
 const PREFERRED_SIZE := Vector2i(520, 600)
 const MINIMUM_SIZE := Vector2i(280, 220)

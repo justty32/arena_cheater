@@ -1,7 +1,7 @@
 extends RefCounted
 
-const Hand = preload("res://src/Godot/arena_hand.gd")
-const Text = preload("res://src/Godot/arena_text.gd")
+const Hand = preload("res://src/ui/arena/hand/arena_hand.gd")
+const Text = preload("res://src/ui/arena/arena_text.gd")
 var engine
 var test
 

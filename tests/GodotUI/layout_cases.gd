@@ -1,9 +1,9 @@
 extends SceneTree
 ## Run independently with --script res://tests/GodotUI/layout_cases.gd.
 
-const Arena = preload("res://src/Godot/arena_view.gd")
-const Store = preload("res://src/Godot/Layout/layout_store.gd")
-const InputConfig = preload("res://src/Godot/Input/input_config.gd")
+const Arena = preload("res://src/ui/arena/arena_view.gd")
+const Store = preload("res://src/ui/arena/layout/layout_store.gd")
+const InputConfig = preload("res://src/ui/input/input_config.gd")
 
 var _viewport: SubViewport
 var _checks := 0

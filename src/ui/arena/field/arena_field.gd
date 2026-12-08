@@ -15,7 +15,7 @@ var _state: Dictionary = {}
 var _selected_id: String = ""
 var _card: Dictionary = {}
 const Aim = preload("field_aim.gd")
-var _defaults = preload("res://src/Godot/Input/input_config.gd").new()
+var _defaults = preload("res://src/ui/input/input_config.gd").new()
 var input_config: Object
 var interaction_blocked = false:
 	set(value):

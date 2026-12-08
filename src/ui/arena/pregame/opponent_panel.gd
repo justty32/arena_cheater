@@ -1,7 +1,7 @@
 extends Label
 ## Read-only opponent information. Player resources stay in the hand panel.
 
-const TEXT = preload("res://src/Godot/arena_text.gd")
+const TEXT = preload("res://src/ui/arena/arena_text.gd")
 
 
 func present(state: Dictionary) -> void:

@@ -1,6 +1,6 @@
 extends SceneTree
 
-const InputConfig = preload("res://src/Godot/Input/input_config.gd")
+const InputConfig = preload("res://src/ui/input/input_config.gd")
 
 var _checks := 0
 var _failures := 0
