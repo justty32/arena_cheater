@@ -39,6 +39,13 @@ func _run() -> void:
 	arena.field.input_config = layout.input_config
 	layout.reset_layout()
 	await _settle()
+	if arena.pregame_open():
+		var cancel_setup := InputEventKey.new()
+		cancel_setup.keycode = KEY_ESCAPE
+		cancel_setup.pressed = true
+		arena.pregame.push_input(cancel_setup,true)
+		await _settle()
+	_check(not arena.pregame_open(),"layout input is reachable after canceling the launch draft")
 
 	var field: Control = arena.field
 	var bottom: Control = layout._panels.bottom
@@ -46,6 +53,10 @@ func _run() -> void:
 	var cards = layout._panels.cards
 	var payment = layout._panels.payment
 	var inspector = layout._panels.inspector
+	var opponents = layout._panels.opponents
+	_check(layout._panels.size() == Store.DEFAULTS.size()
+		and opponents.get_parent() == side.body and opponents.body.is_ancestor_of(arena.opponent_panel),
+		"opponent HUD is a registered and docked information module")
 	var cards_row: Control = arena.hand.cards_row
 	var selections: Array[Dictionary] = []
 	arena.field.targeted.connect(func(target: Dictionary): selections.append(target))
@@ -95,6 +106,14 @@ func _run() -> void:
 		_check(cards_row.is_visible_in_tree(), "expanded dock restores the same row")
 		_check(bottom.get_global_rect() == expanded_bottom and field.get_global_rect() == previous_field,
 			"expanding restores the previous dock and field rectangles")
+		layout.ensure_module("opponents")
+		await _settle()
+		var opponent_title: Vector2 = _title(opponents)
+		var dock_clip: Rect2 = side.scroll.get_global_rect()
+		var opponent_rect: Rect2 = opponents.get_global_rect()
+		_check(screen.has_point(opponent_title) and dock_clip.has_point(opponent_title),
+			"opponent module header reachable at %s (title=%s panel=%s dock clip=%s scroll=%s)" % [
+				resolution,opponent_title,opponent_rect,dock_clip,side.scroll.scroll_vertical])
 
 	_viewport.size = Vector2i(1280, 720)
 	await _settle()

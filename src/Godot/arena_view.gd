@@ -5,12 +5,14 @@ const TEXT = preload("res://src/Godot/arena_text.gd")
 const EngineScript = preload("res://src/Core/arena_engine.gd")
 const Field = preload("res://src/Godot/Field/arena_field.gd")
 const Hand = preload("res://src/Godot/arena_hand.gd")
+const MatchSetup = preload("res://src/Godot/Pregame/arena_match_setup.gd")
+const PregamePanel = preload("res://src/Godot/Pregame/pregame_panel.gd")
+const OpponentPanel = preload("res://src/Godot/Pregame/opponent_panel.gd")
 const BALANCE_PATH = "res://src/arena/data/arena-balance.json"
 var engine
 var state: Dictionary
 var selected_id: String
 var round_number = 1
-var next_seed = 73022
 var panels = preload("res://src/Godot/compact_panels.gd").new()
 var small = false
 var refresh_time = 0.0
@@ -40,6 +42,9 @@ var change_support: Button
 var status_before_press = ""
 var controls
 var layout_host
+var pregame: PregamePanel
+var match_setup: MatchSetup
+var opponent_panel: OpponentPanel
 
 func _exit_tree() -> void:
 	if controls:
@@ -57,7 +62,7 @@ func _ready() -> void:
 	clock_label = UI.label(stage,"Clock")
 	var summary = UI.add(stage,HBoxContainer.new(),"SupportSummary")
 	support_name = UI.label(summary,"SupportName")
-	change_support = UI.button(summary,"ChangeSupport","更換",open_details)
+	change_support = UI.button(summary,"ChangeSupport","更換",open_pregame)
 	support_hp = UI.add(stage,ProgressBar.new(),"SupportHealth")
 	support_hp.show_percentage = false
 	support_hp.custom_minimum_size.y = 6
@@ -71,11 +76,7 @@ func _ready() -> void:
 	toggle = UI.button(commands,"Start","開始混戰",_start_pressed)
 	toggle.button_down.connect(func(): status_before_press = state.status)
 	UI.button(commands,"Reset","重開",reset_round.bind(false))
-	seed_input = UI.add(commands,LineEdit.new(),"Seed")
-	seed_input.placeholder_text = "Seed"
-	seed_input.custom_minimum_size.x = 92
-	seed_input.text_submitted.connect(load_seed)
-	UI.button(commands,"LoadSeed","套用 seed",func(): load_seed(seed_input.text))
+	UI.button(commands,"LoadSeed","設定 seed",_edit_seed)
 	speed_box = UI.add(stage,HFlowContainer.new(),"Speeds")
 	for speed in [0.25,0.5,1,2,3]:
 		var b = UI.button(speed_box,"Speed"+str(speed).replace(".","_"),"%s×"%speed,set_speed.bind(speed))
@@ -101,8 +102,11 @@ func _ready() -> void:
 	panels.register(sidebar,"Inspector","鬥士詳情",[inspector])
 	logs = UI.label(sidebar,"BattleLog")
 	panels.register(sidebar,"Log","戰報",[logs])
+	opponent_panel = OpponentPanel.new()
+	UI.add(sidebar,opponent_panel,"OpponentDetails")
+	opponent_panel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resized.connect(_layout)
-	start_round(73021)
+	install_round(engine.create_arena(73021))
 	controls = preload("res://src/Godot/arena_controls.gd").new()
 	controls.setup(self,commands)
 	layout_host = preload("res://src/Godot/Layout/arena_layout.gd").new()
@@ -115,19 +119,28 @@ func _ready() -> void:
 	controls.settings.layout_reset_requested.connect(layout_host.reset_layout)
 	layout_host.ui_scale_changed.connect(controls.settings.set_layout_scale)
 	controls.settings.set_layout_scale(layout_host.get_ui_scale())
+	match_setup = MatchSetup.new()
+	add_child(match_setup)
+	pregame = match_setup.install(self)
+	seed_input = pregame.seed_input
 	_layout()
+	match_setup.open_initial.call_deferred()
 
 func _layout() -> void:
 	small = size.x < 790
 	refresh()
 
 func start_round(seed_value: int, supported: String = "", speed: float = 1.0) -> void:
-	state = engine.create_arena(seed_value)
-	if supported != "":
-		state.supportedId = supported
-	state.speed = speed
+	var solo: Dictionary = engine.create_arena(seed_value)
+	if not supported.is_empty() and not TEXT.fighter(solo, supported).is_empty():
+		solo.supportedId = supported
+	solo.speed = speed
+	install_round(solo)
+	match_setup.use_solo()
+
+func install_round(ready_state: Dictionary) -> void:
+	state = ready_state
 	selected_id = state.supportedId
-	seed_input.text = str(seed_value)
 	field.clear_interaction()
 	hand.bind(engine,state)
 	feedback.text = "選一位鬥士支持，然後開始混戰。"
@@ -138,22 +151,24 @@ func start_round(seed_value: int, supported: String = "", speed: float = 1.0) ->
 		UI.button(roster,"Fighter_"+f.id,f.name,select_fighter.bind(f.id))
 	refresh()
 
-func load_seed(value: String) -> void:
-	if not value.is_valid_int():
-		feedback.text = "請輸入整數 seed。"
-		return
-	round_number += 1
-	next_seed = value.to_int()+1
-	start_round(value.to_int(),"",state.speed)
+func pregame_open() -> bool:
+	return is_instance_valid(pregame) and pregame.visible
+
+func open_pregame() -> void:
+	match_setup.open(state.seed)
+
+func _edit_seed() -> void:
+	open_pregame()
+	seed_input.grab_focus()
+	seed_input.select_all()
 
 func reset_round(retry: bool = false) -> void:
+	var seed_value: int = state.seed
 	if retry:
-		start_round(state.seed,state.supportedId,state.speed)
-		toggle.grab_focus()
-	else:
-		round_number += 1
-		start_round(next_seed,"",state.speed)
-		next_seed += 1
+		match_setup.open(seed_value, true)
+		return
+	seed_value = -MatchSetup.MAX_EXACT_SEED if seed_value >= MatchSetup.MAX_EXACT_SEED else seed_value + 1
+	match_setup.open(seed_value, false, state.fighters[0].id)
 
 func _start_pressed() -> void:
 	if status_before_press != "" and status_before_press != state.status:
@@ -163,10 +178,22 @@ func _start_pressed() -> void:
 	toggle_battle()
 
 func toggle_battle() -> void:
+	if pregame_open():
+		return
 	if state.get("pendingDeliberation"):
 		return
-	if state.status == "finished":
+	if state.status == "ready":
+		open_pregame()
+	elif state.status == "finished":
 		reset_round(false)
+	else:
+		_toggle_active_round()
+
+func begin_round() -> void:
+	if state.status == "ready" and not pregame_open():
+		_toggle_active_round()
+
+func _toggle_active_round() -> void:
 	engine.toggle_arena(state)
 	feedback.text = "戰鬥暫停，仍可出牌。" if state.status == "paused" else "選牌後瞄準，右鍵確認施放。"
 	refresh()
@@ -176,6 +203,8 @@ func set_speed(speed: float) -> void:
 	refresh()
 
 func pause_on_focus_loss() -> void:
+	if pregame_open():
+		return
 	if state.get("pendingDeliberation"):
 		state.pendingDeliberation.resumeOnChoice = false
 	if state.status == "running":
@@ -195,10 +224,7 @@ func open_details() -> void:
 
 func support_selected() -> void:
 	if state.status == "ready":
-		state.supportedId = selected_id
-		feedback.text = "你選擇支持"+TEXT.fighter_name(state,selected_id)+"。"
-		toggle.grab_focus()
-		refresh()
+		match_setup.open(state.seed, false, selected_id)
 
 func select_fighter(id: String) -> void:
 	selected_id = id
@@ -228,7 +254,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		controls.handle(event)
 
 func _process(delta: float) -> void:
-	if state.is_empty():
+	if state.is_empty() or pregame_open():
 		return
 	if state.status == "running":
 		engine.advance_arena(state,minf(delta,0.1))
@@ -254,7 +280,7 @@ func refresh() -> void:
 		return
 	var alive = state.fighters.filter(func(f): return f.hp > 0).size()
 	var phase = state.status
-	set_process(phase == "running")
+	set_process(phase == "running" and not pregame_open())
 	var resolving = phase in ["running","paused"] and engine.is_resolving_arena(state)
 	var phases = {"ready":"入場就緒","running":"激戰中","paused":"戰鬥暫停","finished":"本場結束"}
 	clock_label.text = "%s　／　第 %02d 場　　存活 %d / %d　　%02d:%02d"%["結算中" if resolving else phases[phase],round_number,alive,state.fighters.size(),int(state.time/60),int(state.time)%60]
@@ -267,7 +293,7 @@ func refresh() -> void:
 	support_hp.max_value = f.maxHp
 	support_hp.value = f.hp
 	change_support.visible = phase == "ready"
-	toggle.text = {"ready":"開始混戰","running":"Ⅱ 暫停","paused":"▶ 繼續","finished":"直接開新局"}[phase]
+	toggle.text = {"ready":"戰前準備","running":"Ⅱ 暫停","paused":"▶ 繼續","finished":"準備下一場"}[phase]
 	toggle.disabled = state.get("pendingDeliberation") != null
 	for b in speed_box.get_children():
 		b.set_pressed_no_signal(b.get_meta("speed") == state.speed)
@@ -287,10 +313,12 @@ func refresh() -> void:
 	recent.text = TEXT.delivery(state,engine)
 	recent.visible = not recent.text.is_empty()
 	logs.text = "戰報\n"+"\n".join(state.logs.slice(0,5))
+	opponent_panel.present(state)
 	panels.set_summary("Log",str(state.logs[0]) if state.logs.size()>1 else "")
 	result_box.visible = phase == "finished"
 	if result_box.visible:
 		TEXT.result(state,alive,result_title,result_reason)
+		result_reason.text += "\n" + OpponentPanel.result_summary(state)
 	field.configure_cast(hand.selected,hand.stones)
 	if controls:
 		hand.input_blocked = controls.blocked()

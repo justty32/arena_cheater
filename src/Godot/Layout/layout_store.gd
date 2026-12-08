@@ -16,6 +16,7 @@ const DEFAULTS = {
 	"inspector": [Rect2(0.69, 0.20, 0.25, 0.23), "side", 1],
 	"support": [Rect2(0.69, 0.44, 0.25, 0.14), "side", 2],
 	"log": [Rect2(0.69, 0.59, 0.25, 0.21), "side", 3],
+	"opponents": [Rect2(0.69, 0.43, 0.25, 0.30), "side", 4],
 }
 
 

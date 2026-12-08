@@ -1,0 +1,146 @@
+{
+ "contract": "wf-table/1",
+ "source": "testing.md",
+ "extracted": "2026-12-08",
+ "link_columns": [
+  "runner_path"
+ ],
+ "columns": [
+  "id",
+  "scope",
+  "status",
+  "result",
+  "evidence",
+  "runner_path"
+ ],
+ "rows": [
+  {
+   "id": "import",
+   "scope": "Godot 匯入",
+   "status": "passed",
+   "result": "匯入完成。",
+   "evidence": "96b0eda91d6f4f20a5223cddee108094",
+   "runner_path": ""
+  },
+  {
+   "id": "core",
+   "scope": "核心與舊版 parity",
+   "status": "passed",
+   "result": "103 案，0 失敗斷言。",
+   "evidence": "1ec1e642246440b3b08d362469b5221c",
+   "runner_path": "../../tests/GodotCore/run.gd"
+  },
+  {
+   "id": "opponents",
+   "scope": "對手巫師",
+   "status": "passed",
+   "result": "492 項，0 失敗，stderr 空。",
+   "evidence": "6618cc776a614668975446e36bfdc628",
+   "runner_path": "../../tests/GodotCore/opponent_cases.gd"
+  },
+  {
+   "id": "ui",
+   "scope": "UI 整合",
+   "status": "passed",
+   "result": "最終重測 220 項，0 失敗，stderr 空。",
+   "evidence": "f034e1896a4f40f3b560265290538f92",
+   "runner_path": "../../tests/GodotUI/run.gd"
+  },
+  {
+   "id": "pregame",
+   "scope": "戰前介面",
+   "status": "passed",
+   "result": "67 項，0 失敗，stderr 空。",
+   "evidence": "11b7b27b60a2465eb552866a75a11762",
+   "runner_path": "../../tests/GodotUI/pregame_cases.gd"
+  },
+  {
+   "id": "layout",
+   "scope": "布局",
+   "status": "passed",
+   "result": "83 項，0 失敗。",
+   "evidence": "d348bc98a6f6498d9f0037d063b63bd1",
+   "runner_path": "../../tests/GodotUI/layout_cases.gd"
+  },
+  {
+   "id": "input",
+   "scope": "輸入設定",
+   "status": "passed",
+   "result": "43 項，0 失敗。",
+   "evidence": "5d9836baa36843c1845995fa36099e33",
+   "runner_path": "../../tests/GodotUI/input_config_cases.gd"
+  },
+  {
+   "id": "field",
+   "scope": "場地視角與瞄準",
+   "status": "passed",
+   "result": "22 項，0 失敗。",
+   "evidence": "d41b85c6bdf945698d0caa7a7f9488a8",
+   "runner_path": "../../tests/GodotUI/field_controls_cases.gd"
+  },
+  {
+   "id": "hand",
+   "scope": "手牌分頁",
+   "status": "passed",
+   "result": "117 項，0 失敗。",
+   "evidence": "a9f89a959ef141ed9959393c834015a1",
+   "runner_path": "../../tests/GodotUI/hand_pages_cases.gd"
+  },
+  {
+   "id": "font",
+   "scope": "UI 字型",
+   "status": "passed",
+   "result": "43 份腳本、516 個不同中文字，0 失敗，stderr 空。隨附字型 178,128 bytes。",
+   "evidence": "80898dc0b8634f2dab0b6f93f0d2c63e",
+   "runner_path": "../../tests/GodotUI/font.gd"
+  },
+  {
+   "id": "opponents-negative",
+   "scope": "對手巫師 runner 負向自測",
+   "status": "expected_failure",
+   "result": "故意觸發失敗，按預期退出 1。",
+   "evidence": "10e48b4c1e164a90a36a4c558b220339",
+   "runner_path": "../../tests/GodotCore/opponent_cases.gd"
+  },
+  {
+   "id": "pregame-negative",
+   "scope": "戰前介面 runner 負向自測",
+   "status": "expected_failure",
+   "result": "故意觸發失敗，按預期退出 1。",
+   "evidence": "64ab97671d024ff79c334ca1bf8cf8c2",
+   "runner_path": "../../tests/GodotUI/pregame_cases.gd"
+  },
+  {
+   "id": "pck-export",
+   "scope": "Windows PCK 匯出",
+   "status": "passed",
+   "result": "最終匯出完成，stderr 空。",
+   "evidence": "2a4a851eb89a4a2c8a6a9ba5343b0f33",
+   "runner_path": ""
+  },
+  {
+   "id": "pck-packed",
+   "scope": "Windows PCK 流程",
+   "status": "passed",
+   "result": "在隔離目錄 `.tools/packed-opponents-final` 執行外部 runner。圓場預設戰前配置確認後，含三名對手的對局完成。圓場與經典兩種模式均通過，stderr 空。",
+   "evidence": "6774957936234894a6f8c5e639951dde",
+   "runner_path": "../../tests/GodotUI/packed.gd"
+  },
+  {
+   "id": "ci",
+   "scope": "GitHub Actions 與 Pages 部署",
+   "status": "pending",
+   "result": "待主控提供本輪結果。",
+   "evidence": "",
+   "runner_path": ""
+  },
+  {
+   "id": "live",
+   "scope": "Pages 正式站互動驗證",
+   "status": "pending",
+   "result": "待部署後驗證戰前配置、對手出手與暫停、重開取消及零對手開局。",
+   "evidence": "",
+   "runner_path": ""
+  }
+ ]
+}

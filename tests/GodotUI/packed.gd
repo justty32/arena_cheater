@@ -21,9 +21,19 @@ func _run() -> void:
 	root.add_child(game)
 	await process_frame
 	var arena = game.view
-	arena.toggle.pressed.emit()
+	var pregame = arena.find_child("Pregame",true,false)
+	if not pregame is Window:
+		check(false,"arena pregame loads from pack")
+		game.free()
+		quit(1)
+		return
+	if not pregame.visible:
+		arena.toggle.pressed.emit()
+	check(pregame.visible and arena.state.status == "ready","arena opens pregame before starting")
+	pregame.start_button.pressed.emit()
 	arena.set_process(false)
-	check(arena.state.status == "running", "arena start signal")
+	check(arena.state.status == "running" and arena.state.get("opponents",[]).size() == 3,
+		"arena confirmation starts with three default opponents")
 	arena.engine.advance_arena(arena.state, 350.0)
 	arena.refresh()
 	check(arena.state.status == "finished" and arena.result_box.visible, "arena settlement")

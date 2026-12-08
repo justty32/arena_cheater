@@ -1,4 +1,4 @@
-extends "res://src/Core/arena_throws.gd"
+extends "res://src/Core/arena_opponents.gd"
 
 const STEP = 1.0 / 30.0
 const SPECIES = [
@@ -77,6 +77,8 @@ func _step(state: Dictionary) -> void:
 	separate_fighters(state)
 	if may_act and not state.traps.is_empty():
 		advance_traps(state, started_at, positions)
+	if not state.get("opponents", []).is_empty():
+		advance_opponents(state)
 	state.effects = state.effects.filter(func(e): return state.time - e.at < 1.8)
 	var alive: Array = state.fighters.filter(func(f): return f.hp > 0)
 	if (not may_act or alive.size() <= 1) and not state.traps.is_empty():

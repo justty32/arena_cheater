@@ -15,6 +15,7 @@ const TITLES = {
 	"bottom": "操作", "side": "資訊", "cards": "手牌",
 	"payment": "魔法石與支付", "effect": "法術說明", "exchange": "棄牌換石",
 	"roster": "鬥士名單", "inspector": "鬥士詳情", "support": "支持者", "log": "戰報",
+	"opponents": "對手巫師",
 }
 
 var input_config
@@ -78,6 +79,7 @@ func install(view: Control) -> void:
 	_fill("inspector", [detail.get_parent()])
 	_fill("support", [support_name.get_parent(), view.get("support_hp")])
 	_fill("log", [view.get("logs")])
+	_fill("opponents", [view.get("opponent_panel")])
 
 	var page := view.get_node_or_null("Page") as Control
 	if page != null:
@@ -192,6 +194,11 @@ func is_editing() -> bool:
 	return _editing
 
 
+func cancel_gesture() -> void:
+	if _gesture != null:
+		_gesture.cancel()
+
+
 func set_ui_scale(value: float) -> void:
 	var next := Store.valid_scale(value)
 	if is_equal_approx(_ui_scale, next):
@@ -237,7 +244,8 @@ func ensure_module(id: String) -> void:
 func _reveal_in_dock(id: String) -> void:
 	var parent: String = _items[id].parent
 	if parent != "" and _panels[id].is_visible_in_tree():
-		_panels[parent].scroll.ensure_control_visible(_panels[id])
+		# A tall module can exceed the dock viewport. Reveal its title row.
+		_panels[parent].scroll.ensure_control_visible(_panels[id].title_handle)
 
 
 func _toggle_collapsed(id: String) -> void:
@@ -261,7 +269,7 @@ func _arrange() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _editing:
+	if _editing and not _view.call("pregame_open"):
 		_gesture.route(event)
 
 

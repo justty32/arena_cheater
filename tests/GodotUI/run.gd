@@ -70,24 +70,29 @@ func run() -> void:
 		test_layout_bounds(arena, size)
 	host.size = Vector2i(1280,720)
 	await settle()
-	test_viewport_input(arena)
+	await test_viewport_input(arena)
 	await test_layout_interaction(arena)
 	input.keyboard(arena)
 	await input.settings_capture(arena)
-	arena.seed_input.text = "42"
-	press(arena.find_child("LoadSeed",true,false))
-	check(arena.state.seed == 42,"seed input")
-	press(arena.change_support)
-	await settle()
-	var entry = arena.state.hand.duplicate(true)
-	var first_stones = arena.state.stones.duplicate(true)
-	var fighter_id = arena.state.fighters[1].id
+	# Freeze the original card and indicator fixtures at an explicit solo opening.
+	arena.start_round(42)
+	var entry: Array = arena.state.hand.duplicate(true)
+	var first_stones: Array = arena.state.stones.duplicate(true)
+	var fighter_id: String = arena.state.fighters[1].id
+	arena.layout_host.ensure_module("roster")
 	press(arena.roster.get_child(1))
 	check(arena.selected_id == fighter_id and arena.state.supportedId != fighter_id,"inspect without supporting")
-	press(arena.support)
 	press(arena.speed_box.get_child(3))
 	press(arena.toggle)
-	check(arena.state.status == "running" and arena.state.supportedId == fighter_id,"start with selected supporter")
+	var pregame = arena.find_child("Pregame",true,false)
+	if is_instance_valid(pregame) and pregame.visible:
+		pregame.seed_input.text = "42"
+		pregame.opponent_count.value = 0
+		pregame.supporter.select(1)
+		press(pregame.start_button)
+	check(arena.state.status == "running" and arena.state.seed == 42 and arena.state.supportedId == fighter_id
+		and arena.state.get("opponents",[]).is_empty(),"start the solo fixture with selected supporter")
+	check(arena.state.hand == entry and arena.state.stones == first_stones,"solo retains the seeded opening")
 	press(arena.toggle)
 	check(arena.state.status == "paused" and arena.state.speed == 2,"pause and speed")
 	var card_cases := CardCases.new(input, press, settle)
@@ -97,25 +102,21 @@ func run() -> void:
 	arena.state.winnerId = fighter_id
 	arena.refresh()
 	press(arena.result_box.find_child("Retry",true,false))
-	check(arena.state.status == "ready" and arena.state.time == 0,"retry ready")
-	check(arena.state.hand == entry and arena.state.stones == first_stones,"seeded opening restored")
-	check(arena.state.speed == 2 and arena.state.supportedId == fighter_id,"retry preserves speed and supporter")
-	press(arena.toggle)
+	check(pregame.visible and arena.state.status == "finished","retry opens preparation before replacing the round")
+	press(pregame.start_button)
+	check(arena.state.status == "running" and arena.state.time == 0 and arena.state.seed == 42,"retry starts the same seed")
+	check(arena.state.hand == entry and arena.state.stones == first_stones,"retry restores the seeded opening")
+	check(arena.state.speed == 2 and arena.state.supportedId == fighter_id
+		and arena.state.get("opponents",[]).is_empty(),"retry preserves speed, supporter and solo mode")
 	arena.toggle.button_down.emit()
 	arena.state.status = "finished"
 	arena.refresh()
 	arena.toggle.pressed.emit()
-	check(arena.state.status == "finished" and arena.state.seed == 42,"old start gesture cannot restart after result")
+	check(not pregame.visible and arena.state.status == "finished" and arena.state.seed == 42,
+		"old start gesture cannot open preparation after result")
 	press(arena.toggle)
-	check(arena.state.status == "running" and arena.state.seed == 43
-		and arena.state.supportedId != fighter_id and arena.state.speed == 2,
-		"direct new game starts immediately")
-	arena.state.status = "finished"
-	arena.refresh()
-	press(arena.result_box.find_child("Next",true,false))
-	check(arena.state.seed == 44 and arena.state.status == "ready","result next prepares without starting")
-	press(arena.find_child("Reset",true,false))
-	check(arena.state.seed == 45 and arena.state.status == "ready","reset uses new seed")
+	check(pregame.visible and arena.state.status == "finished","result start opens preparation without direct start")
+	press(pregame.cancel_button)
 	press(game.switch_button)
 	await settle()
 	var classic = game.view
@@ -220,13 +221,20 @@ func test_layout_interaction(arena) -> void:
 	check(bottom.position.distance_to(original) < 1.0,"layout reset restores the default dock position")
 
 func test_viewport_input(arena) -> void:
-	# Enter once; all four clicks happen within this standalone SubViewport.
 	host.notify_mouse_entered()
-	var button: Button = arena.toggle
-	var button_center := input.center(button)
-	input.click(button_center)
-	check(arena.state.status == "running","viewport hit-test starts battle")
-	input.click(button_center)
+	var pregame = arena.find_child("Pregame",true,false)
+	check(is_instance_valid(pregame),"main arena exposes preparation")
+	if not is_instance_valid(pregame):
+		return
+	if pregame.visible:
+		press(pregame.cancel_button)
+		await settle()
+	input.click(input.center(arena.toggle))
+	check(pregame.visible and arena.state.status == "ready","viewport opens preparation")
+	press(pregame.start_button)
+	check(arena.state.status == "running","preparation confirmation starts battle")
+	await settle()
+	input.click(input.center(arena.toggle))
 	check(arena.state.status == "paused","viewport hit-test pauses battle")
 	var fighter: Dictionary = arena.state.fighters[2]
 	fighter.x = -2.0
@@ -236,7 +244,9 @@ func test_viewport_input(arena) -> void:
 	check(arena.selected_id == fighter.id,"viewport hit-test selects projected fighter through field panel")
 	var reset: Button = arena.find_child("Reset",true,false)
 	input.click(input.center(reset))
-	check(arena.state.status == "ready","viewport reset returns to setup")
+	check(pregame.visible and arena.state.status == "paused","viewport reset opens a draft over the paused match")
+	press(pregame.cancel_button)
+	await settle()
 
 func test_motion_preference() -> void:
 	for reduced: bool in [true,false]:

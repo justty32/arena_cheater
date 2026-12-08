@@ -7,8 +7,14 @@
 | [input_config_cases.gd](input_config_cases.gd) | 改鍵、標籤、衝突交換、按鍵重複、選項、版本與損壞回退、保存失敗。 |
 | [field_controls_cases.gd](field_controls_cases.gd) | 視角投影、選取與平移、施法目標及範圍預覽、觸控保存目標。 |
 | [hand_pages_cases.gd](hand_pages_cases.gd) | 四槽分頁、改鍵、出牌後退頁、付款及換石狀態、確認委派與階段限制。 |
-| [layout_cases.gd](layout_cases.gd) | 面板移動、縮放、折疊、停靠、重設及布局重載與視窗邊界。 |
+| [layout_cases.gd](layout_cases.gd) | 面板移動、縮放、折疊、停靠、重設、布局重載，以及窄視口下對手模組標題的可達性。 |
+| [pregame_cases.gd](pregame_cases.gd) | 從產品預設入口驗證戰前設定、取消、開始、重開、重試與下一場。 |
 | [run.gd](run.gd) | 主場景整合與經典模式回歸，包含開戰、暫停、重開、輸入路由、設定視窗、視角、施法及布局。部分案例經 SubViewport 注入事件。 |
+| [packed.gd](packed.gd) | 從匯出 PCK 載入產品預設戰前頁，確認可開啟對手模式並結算，再切換經典模式驗證結算。此入口搭配 `--main-pack`，以外部腳本路徑執行。 |
+
+`pregame_cases.gd` 載入原始 `main.tscn`，從外層 `SubViewport.push_input()` 操作嵌入的戰前視窗。預設設定必須能開始一場有 3 名對手的對局，另驗證 0 與 6 名對手、seed、支持者及難度的提交，以及取消草稿後保留現局。命令尾端加上 `-- --self-test-failure` 可驗證斷言失敗時回傳退出碼 `1`。
+
+固定 seed 的牌組、付款、候選和暫停投擲回歸使用 **solo fixture**。`run.gd` 只在進入這段回歸前以 `start_round(42)` 建立 0 名對手的準備狀態，仍經準備頁確認開戰，並核對重試保留 solo 設定。手牌與場地切片 runner 直接使用 `create_arena(42)` 的 solo 契約。主場景預設入口和 PCK 驗證沿用產品預設對手設定。
 
 核心另由 [核心 runner](../GodotCore/run.gd) 驗證。最新實跑結果、整合狀態與部署證據見 [主線驗證紀錄](../../wf/workflows/testing.md#判定與狀態)。合成輸入覆蓋操作路由，真機輸入與畫面觀感仍待裝置驗證。
 

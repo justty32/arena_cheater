@@ -29,15 +29,26 @@ func _previous_time(item: Dictionary) -> float:
 	var p = ((item.x - item.fromX) * dx + (item.y - item.fromY) * dy) / length_squared if length_squared > 0 else 0.0
 	return item.launched + clampf(p, 0, 1) * (item.landsAt - item.launched)
 
+func _throw_record(state: Dictionary, item: Dictionary) -> Dictionary:
+	var owner = state
+	if item.has("casterId"):
+		for actor in state.get("opponents", []):
+			if actor.id == item.casterId:
+				owner = actor
+				break
+	var record: Dictionary = owner.get("latestThrow", {})
+	return record if record.get("itemId") == item.id else {}
+
 func _land_item(state: Dictionary, item: Dictionary, time: float, context: Dictionary) -> void:
 	item.merge(_position_at(item, time), true)
 	item.landed = true
 	item.toX = item.x
 	item.toY = item.y
 	item.landsAt = time
-	if state.get("latestThrow", {}).get("itemId") == item.id:
+	var record = _throw_record(state, item)
+	if not record.is_empty():
 		context.merge({"at": time, "x": item.x, "y": item.y})
-		state.latestThrow.impact = context
+		record.impact = context
 	var label = "陶罐碎裂" if item.weapon == "pot" else cards[item.weapon].name + "落地"
 	if throw_profiles[item.weapon].disposable:
 		arena_log(state, label)
@@ -137,8 +148,9 @@ func _try_pickup(state: Dictionary, item: Dictionary) -> bool:
 	if nearest == null:
 		return false
 	equip(nearest, item.weapon)
-	if state.get("latestThrow", {}).get("itemId") == item.id:
-		state.latestThrow.pickup = {"at": state.time, "fighterId": nearest.id}
+	var record = _throw_record(state, item)
+	if not record.is_empty():
+		record.pickup = {"at": state.time, "fighterId": nearest.id}
 	var label: String = cards[item.weapon].name
 	effect(state, nearest, "拾取" + label, "#ebc982", "pickup")
 	arena_log(state, nearest.name + " 拾取" + label)

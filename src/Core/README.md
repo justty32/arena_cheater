@@ -10,16 +10,24 @@ engine.advance_arena(state, elapsed_seconds)
 
 建構時預設載入 res://src/arena/data/arena-balance.json。可傳入 JSON 文字或檔案路徑。engine.balance 是以 TS balance-schema 別名查值的 Dictionary。engine.cards 是以 cardId 查卡面資料的 Dictionary，迭代順序為原始牌表順序。
 
+### 場邊對手
+
+`create_arena(seed)` 起始有七名鬥士及零名場邊對手。UI 準備頁預設三名對手，可用獨立預覽狀態呼叫 `configure_match(state, {"supportedId": "fighter-0", "opponentCount": 3, "difficulty": "normal"})`。同 seed、同設定得到相同支持者、對手次序與起手資源。只接受 ready 狀態及完整三欄。對手數為 0–6 整數，難度接受 easy、normal、hard。失敗回 false 且保留原狀。重試時將 `match_options(state)` 傳給同 seed 的新局。
+
+`state.opponents` 的每個 actor 含 `id, name, supportedId, hand, stones, deck, discard, randomState, knownUpcomingCount, redrawAvailableAt, supportKillRewardStones, nextActionAt, lastAction`。手牌與石的格式同玩家。可選的 `latestThrow` 使用相同投送回饋格式。`lastAction` 初值為空字典；行動後含 `kind`（cast 或 redraw）、`cardId, time, target, text`。世界物件以單一遞增 nextId 配號。讀取玩家預覽與對手投送回饋時，分別使用各自的 latestThrow。
+
+三個難度共用決策與支付規則，決策間隔依序為 6、4、2 秒遊戲時間。固定步進先處理鬥士與陷阱，再按對手次序決策，每名存活支持者的巫師每次到期最多施法或換石一次。落地與拾取依施法者及世界物件 ID 回寫。支持者死亡停止後續決策，已發射的箭仍按原鬥士歸屬結算擊殺獎勵。
+
 所有狀態、卡面、點與回傳物件逐鍵沿用 src/arena/shared/types.ts 與 src/arena/items 的 camelCase 字典。完整欄位如下，? 表示鍵可省略，用 get 存取。物件 id 為 int，鬥士 id、卡牌種類、姿勢、事件與結果理由為原字串。座標是兩個 float 欄位 x/y。
 
 ```
-ArenaState: seed time accumulator status speed pendingDeliberation? knownUpcomingCount fighters latestThrow? items traps arrows effects logs hand stones randomState deck discard redrawAvailableAt supportedId winnerId? resultReason? nextId supportKillRewardStones
+ArenaState: seed time accumulator status speed pendingDeliberation? knownUpcomingCount fighters latestThrow? items traps arrows effects logs hand stones randomState deck discard redrawAvailableAt supportedId winnerId? resultReason? nextId supportKillRewardStones opponents? difficulty? opponentOpeningId?
 Fighter: id name species color x y facing hp maxHp stamina maxStamina baseMaxStamina radius speed attack weapon shield pose poseUntil lastAttack lastMoved nextAttack targetId? ammo durability parryUntil nextParry knockback? rootedUntil? dungDamage? buffs
 Knockback: fromX fromY toX toY start until
 DungDamage: nextTickAt until
 Buff: kind until
 GroundTrap: kind id x y armedAt expiresAt
-ThrownItem: id weapon x y fromX fromY toX toY launched landsAt landed
+ThrownItem: id weapon x y fromX fromY toX toY launched landsAt landed casterId?
 ThrowFeedback: itemId handCardId itemKind launchedAt impact? pickup?
 ThrowImpact: at x y reason fighterId? damage? dungApplied? otherItemId?
 Pickup: at fighterId

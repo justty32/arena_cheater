@@ -11,6 +11,8 @@
 
 ## 最新進度
 
+- [game] 對手巫師與戰前介面已通過本機 headless 驗收及獨立審查，待 GitHub Pages 部署與正式站互動驗證 → [計畫](org/design/assets/plans/rival-wizards-prebattle.md)。
+
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與鎖屬舊環境，適用性待確認，入口見 [AOS](aos/README.md)。
 

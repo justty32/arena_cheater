@@ -166,13 +166,13 @@ func global_mouse_shortcuts(arena, field_position: Vector2, panel: Control) -> v
 	pause.pressed = true
 	check.call(config.rebind("pause", pause), "can bind pause to mouse side button 1")
 	var seed: int = arena.state.seed
-	var next_seed: int = arena.next_seed
+	var round_number: int = arena.round_number
 
 	move(field_position)
 	var on_field: bool = host.gui_get_hovered_control() == arena.field
 	click(field_position, MOUSE_BUTTON_XBUTTON1)
 	check.call(on_field and arena.state.status == "running"
-		and arena.state.seed == seed and arena.next_seed == next_seed,
+		and arena.state.seed == seed and arena.round_number == round_number and not arena.pregame_open(),
 		"side button 1 over the field resumes without replacing the round")
 
 	var panel_position: Vector2 = center(panel)
@@ -180,7 +180,7 @@ func global_mouse_shortcuts(arena, field_position: Vector2, panel: Control) -> v
 	var on_panel: bool = host.gui_get_hovered_control() == panel
 	click(panel_position, MOUSE_BUTTON_XBUTTON1)
 	check.call(on_panel and arena.state.status == "paused"
-		and arena.state.seed == seed and arena.next_seed == next_seed,
+		and arena.state.seed == seed and arena.round_number == round_number and not arena.pregame_open(),
 		"side button 1 over the panel pauses without replacing the round")
 	check.call(config.restore_binding("pause"), "restore default pause binding in memory")
 
@@ -207,12 +207,14 @@ func keyboard(arena) -> void:
 	var reset: Button = arena.find_child("Reset", true, false)
 	reset.grab_focus()
 	var seed: int = arena.state.seed
-	var next_seed: int = arena.next_seed
+	var round_number: int = arena.round_number
 	key(KEY_SPACE)
-	check.call(arena.state.status == "running" and arena.state.seed == seed and arena.next_seed == next_seed,
-		"Space starts battle without activating focused Reset")
+	check.call(arena.state.status == "running" and arena.state.seed == seed
+		and arena.round_number == round_number and not arena.pregame_open(),
+		"Space resumes battle without activating focused Reset")
 	key(KEY_SPACE)
-	check.call(arena.state.status == "paused" and arena.state.seed == seed and arena.next_seed == next_seed,
+	check.call(arena.state.status == "paused" and arena.state.seed == seed
+		and arena.round_number == round_number and not arena.pregame_open(),
 		"Space pauses without restarting through focused Reset")
 
 	check.call(initial.size() == 3, "four slots preserve the three-card opening")
@@ -242,19 +244,24 @@ func keyboard(arena) -> void:
 		if count < 8:
 			key(KEY_Q)
 
-	arena.seed_input.grab_focus()
-	var original_text: String = arena.seed_input.text
-	arena.seed_input.clear()
+	var seed_command: Button = arena.find_child("LoadSeed",true,false)
+	click(center(seed_command))
+	var window: Window = arena.pregame
+	check.call(window.visible,"seed command opens the pregame text field")
+	var modal = get_script().new(window,check)
+	var seed_input: LineEdit = arena.seed_input
+	seed_input.grab_focus()
+	seed_input.clear()
 	var selected_id: int = hand.selected
 	var page: int = hand.page
 	var before := resources(arena)
 	for letter in "1234QE":
-		key(OS.find_keycode_from_string(letter), false, letter.unicode_at(0))
-	check.call(arena.seed_input.text == "1234QE", "seed input receives numeric and paging keys as text")
+		modal.key(OS.find_keycode_from_string(letter), false, letter.unicode_at(0))
+	check.call(seed_input.text == "1234QE", "seed input receives numeric and paging keys as text")
 	check.call(hand.selected == selected_id and hand.page == page and resources(arena) == before,
 		"typing in seed input does not select, page, or cast")
-	arena.seed_input.text = original_text
-	arena.seed_input.release_focus()
+	modal.key(KEY_ESCAPE)
+	check.call(not window.visible,"Escape closes the seed draft")
 	arena.state.hand = initial
 	hand.refresh(true)
 	arena.refresh()

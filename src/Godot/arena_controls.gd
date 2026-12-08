@@ -38,13 +38,15 @@ func release() -> void:
 	view = null
 
 func blocked() -> bool:
-	return settings.visible or (view.layout_host != null and view.layout_host.is_editing())
+	return view.pregame_open() or settings.visible or (view.layout_host != null and view.layout_host.is_editing())
 
 func _text_focused() -> bool:
 	var focus = view.get_viewport().gui_get_focus_owner()
 	return focus is LineEdit or focus is TextEdit or focus is SpinBox
 
 func open_settings() -> void:
+	if view.pregame_open():
+		return
 	view.field.clear_interaction()
 	settings.show_settings()
 	view.refresh()
@@ -69,7 +71,7 @@ func on_layout_editing(enabled: bool) -> void:
 	view.refresh()
 
 func capture(event: InputEvent) -> void:
-	if settings.visible or _text_focused():
+	if view.pregame_open() or settings.visible or _text_focused():
 		return
 	if config.matches("cancel",event) and view.get_viewport().gui_is_dragging():
 		view.get_viewport().gui_cancel_drag()
@@ -82,7 +84,7 @@ func capture(event: InputEvent) -> void:
 		handle(event)
 
 func handle(event: InputEvent) -> void:
-	if settings.visible or _text_focused():
+	if view.pregame_open() or settings.visible or _text_focused():
 		return
 	var handled = true
 	if config.matches("layout_edit",event):

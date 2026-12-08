@@ -144,6 +144,15 @@ func apply_health_damage(state: Dictionary, target: Dictionary, damage: float, s
 		draw_stones(state, stones)
 		state.supportKillRewardStones += stones
 		arena_log(state, "支持的鬥士%s擊殺，獲得 %d 顆魔法石" % [killer.name if killer != null else source_fighter_id, stones])
+	elif killer != null:
+		for actor in state.get("opponents", []):
+			if actor.supportedId == killer.id:
+				actor.nextId = state.nextId
+				draw_stones(actor, balance.killReward)
+				state.nextId = actor.nextId
+				actor.supportKillRewardStones += int(balance.killReward)
+				arena_log(state, "%s支持的%s擊殺，獲得 %d 顆魔法石" % [actor.name, killer.name, int(balance.killReward)])
+				break
 
 func advance_control(state: Dictionary, fighter: Dictionary) -> bool:
 	if fighter.hp <= 0:

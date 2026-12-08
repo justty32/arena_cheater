@@ -35,7 +35,6 @@ func show_mode(next: String) -> void:
 		view.name = "Arena"
 		content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		body.add_child(content)
-		view.toggle.grab_focus()
 	switch_button.text = "返回八門鬥場" if mode == "classic" else "經典棋盤"
 
 func _remove_content() -> void:
