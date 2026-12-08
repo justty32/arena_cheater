@@ -17,13 +17,13 @@ Invoke-GodotHeadless -GodotArguments @('--script', 'res://tests/GodotCore/run.gd
 Invoke-GodotHeadless -GodotArguments @('--script', 'res://tests/GodotUI/run.gd')
 ```
 
-helper 使用 repo 內的快取、日誌與單一工作鎖。主線已通過核心 103 案、UI 121 項與隔離 PCK 的兩種模式流程及預設入口 smoke。圖形畫面仍待驗證，詳見 [testing](testing.md)。舊 TypeScript／Vite 與 npm 設定保留作為行為對照，既有 oracle fixtures 可由 Godot 測試讀取。
+helper 使用 repo 內的快取、日誌與單一工作鎖。驗收範圍與實跑結果見 [testing](testing.md)。舊 TypeScript／Vite 與 npm 設定保留供行為對照，既有 oracle fixtures 可由 Godot 測試讀取。
 
 ## GitHub Pages
 
 現有 [Pages 工作流](../../.github/workflows/pages.yml) 會在 CI 安裝標準版 Godot 4.7.2 與對應 templates，依序執行 headless 匯入、核心／parity 與場景測試。通過後匯出 Web 至 runner 暫存目錄，確認必要產物齊全才交給 Pages。沿用 `main` 推送與手動觸發、部署條件、權限和環境規則。
 
-[export_presets.cfg](../../export_presets.cfg) 包含 Windows Desktop 與 Web。Web 預設停用執行緒，避免依賴跨來源隔離標頭。本機未安裝 Web templates，CI 已用對應模板匯出並部署字型修正版 `bc4e980`。Windows 原生 Chrome headless 載入與啟動通過，主線從主遊戲截圖確認中文可讀。 [部署與驗證紀錄](testing.md#判定與狀態)
+[export_presets.cfg](../../export_presets.cfg) 包含 Windows Desktop 與 Web。Web 預設停用執行緒，避免依賴跨來源隔離標頭。本機未安裝 Web templates，Web 匯出使用 CI 安裝的版本相符模板。 [部署與驗證紀錄](testing.md#判定與狀態)
 
 ## Done when
 

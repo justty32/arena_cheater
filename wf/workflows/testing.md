@@ -41,4 +41,4 @@ runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 
 
 Linux CI 的核心 103 案、UI 121 項和 461 個中文字檢查均為 0 失敗，Web 匯出成功並部署字型修正版 `bc4e980`。 [Actions run 47963012654](https://github.com/justty32/arena_cheater/actions/runs/47963012654)
 
-WSL Chromium headless 線上 smoke 重試仍出現 `ERR_NETWORK_CHANGED`，紀錄在 `.tools/pages-smoke-wsl-retry.json`。Windows 原生 Chrome 首輪只憑狀態遮罩消失判定，截圖仍停在 splash。修正後允許狀態元素移除，且收到 Godot Engine console 啟動訊息才截圖。最終執行退出碼為 0，canvas 已啟動，JS、WASM、PCK 皆為 HTTP 200，失敗清單為空，主線確認截圖為主遊戲畫面且中文可讀。結果在 `.tools/pages-cdp/result.json`，截圖在 `.tools/pages-cdp/live.png`。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。
+Pages 載入驗證使用 Windows 原生 Chrome headless。收到 Godot Engine 啟動訊息、canvas 可見且狀態遮罩隱藏或移除後，再截圖核對主遊戲及中文。最終退出碼為 0，JS、WASM、PCK 皆為 HTTP 200，失敗清單為空，主線確認中文可讀。結果在 `.tools/pages-cdp/result.json`，截圖在 `.tools/pages-cdp/live.png`。WSL 網路錯誤原始紀錄保留於 `.tools/pages-smoke-wsl-retry.json`。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。

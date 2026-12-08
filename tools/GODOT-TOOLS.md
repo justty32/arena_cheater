@@ -28,6 +28,4 @@ pwsh -NoProfile -File tools/godot-mcp.ps1 stop
 
 正式專案完成 initialize、get_project_info（名稱「詐賭競技場」）、loopback listener、重複 start 與 stop 驗證。測試時約 753 MiB working set；驗證完已停止服務。原始日誌留 `.tools/mcp/` 與 `.tools/mcp-smoke/`。
 
-主線已在乾淨無 Node 副本通過 headless 匯入與當時的 UI 117 項檢查。根工作樹通過核心 103 案與 UI 121 項，後者包含之後加上的 4 項偏好檢查。日誌 ID 見 [驗證紀錄](../wf/workflows/testing.md#主線已完成的-headless-驗證)。
-
-最新 Windows PCK 在無原始碼目錄使用 `-ProjectPath`、`--main-pack` 與 [外部驗證 runner](../tests/GodotUI/packed.gd)，圓場與經典模式皆通過從按下開始到結算的 headless 驗證。CI 已部署 Web 字型修正版 `bc4e980`，Windows 原生 Chrome headless 載入與啟動通過，主線從主遊戲截圖確認中文可讀。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。 [部署與驗證紀錄](../wf/workflows/testing.md#判定與狀態)
+Godot headless 測試、隔離 PCK 與 Pages 線上載入的結果及證據見 [驗證紀錄](../wf/workflows/testing.md#判定與狀態)。
