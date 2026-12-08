@@ -25,7 +25,7 @@
 | [演出規格](specs/visuals.md) | 2D 45° 俯視、Canvas 素材、骨架與紙娃娃 |
 | [分期開發計畫](plans/cheating-arena.md) | 已落地切片、目前階段、剩餘範圍與驗收 |
 | [捕獸夾規格](specs/bear-trap.md) | T01 原文、已同意的可調預設與定身驗收 |
-| [V3 第一切片規格](specs/v3-first-slice.md) | 已實作的戰鬥尺度、加值公式與裁決規則；[已封存計畫](../../../archive/v3-first-slice-plan-2026-11-25.md)；[候選差異](data/v3-first-slice-proposal.json)，非 runtime |
+| [V3 第一切片規格](specs/v3-first-slice.md) | 已實作的戰鬥尺度、加值公式與裁決規則；[封存索引](../../../archive/README.md)；[候選差異](data/v3-first-slice-proposal.json)，非 runtime |
 | [後續候選](follow-ups.md) | 捕獸夾地面辨識改善與人工試玩邊界，非已排程切片 |
 | [數值盤點（2026-11-24）](audits/numbers-2026-11-24/README.md) | 現值位置、V3 差異、單一來源提案及需裁示事項；只讀快照 |
 | [現值表逐列核對（第 5 步）](audits/balance-step5-2026-11-24/README.md) | 198 列值與來源通過；F01–F03 文案測試及距離 metadata 修正複核通過 |

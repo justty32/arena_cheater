@@ -1,6 +1,6 @@
 # V3 第一切片：戰鬥數值尺度
 
-[資產庫](../README.md)｜[執行計畫](../plans/v3-first-slice.md)｜[候選差異表](../data/v3-first-slice-proposal.json)
+[資產庫](../../../design/assets/README.md)｜[執行計畫（已封存，見索引）](../../../../archive/README.md)｜[候選差異表](../../../design/assets/data/v3-first-slice-proposal.json)
 
 ## 授權與範圍
 

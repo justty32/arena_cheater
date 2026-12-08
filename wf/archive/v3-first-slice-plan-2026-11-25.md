@@ -1,3 +1,5 @@
+> 封存 2026-11-25，計畫已實作完成（規格見 ../org/design/assets/specs/v3-first-slice.md）
+
 # V3 第一切片執行計畫
 
 [規格](../org/design/assets/specs/v3-first-slice.md)｜[候選差異表](../org/design/assets/data/v3-first-slice-proposal.json)｜[資產庫](../org/design/assets/README.md)

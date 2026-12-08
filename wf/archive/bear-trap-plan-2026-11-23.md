@@ -1,3 +1,5 @@
+> 封存 2026-11-23，計畫已實作完成（規格見 ../org/design/assets/specs/bear-trap.md）
+
 # 捕獸夾實作計畫
 
 [規格](../org/design/assets/specs/bear-trap.md)｜[資產庫與 roadmap](../org/design/assets/README.md)

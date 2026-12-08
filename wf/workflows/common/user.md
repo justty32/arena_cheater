@@ -29,21 +29,37 @@ agent 不用重猜的事。always-on 鐵律在 AGENTS.md，這裡是**這位使�
 
 ## 2026-12-08 本輪最新要求（現行長期偏好，優先適用）
 
-本節是本輪確認的長期偏好。與下方歷史輪次的模型分派、閱讀豁免或授權記錄有歧義時，以本節及使用者當下的明確指示為準。
+本節是本輪確認的長期偏好。與[歷史輪次](user-history.md)的模型分派、閱讀豁免或授權記錄有歧義時，以本節及使用者當下的明確指示為準。
 
-工作盡量委派，由主 agent 與使用者交流並整合成果。各 agent 可以再開子 agent，模型可依任務自由選擇，簡單工作與雜活建議用 Sol。所有 agent（含主 agent 與各層子 agent）都須在動手前通讀專案規矩，簡單工作與雜活也一律適用。與使用者一律使用繁體中文。
+本輪主控是 Claude Code。主 agent 只負責與使用者交流與整合，事情盡量交給 agent。普通工作交給 opus，簡單工作與雜活交給 sonnet。agent 可以再開子 agent。所有 agent（含主 agent 與各層子 agent）都須在動手前通讀 `wf/` 規矩，簡單工作與雜活也一律適用。與使用者一律使用繁體中文。
 
-本專案所有 commit 都必須使用 `justty32` 的 Git 身分。提交前核對 `user.name`、`user.email` 及實際生效的 author 和 committer。當前環境找不到 `justty32` 身分時，唯讀查 WSL 的 Git 設定與有效身分。確認兩種身分都符合後才可提交。下方歷史輪次的 pull、push 授權僅適用於原輪次。
+正規派線流程：一個 opus 帶隊指揮 sonnet 蒐集資料，另一個 opus 彙總並交給 fable，fable 設計規劃與架構，另一個 opus 細化（可多個），再由 opus 帶隊指揮 sonnet 實作。適用大部分任務。低難度任務簡化成 opus 帶隊指揮 sonnet。
 
-## 對手巫師 AI 完善（2026-12-08 當輪）
+本專案所有 commit 都必須使用 `justty32` 的 Git 身分。當前環境找不到時，用 WSL 的 Git 設定。2026-12-08 查到 WSL global 為 `justty32 <justty32@gmail.com>`，Windows global 是別的身分。提交時逐次覆寫 author 與 committer，提交後核對實際生效的值。[歷史輪次](user-history.md)的 pull、push 授權僅適用於原輪次。
 
-當輪目標為「完善對手巫師AI，完成實作測試並部署」。本輪只完善既有 NPC 戰術，沿用戰鬥規則與玩家、NPC 共用的資源規則。主控負責實測與整合，發布沿既有工作流。設計分工僅能在 repo 內更新本輪規格、計畫、資產入口、使用者原文及本節；不得修改程式、啟動引擎、連網或提交。 [使用者原文](../../../docs/design-sources/rival-wizard-ai-2026-12-08.txt)
+commit 前確認 git 追蹤檔沒有超過 1 MB 的大檔，有就拆分。注意 CPU 與記憶體用量，不動本 repo 以外的東西。測試只能 headless。盡量不用網路。
+
+本輪任務：由 Claude 做 tidy 並重新設計架構。順序是先定新架構，再依新架構定拆檔方式，程式拆檔交 codex。本輪沒有新增 push 授權。
+
+codex 由主控（Claude）用 PowerShell 呼叫 codex CLI 開啟。本機為 codex-cli 0.174.0，`goals` 功能為 stable、已啟用。能力對應：astra 約等同 opus，sol 約等同 sonnet。正規派線流程照此嫁接到 codex：astra 帶隊，sol 做簡單工作與雜活。派 codex 時一定要設置 goal，因為 astra 與 sol 容易做到一半就停下來。派 codex（GPT 系模型）時，任務書要明寫盡量少寫測試、少跑測試，只做必要的；GPT 系模型容易把大部分時間花在寫測試與跑測試上。
+
+2026-12-08 使用者原文：
+
+> 確保你已經通讀過wf/規矩，如果還沒那就去讀。事情盡量交給agent做，你就負責跟我交流。普通工作交給opus，簡單工作與雜活交給sonnet。agent可以開子agent。所有agent做事前也都要通讀過wf/規矩。所有git commit都必須使用justty32這個帳號，找不到的話就去使用wsl的git設定。commit前要注意git tracked中沒有超過1MB的大檔案，有的話就拆分。請用繁體中文跟我對話。要注意cpu/mem的使用，並且要小心不要動到這個repo以外的東西。可以測試，但必須使用headless方式。盡量不要使用網路。一條正規的任務派線流程是讓一個opus帶隊、指揮sonnet蒐集資料、另一個opus彙總並交給fable、fable設計規劃與架構、另一個opus細化(可以多個)、opus帶隊指揮sonnet實作。此流程可適用於大部分任務，低難度任務可以簡單讓opus帶隊指揮sonnet即可。
+
+2026-12-08 使用者原文（本輪任務）：
+
+> 好，先前這個repo是用codex gpt做的。這次讓你來，是想要請你做重構拆檔+tidy，另一方面也是想請你重新設計架構。之後我再讓codex實作
+
+2026-12-08 使用者原文（codex 相關，三段）：
+
+> 那不如先定新架構好了，然後再來定拆檔方式。我之後再讓codex去拆。或是你可以直接用powershell呼叫codex cli讓他去用
+
+> 好，那就你開。codex這塊，其模型的能力評級大約是：astra等同opus，sol等同sonnet，派線方式可以嫁接入我們先前提到的那個。然後請一定要設置goal，因為astra/sol都很容易做到一半就停下來。
+
+> 還有，gpt系模型很喜歡寫測試和做測試，搞到有八成的時間都浪費在測試上，請讓他盡量少寫測試、做測試，只做必要的就好。
 
 ## Godot GDScript 遷移
-
-2026-12-08 新目標為「添加對手巫師，以及添加戰前介面，完成實作與測試並佈署」。授權同範圍的提交、推送與既有 GitHub Pages 部署；預設三名對手，可調零至六名。仍限制 repo 內寫入、headless 串行驗證、justty32 提交與 1,000,000 bytes 大小檢查，僅發布及驗證使用必要網路。
-
-2026-12-08 後續介面改版目標已擴為「修改介面規格，完成實作與測試並佈署」。本輪可提交、推送並部署此介面改版至既有 GitHub Pages；仍以 `justty32` 身分、提交前追蹤檔與 index blob 不超過 1,000,000 bytes 為前提。盡量不用網路，必要的發布與驗證可使用；所有測試維持 headless，並由 main 串行排程。這是後續目標的授權，不將前次純規劃誤記為已實作。
 
 整個專案移植至純 Godot GDScript，完整保留原有玩法與功能。使用 repo 根目錄所提供的 Godot 4.7.2 Windows x64 執行檔。全程離線，不下載工具，不採用 Mono、.NET 或 C#，所有寫入限於 repo。
 
@@ -51,28 +67,6 @@ agent 不用重猜的事。always-on 鐵律在 AGENTS.md，這裡是**這位使�
 
 移植時建議保留 TypeScript 狀態 Dictionary 的 camelCase 鍵與字串 ID，GDScript 函式用 snake_case，double 對應 float，LCG 用 `& 0xffffffff` 維持 32 位元行為。對 Variant 來源使用明確型別或 `var x = …`，避免用 `:=` 推斷，也避免循環 preload。
 
-版控追蹤檔不得超過 1,000,000 bytes，發現現有超標檔時只回報。不得刪除其他人的檔案。2026-12-08 使用者追加授權「可以部屬到github pages，去吧」，本輪可提交並推送 Godot 遷移以完成 Pages 部署；commit 仍須以 `justty32` 為 author 與 committer。
+版控追蹤檔不得超過 1,000,000 bytes，發現現有超標檔時只回報。不得刪除其他人的檔案。
 
-## 委派與試玩
-
-2026-11-18 使用者允許並行開多個 agent，但同一時間只能有一個 agent 試玩，以免太多 Node.js 程序同時執行。當輪普通工作交給 Sol，試玩交給 Astra。所有 agent 動手前都要先讀 `wf/` 規矩。
-
-## 2026-11-17 委派與語言
-
-2026-11-17 使用者原文：
-
-> 早上好，先通讀wf/規矩。事情盡量交給agent做，普通工作交給sol，簡單工作與雜活交給terra。agent做事前也要讀過wf/規矩，簡單工作與雜活除外。先git pull。都用繁體中文跟我對話。
-
-本輪盡量委派 agents，普通工作使用 `gpt-6.1-sol`，簡單工作與雜活使用 `gpt-6.1-terra`。一般 agent 動手前須讀過 `wf/` 規矩，簡單工作與雜活除外；以繁體中文與使用者對話。本輪明確授權 pull，沒有新增 push 授權。
-
-## 歷史輪次委派與 push 授權
-
-2026-11-11 使用者原文：
-
-> 先通讀wf/規矩。事情盡量交給agent做，你就負責跟我交流。可以隨意push。
-
-當輪先通讀 `wf/` 規矩，任務盡量由 agents 執行，主 agent 負責與使用者交流及整合成果。當輪 push 已授權，不需重問；不推定未來 session 永久授權，也不擴及其他對外或不可逆操作。下方舊輪的模型選擇與子 agent 授權不當作當輪新指示。
-
-2026-10-29 使用者原文（授權僅適用當輪）：
-
-> 先通讀wf/規矩，然後看看狀況。事情都交給agent做，模型隨你選。agent可以派子agent，agent工作前都要讀過wf/規矩，除了簡單工作與雜活。可以隨意push。
+歷史輪次的目標與當輪授權（僅適用原輪次，不是現行授權）見 [user-history.md](user-history.md)。

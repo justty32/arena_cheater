@@ -15,6 +15,8 @@
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與鎖屬舊環境，適用性待確認，入口見 [AOS](aos/README.md)。
 
+- [refactor] 2026-12-08 架構 v2：規格與 S2／S3 細化計畫已出，headless 基準已記錄，程式未動 → 使用者定案後派 codex 依 S1–S4 實作，每期由主控驗證並提交。[規格](org/design/assets/specs/godot-architecture-v2.md)｜[計畫](org/design/assets/plans/godot-architecture-v2/README.md)
+- [tidy] 2026-12-08 文件 tidy 第一批（不需裁示的六項）已完成 → 其餘病灶等架構定案與封存裁示，清單見 [彙總](notes/investigations/arch-refactor-2026-12-08/summary/docs-tidy.md)。
 - [game] 碰撞直徑 1 m 為候選 → 排入前由 art／dev 核對畫面與碰撞。[V3 第一切片結論](workflows/decisions.md)
 - [design] PD10 固定換石政策待策劃／真人回看，確認方向。[PD10 分析結論](org/design/assets/audits/pd10-2026-11-25/conclusions.md)
 - [game] V3 機制／數值標「暫定」待策劃確認；捕獸夾與 PD08～PD10 見 [WAIT_USER](WAIT_USER.md)。種子、惠惠、未實作武器／法術仍未排程。

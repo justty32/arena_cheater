@@ -11,3 +11,4 @@
 | [rival-wizards-prebattle.md](rival-wizards-prebattle/plans/rival-wizards-prebattle.md) | 對手巫師與戰前介面實作計畫，含場邊巫師正式站驗證。 | 2026-12-08 | `wf/org/design/assets/plans/rival-wizards-prebattle.md` |
 | [rival-wizard-ai.md](rival-wizard-ai/specs/rival-wizard-ai.md) | 對手巫師 AI 戰術完善規格，本機與正式站驗證完成。 | 2026-12-08 | `wf/org/design/assets/specs/rival-wizard-ai.md` |
 | [rival-wizard-ai.md](rival-wizard-ai/plans/rival-wizard-ai.md) | 對手巫師 AI 實作與部署計畫，收錄正式站退出、結算及重試驗證。 | 2026-12-08 | `wf/org/design/assets/plans/rival-wizard-ai.md` |
+| [v3-first-slice-plan-2026-11-25.md](v3-first-slice-plan-2026-11-25.md) | V3 第一切片執行計畫，實作、review 及 E2E 驗收完成。 | 2026-11-25 | `wf/org/design/assets/plans/v3-first-slice.md` |

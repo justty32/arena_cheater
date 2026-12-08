@@ -17,7 +17,9 @@ Invoke-GodotHeadless -GodotArguments @('--script', 'res://tests/GodotCore/run.gd
 Invoke-GodotHeadless -GodotArguments @('--script', 'res://tests/GodotUI/run.gd')
 ```
 
-helper 使用 repo 內的快取、日誌與單一工作鎖。驗收範圍與實跑結果見 [testing](testing.md)。舊 TypeScript／Vite 與 npm 設定保留供行為對照，既有 oracle fixtures 可由 Godot 測試讀取。
+上列只是最小子集，CI 完整清單以 [pages.yml](../../.github/workflows/pages.yml) 為準：一個匯入步驟（`--import`）加 10 支 runner。GodotCore：`run.gd`、`opponent_cases.gd`、`opponent_strategy_cases.gd`；GodotUI：`run.gd`、`pregame_cases.gd`、`input_config_cases.gd`、`field_controls_cases.gd`、`hand_pages_cases.gd`、`layout_cases.gd`、`font.gd`（皆在 `tests/` 下）。
+
+helper 使用 repo 內的快取、日誌與單一工作鎖。驗收範圍與實跑結果見 [testing](testing.md)。commit 前以 `pwsh ./tools/check-tracked-size.ps1` 確認 git 追蹤檔與 index blob 皆不超過 1,000,000 bytes，超標時列出路徑並以結束碼 1 失敗。舊 TypeScript／Vite 與 npm 設定保留供行為對照，既有 oracle fixtures 可由 Godot 測試讀取。
 
 ## GitHub Pages
 
