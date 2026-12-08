@@ -35,3 +35,7 @@ shell 是 Windows PowerShell 5.1，每條指令都加 `-NoProfile`。本機 PATH
 3. 正式判定以主控收件後用 Git Bash 複跑的結果為準。
 
 `git grep` 搜不到未追蹤的新檔，查新檔時要用 `git grep --untracked`。
+
+## 回報
+
+回報要逐檔列出實際讀過的規矩檔名（任務書「固定條款」列的那些）與讀到的最後一行行號；開了子 agent 的，子 agent 也要列。沒讀完就先讀完再動手，不以時限為由省略。主控收件時先核對這一段。
