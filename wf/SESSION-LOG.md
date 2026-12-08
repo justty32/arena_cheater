@@ -11,7 +11,6 @@
 
 ## 最新進度
 
-- [game] 對手巫師 AI 已實作並通過策略、回歸、介面、PCK 與新舊各 60 局 headless 對照；待提交、CI／Pages 及正式站驗證 → [計畫](org/design/assets/plans/rival-wizard-ai.md)。
 
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與鎖屬舊環境，適用性待確認，入口見 [AOS](aos/README.md)。

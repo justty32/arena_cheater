@@ -131,18 +131,44 @@
   {
    "id": "ci",
    "scope": "GitHub Actions 與 Pages 部署",
-   "status": "pending",
-   "result": "待本輪部署。",
-   "evidence": "",
+   "status": "passed",
+   "result": "本輪 GitHub Actions 通過，已部署至 Pages。",
+   "evidence": {
+    "revision": "1232fed557532757e802d1e5046580cd427aadf1",
+    "actionsRun": "47991570094"
+   },
    "runner_path": "",
    "details_path": ""
   },
   {
    "id": "live",
    "scope": "Pages 正式站",
-   "status": "pending",
-   "result": "待新版部署後補正式站證據。",
-   "evidence": "",
+   "status": "passed",
+   "result": "正式站 headless Chrome 執行成功，runtimeErrors 空。重開流程三局成功。主控核對 3 名 normal 場邊有玩家及三名對手，且有 NPC 擲石介入；6 名 hard 場邊有玩家及六名對手，戰報出現巫師6施放野性成長與 NPC 換石；選 0 名時只顯示玩家巫師。另一次正式站階段截圖顯示 seed 7、三名 normal、玩家支持熊。遊戲 02:03 存活 4／7，支持赤角的 NPC3 已灰化，其餘對手仍亮。戰報顯示 NPC2 神怒及 NPC1 閃電雨。03:08 結算時存活 1／7，熊勝，三名 NPC 皆灰化並標示退出介入。重試本場回到戰前頁，保留熊、seed 7 與三名 normal。再次開戰後於 00:07 存活 7／7，NPC 重新介入，熊為 145 HP。補驗結果 ok=true、runtimeErrors 空，主控確認本次 Chrome 已清理。",
+   "evidence": {
+    "revision": "1232fed557532757e802d1e5046580cd427aadf1",
+    "report": ".tools/pages-pregame-cdp/837ba8992bcc486d9414f83a0cbd70ee/result.json",
+    "screenshots": [
+     "three-normal-paused.png",
+     "six-hard-3x-paused.png",
+     "zero-opponents-started.png"
+    ],
+    "settlementAndRetry": {
+     "report": ".tools/pages-pregame-cdp/37d61ee6ff0f47f3b75811664e27673d/result.json",
+     "screenshots": [
+      "exit-checkpoint.png",
+      "settlement-check.png",
+      "retry-pregame.png",
+      "retry-running.png"
+     ],
+     "seed": 7,
+     "playerSupport": "熊",
+     "opponentCount": 3,
+     "difficulty": "normal",
+     "runtimeErrors": [],
+     "ownedChromeCleaned": "主控確認"
+    }
+   },
    "runner_path": "",
    "details_path": ""
   }

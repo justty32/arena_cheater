@@ -12,9 +12,7 @@
 
 ## 開發與發布狀態
 
-對手巫師 AI 戰術改良已實作，待最終驗收部署。新版會依公開戰況與自身資源選擇保命、收尾、出牌落點和保色付款；短期等待與換牌也會依局勢決定。 [新版對手策略](docs/combat-prototype.md#對手巫師策略)
-
-戰前介面、AI 對手與場邊巫師視覺已隨 `aae6902` 部署並通過正式站驗證。玩家與 NPC 巫師站在場邊，顯示支持對象並在出手時亮起。 [正式站](https://justty32.github.io/arena_cheater/)｜[驗證與部署紀錄](wf/workflows/testing.md)｜[開發環境](wf/workflows/dev-env.md)
+新版對手巫師 AI 已隨 `1232fed` 部署。正式站已核對 3 名普通、6 名困難及 0 名對手的開局、場邊巫師與支持標籤，以及這三局的重開。正式站補驗也確認 NPC 退出、結算及同 seed 重試後重新介入。 [正式站](https://justty32.github.io/arena_cheater/)｜[新版對手策略](docs/combat-prototype.md#對手巫師策略)｜[部署紀錄](https://github.com/justty32/arena_cheater/actions/runs/47991570094)｜[開發環境](wf/workflows/dev-env.md)
 
 ## 專案文件
 

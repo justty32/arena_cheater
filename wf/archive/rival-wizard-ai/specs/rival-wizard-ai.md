@@ -1,8 +1,10 @@
+> 封存 2026-12-08，對手巫師 AI 戰術完善已交付，本機與正式網站驗證通過。
+
 # 對手巫師 AI 戰術完善規格
 
-[需求原文](../../../../../docs/design-sources/rival-wizard-ai-2026-12-08.txt)｜[實作計畫](../plans/rival-wizard-ai.md)｜[上一輪封存索引](../../../../archive/README.md)
+[需求原文](../../../../docs/design-sources/rival-wizard-ai-2026-12-08.txt)｜[實作計畫](../plans/rival-wizard-ai.md)｜[上一輪封存索引](../../README.md)
 
-本輪採用範圍已定，作為實作、測試與部署依據。方案整合主控方向、Epicurus 初審及 Hubble 的核心入口契約。評分權重與有界候選上限可調，下列驗收行為及資源邊界固定。
+本輪策略已隨 `1232fed` 部署並通過本機及正式網站驗證。方案整合主控方向、Epicurus 初審及 Hubble 的核心入口契約。評分權重與有界候選上限可調，下列驗收行為及資源邊界固定。
 
 ## 已確認的玩法與資源約束
 

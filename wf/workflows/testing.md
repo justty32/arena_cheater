@@ -25,7 +25,9 @@ runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 
 
 ### 對手巫師 AI 改進
 
-[本輪驗證紀錄](testing-rival-wizard-ai.json) 共 14 列，11 項通過、1 項負向自測按預期退出 1、2 項待驗證。候選 60 局與 Windows PCK 圓場、經典流程均通過，待部署與正式站結果。[QA 對局評估](../org/qa/assets/opponent-evaluation.md) 保存矩陣對照與到期 tick 尾部的待查項目。
+[本輪驗證紀錄](testing-rival-wizard-ai.json) 共 14 列，13 項通過、1 項負向自測按預期退出 1。候選 60 局與 Windows PCK 圓場、經典流程均通過。[QA 對局評估](../org/qa/assets/opponent-evaluation.md) 保存矩陣對照與到期 tick 尾部追蹤。
+
+`1232fed` 已部署至 Pages。正式站確認 0／3／6 名對手配置、NPC 擲石、野性成長、換石及三局重開。補驗確認對手退出灰化、熊勝結算，以及重試保留原配置並重新開戰。 [Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47991570094)
 
 ### 對手巫師與戰前介面
 
