@@ -56,15 +56,15 @@
 "class": "執行期",
 "phase": "S2/S3",
 "risk": "font.gd 掃描 res://src 全部 .gd 的中文字；新增中文註解會出現子集外的字而失敗。metadata.gd 也禁止 src 內出現 arena-balance-meta、source_locator、source_revision、rationale。",
-"where": "tests/GodotUI/font.gd:17；tests/GodotCore/metadata.gd:12,40-43",
+"where": "tests/GodotUI/font.gd:17；tests/GodotCore/metadata.gd:12,41-44",
 "fix": "新檔只搬既有字串，註解用英文且不用上述四個字"
 },
 {
 "id": "K07",
 "class": "執行期",
 "phase": "S2",
-"risk": "metadata.gd:37 用字串檢查 `res://src/Core/arena_shared.gd` 在掃描結果內，搬檔後只在執行期失敗。",
-"where": "tests/GodotCore/metadata.gd:37",
+"risk": "metadata.gd:38 用字串檢查 `res://src/Core/arena_shared.gd` 在掃描結果內，搬檔後只在執行期失敗。",
+"where": "tests/GodotCore/metadata.gd:38",
 "fix": "改成 `res://src/sim/arena/config.gd`"
 },
 {

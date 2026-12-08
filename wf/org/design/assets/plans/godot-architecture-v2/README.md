@@ -2,7 +2,7 @@
 
 [資產庫](../../README.md)｜規格 [godot-architecture-v2](../../specs/godot-architecture-v2.md)、[佈局與分期](../../specs/godot-architecture-v2-layout.md)
 
-**狀態：架構 v2 已於 2026-12-08 定案；S2、S3 細化完成並寫回規格，S4 細化完成，見 [s4-notes](s4-notes.md)。** 2026-12-08 由細化線產出。以下結論與對帳只談 S2（圓場核心）與 S3（經典）；S1 由另一條細化線負責。全部依 HEAD `3b5aac8` 的原始碼推導，未執行 Godot。規格若改動，或 S1 動到 `src/Core`，要先重跑 `scripts/`，再交給 codex。
+**狀態：架構 v2 已於 2026-12-08 定案；S2、S3 細化完成並寫回規格，S4 細化完成，見 [s4-notes](s4-notes.md)。** 2026-12-08 由細化線產出。以下結論與對帳只談 S2（圓場核心）與 S3（經典）；S1 由另一條細化線負責。全部依 HEAD `3b5aac8` 的原始碼推導，未執行 Godot；S1 提交後已在 HEAD `1c27484` 重跑腳本並校正行號（交接第 2 步已完成）。規格若改動，或 S1 動到 `src/Core`，要先重跑 `scripts/`，再交給 codex。
 
 ## 結論
 
@@ -74,6 +74,6 @@ classic-functions.json 的欄位相同，另以 `static` 欄標出是否改成 s
 ## 交接
 
 1. [spec-changes.json](spec-changes.json) 的 11 條已全數採納，2026-12-08 寫回兩份規格。
-2. S1 提交後重跑 `scripts/gen.py`、`gen2.py`、`gen3.py`、`gen4.py`，確認列數與「無環」結論不變，並依 S1 的實際變動校正 edits.json 的行號。
+2. S1 提交後重跑 `scripts/gen.py`、`gen2.py`、`gen3.py`、`gen4.py`，確認列數與「無環」結論不變，並依 S1 的實際變動校正 edits.json 的行號。2026-12-08 已在 `1c27484` 完成：列數與無環不變，只有 S2-09 由 metadata.gd:37 改為 :38。
 3. 再派 [task-s2](task-s2.md)。S2 驗證、提交後，派 [task-s3](task-s3.md)。
 4. S3 提交後重跑 `scripts/gen_s4.py`，校正 s4-edits.json 的行號，再執行 [task-s4a](task-s4a.md)；S4a 提交後派 [task-s4b](task-s4b.md)。

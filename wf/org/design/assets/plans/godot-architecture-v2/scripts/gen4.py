@@ -57,7 +57,7 @@ E = [
  ("S2", "tests/GodotUI/field_controls_cases.gd", "3", ARENA),
  ("S2", "tests/GodotUI/hand_pages_cases.gd", "4", ARENA),
  ("S2", "tests/GodotCore/metadata.gd", "3", "Catalog 的 preload 改成 res://src/sim/arena/catalog.gd"),
- ("S2", "tests/GodotCore/metadata.gd", "37", "字串 res://src/Core/arena_shared.gd 改成 res://src/sim/arena/config.gd"),
+ ("S2", "tests/GodotCore/metadata.gd", "38", "字串 res://src/Core/arena_shared.gd 改成 res://src/sim/arena/config.gd"),
  ("S2", "tests/GodotCore/opponent_cases.gd", "261", POL),
  ("S2", "tests/GodotCore/opponent_cases.gd", "264", POL),
  ("S2", "tests/GodotCore/opponent_strategy_replay.gd", "45", POL),
@@ -72,7 +72,7 @@ E = [
  ("S3", "export_presets.cfg", "8", EXP3),
  ("S3", "export_presets.cfg", "23", EXP3),
  ("S3", "tools/subset-ui-font.py", "18", "資料夾清單刪去 \"src/Classic\"（S2 已有 \"src/sim\"）"),
- ("S3", "src/Classic/README.md", "全檔", "改寫後放到 src/sim/classic/README.md：preload 範例改新路徑；TypeScript 對照段的連結改指 S1 之後舊版 TS 的實際位置（ls legacy/web 確認），並註明各函式現在所在的檔"),
+ ("S3", "src/Classic/README.md", "全檔", "改寫後放到 src/sim/classic/README.md：preload 範例改新路徑；TypeScript 對照段與 :23 的連結（S1 後已指 ../../legacy/web/src/game/*.ts）因多一層目錄改成 ../../../legacy/web/src/game/*.ts，並註明各函式現在所在的檔"),
 ]
 dump("edits.json", "task-s2.md", ["id", "phase", "file", "line", "change"],
      [{"id": "%s-%02d" % (p, sum(1 for x in E[:i + 1] if x[0] == p)), "phase": p, "file": f, "line": l, "change": c}

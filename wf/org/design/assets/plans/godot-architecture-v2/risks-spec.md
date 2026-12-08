@@ -44,4 +44,4 @@ risks.json 的欄位：`class`（執行期、解析、匯出、行為、工具�
 ## 這份細化沒有驗證到的
 
 - **語言行為沒有實測。** `const X = Other.X` 轉發常數，以及用 `Config.DEFAULT_PATH` 當預設引數，在 Godot 4.7.2 是否都能過解析，我沒有執行 Godot 確認。兩者都寫了退路：改寫字面值。
-- **掃描以 HEAD 為準。** 呼叫邊是腳本用文字比對抽的，以 HEAD `3b5aac8` 為準。S1 若改了 `src/Core` 的內容，S2 動工前要重跑 `scripts/gen.py`。腳本讀的是 HEAD，所以要等 S1 提交後再跑。
+- **掃描以 HEAD 為準。** 呼叫邊是腳本用文字比對抽的，以 HEAD `3b5aac8` 為準。S1 提交後已在 HEAD `1c27484` 重跑 `scripts/gen.py` 至 `gen4.py`，函式表、依賴、門面與 AI 改寫表逐位元不變。

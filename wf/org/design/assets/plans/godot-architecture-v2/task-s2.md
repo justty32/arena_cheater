@@ -76,7 +76,7 @@
 - 字型工具 1 行。
 - README 搬移 1 件。
 
-行號以 HEAD 為準；S1 若已移動行號，用 grep 找。CI 的 `.github/workflows/pages.yml` 只引用 tests 路徑，不必改。
+行號已依 S1 提交後的 HEAD `1c27484` 校正；若再有位移，用 grep 找。CI 的 `.github/workflows/pages.yml` 只引用 tests 路徑，不必改。
 
 **6. sol 刪舊。** 確認第 2–5 步做完後，用 `apply_patch` 刪除整個 `src/Core`，包括 12 個 `.gd`、12 個 `.gd.uid` 與 README。
 

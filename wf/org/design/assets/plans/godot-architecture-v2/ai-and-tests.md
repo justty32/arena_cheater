@@ -34,7 +34,7 @@ turn 是唯一會提交動作的檔：它呼叫 `play_card`、`redraw_stones`、
 
 ## 測試的改動（S2）
 
-只改因搬檔而斷的地方，不新增測試。以下行號以 HEAD `3b5aac8` 為準；S1 若動到同一檔，以 grep 結果為準。
+只改因搬檔而斷的地方，不新增測試。以下行號已依 S1 提交後的 HEAD `1c27484` 校正。
 
 **preload 路徑改成 `res://src/sim/arena/engine.gd`，共 6 處：**
 
@@ -48,7 +48,7 @@ turn 是唯一會提交動作的檔：它呼叫 `play_card`、`redraw_stones`、
 **metadata 兩處：**
 
 - `tests/GodotCore/metadata.gd:3` 的 Catalog preload 改成 `res://src/sim/arena/catalog.gd`。
-- `tests/GodotCore/metadata.gd:37` 的字串 `res://src/Core/arena_shared.gd` 改成 `res://src/sim/arena/config.gd`。
+- `tests/GodotCore/metadata.gd:38` 的字串 `res://src/Core/arena_shared.gd` 改成 `res://src/sim/arena/config.gd`。
 
 **`engine.Policy` 共 3 處：** `opponent_cases.gd:261`、`opponent_cases.gd:264`、`opponent_strategy_replay.gd:45`。把第一個引數 `engine` 改成 `engine.ctx`，其餘不動。原因是新 policy 的首參型別是 Config，傳 engine 會在執行期出錯。`engine.Policy` 本身由 engine 的同名 preload 常數保留。
 

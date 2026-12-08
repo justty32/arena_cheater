@@ -70,7 +70,7 @@
 "id": "S2-09",
 "phase": "S2",
 "file": "tests/GodotCore/metadata.gd",
-"line": "37",
+"line": "38",
 "change": "字串 res://src/Core/arena_shared.gd 改成 res://src/sim/arena/config.gd"
 },
 {
@@ -176,7 +176,7 @@
 "phase": "S3",
 "file": "src/Classic/README.md",
 "line": "全檔",
-"change": "改寫後放到 src/sim/classic/README.md：preload 範例改新路徑；TypeScript 對照段的連結改指 S1 之後舊版 TS 的實際位置（ls legacy/web 確認），並註明各函式現在所在的檔"
+"change": "改寫後放到 src/sim/classic/README.md：preload 範例改新路徑；TypeScript 對照段與 :23 的連結（S1 後已指 ../../legacy/web/src/game/*.ts）因多一層目錄改成 ../../../legacy/web/src/game/*.ts，並註明各函式現在所在的檔"
 }
 ]
 }
