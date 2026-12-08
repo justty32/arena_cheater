@@ -2,7 +2,7 @@ extends Control
 
 signal unit_selected(id: String)
 
-const Rules = preload("res://src/Classic/battle_engine.gd")
+const Rules = preload("res://src/sim/classic/engine.gd")
 const Display = preload("classic_display.gd")
 const Effects = preload("classic_effects.gd")
 const GOLD = Color("#edce90")

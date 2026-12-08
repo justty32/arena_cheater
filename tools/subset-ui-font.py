@@ -15,7 +15,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 root = Path(__file__).resolve().parents[1]
 source = Path(sys.argv[1])
 chars = set(chr(i) for i in range(32, 127))
-for directory in ("src/sim", "src/Classic", "src/Godot"):
+for directory in ("src/sim", "src/Godot"):
     for file in (root / directory).rglob("*.gd"):
         chars.update(file.read_text(encoding="utf-8"))
 data = json.loads((root / "data/arena-balance.json").read_text(encoding="utf-8"))

@@ -2,7 +2,7 @@ extends VBoxContainer
 
 signal mode_requested(mode: String, seed: int, speed: float)
 
-const EngineScript = preload("res://src/Classic/battle_engine.gd")
+const EngineScript = preload("res://src/sim/classic/engine.gd")
 const Board = preload("classic_board.gd")
 const Display = preload("classic_display.gd")
 const STATUS = {

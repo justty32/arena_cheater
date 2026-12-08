@@ -1,7 +1,7 @@
 extends SceneTree
 
 const Core = preload("res://src/sim/arena/engine.gd")
-const Classic = preload("res://src/Classic/battle_engine.gd")
+const Classic = preload("res://src/sim/classic/engine.gd")
 const Parity = preload("res://tests/GodotCore/parity.gd")
 const Snapshots = preload("res://tests/GodotCore/snapshots.gd")
 const Cards = preload("res://tests/GodotCore/cards.gd")

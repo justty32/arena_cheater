@@ -1,6 +1,6 @@
 extends RefCounted
 
-const EngineScript = preload("res://src/Classic/battle_engine.gd")
+const EngineScript = preload("res://src/sim/classic/engine.gd")
 const TEAM_COLORS = [Color("#82bd9b"), Color("#d88e78"), Color("#83b8d3"), Color("#b19acc")]
 const RESOURCE_COLORS = [Color("#8bc795"), Color("#8eacff"), Color("#e2bb72")]
 const RESOURCE_NAMES = ["生命", "魔力", "耐力"]
