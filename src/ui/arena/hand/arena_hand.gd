@@ -42,6 +42,11 @@ var effect: Label
 var stone_summary: Label
 var exchange_actions: HFlowContainer
 
+func layout_parts() -> Dictionary:
+	# Arena layout mounts these nodes into its panels in this order.
+	return {"cards": [cards_row, pager, offers, upcoming], "payment": [stone_summary, payment, stones_row],
+		"effect": [effect, actions], "exchange": [exchange_actions]}
+
 func _ready() -> void:
 	cards_row = UI.add(self,HBoxContainer.new(),"Cards")
 	pager = UI.add(self,HBoxContainer.new(),"Pager")

@@ -48,6 +48,10 @@ func toggle_battle(state: Dictionary) -> void:
 			state.status = "running"
 
 
+func set_speed(state: Dictionary, speed: float) -> void:
+	state.speed = speed
+
+
 func advance_battle(state: Dictionary, real_seconds: float) -> void:
 	if state.status != "running" or not is_finite(real_seconds) or real_seconds <= 0.0:
 		return

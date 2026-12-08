@@ -3,7 +3,6 @@ extends RefCounted
 const Paint = preload("field_paint.gd")
 const Gear = preload("field_equipment.gd")
 const GOLD = Color("#f6d99a")
-const INVALID = Color("#efa99f")
 
 
 static func _ring(field, at: Vector2, radius: float, fill: Color, edge: Color) -> void:

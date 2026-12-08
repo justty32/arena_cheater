@@ -1,4 +1,5 @@
 extends RefCounted
+## Split from arena_field.gd and may access its private members.
 
 var finger = -1
 var start: Vector2

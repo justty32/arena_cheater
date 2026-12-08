@@ -90,7 +90,7 @@ func _commit() -> void:
 	var ready_state := _candidate
 	var options := _panel.draft_options()
 	_options = {"opponentCount": options.opponentCount, "difficulty": options.difficulty}
-	ready_state.speed = _view.state.speed
+	_view.engine.set_speed(ready_state, _view.state.speed)
 	if not _retry and (_begun or _view.state.status != "ready"):
 		_view.round_number += 1
 	_begun = true

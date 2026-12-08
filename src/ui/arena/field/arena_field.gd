@@ -3,7 +3,6 @@ extends Control
 
 signal cast_requested(target: Dictionary)
 signal targeted(target: Dictionary)
-signal card_dropped(hand_id: int, target: Dictionary)
 
 const Paint = preload("field_paint.gd")
 const Puppet = preload("field_puppet.gd")

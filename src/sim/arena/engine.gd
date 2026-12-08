@@ -52,6 +52,12 @@ func toggle_arena(state: Dictionary) -> void:
 	if state.status != "finished" and state.get("pendingDeliberation") == null:
 		state.status = "paused" if state.status == "running" else "running"
 
+func set_speed(state: Dictionary, speed: Variant) -> void:
+	state.speed = speed
+
+func set_supported(state: Dictionary, fighter_id: String) -> void:
+	state.supportedId = fighter_id
+
 func advance_arena(state: Dictionary, elapsed_seconds: float) -> void:
 	if state.status != "running" or not is_finite(elapsed_seconds) or elapsed_seconds <= 0 or not is_finite(state.speed) or state.speed <= 0:
 		return

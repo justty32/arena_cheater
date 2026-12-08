@@ -45,13 +45,14 @@ func install(view: Control) -> void:
 	var saved := Store.read(save_path)
 	_items = saved.items
 	_ui_scale = saved.scale
-	var field: Control = view.get("field")
+	var parts: Dictionary = view.layout_parts()
+	var field: Control = parts.field
 	var field_panel: Control = field.get_parent()
 	_take(field_panel, self)
 	field.custom_minimum_size = Vector2.ZERO
 	field_panel.clip_contents = true
 
-	var commands := _make_commands(view)
+	var commands := _make_commands(parts)
 	_surface = UI.add(self, Control.new(), "Panels")
 	_surface.mouse_filter = MOUSE_FILTER_IGNORE
 	_surface.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -63,32 +64,26 @@ func install(view: Control) -> void:
 
 	for id: String in TITLES:
 		_make_panel(id)
-	var hand: Control = view.get("hand")
-	var support_name: Control = view.get("support_name")
-	var detail: Control = view.get("detail")
-	var pager: Control = null
-	if "pager" in hand:
-		pager = hand.get("pager")
+	var hand: Control = parts.hand
 	# Preserve functional groups such as SupportSummary and Inspector, including their buttons.
-	_fill("cards", [hand.get("cards_row"), pager, hand.get("offers"),
-		hand.get("upcoming"), view.get("feedback"), view.get("recent")])
-	_fill("payment", [hand.get("stone_summary"), hand.get("payment"), hand.get("stones_row")])
-	_fill("effect", [hand.get("effect"), hand.get("actions")])
-	_fill("exchange", [hand.get("exchange_actions")])
-	_fill("roster", [view.get("roster")])
-	_fill("inspector", [detail.get_parent()])
-	_fill("support", [support_name.get_parent(), view.get("support_hp")])
-	_fill("log", [view.get("logs")])
-	_fill("opponents", [view.get("opponent_panel")])
+	_fill("cards", parts.cards)
+	_fill("payment", parts.payment)
+	_fill("effect", parts.effect)
+	_fill("exchange", parts.exchange)
+	_fill("roster", parts.roster)
+	_fill("inspector", parts.inspector)
+	_fill("support", parts.support)
+	_fill("log", parts.log)
+	_fill("opponents", parts.opponents)
 
-	var page := view.get_node_or_null("Page") as Control
+	var page := parts.page as Control
 	if page != null:
 		page.hide()
 	hand.hide()
 	_arrange()
 
 
-func _make_commands(view: Control) -> Control:
+func _make_commands(parts: Dictionary) -> Control:
 	var scroll := ScrollContainer.new()
 	UI.add(self, scroll, "Commands")
 	scroll.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
@@ -99,12 +94,11 @@ func _make_commands(view: Control) -> Control:
 	var rows := VBoxContainer.new()
 	UI.add(scroll, rows, "Rows")
 	rows.size_flags_horizontal = SIZE_EXPAND_FILL
-	var toggle: Control = view.get("toggle")
-	_take(toggle.get_parent(), rows)
+	_take(parts.commands, rows)
 	var status := HBoxContainer.new()
 	UI.add(rows, status, "Status")
-	_take(view.get("speed_box"), status)
-	var clock: Label = view.get("clock_label")
+	_take(parts.speed_box, status)
+	var clock: Label = parts.clock
 	_take(clock, status)
 	clock.size_flags_horizontal = SIZE_FILL
 	clock.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -269,7 +263,7 @@ func _arrange() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _editing and not _view.call("pregame_open"):
+	if _editing and not _view.pregame_open():
 		_gesture.route(event)
 
 

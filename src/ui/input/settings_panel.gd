@@ -85,18 +85,18 @@ func _ready() -> void:
 	var tabs := TabContainer.new()
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(tabs)
-	var bindings := _add_tab(tabs, "快捷鍵")
+	var bindings := Widgets.scroll_tab(tabs, "快捷鍵")
 	for action in InputConfig.ACTION_LABELS:
-		var row := _add_row(bindings, InputConfig.ACTION_LABELS[action])
+		var row := Widgets.caption_row(bindings, InputConfig.ACTION_LABELS[action])
 		_binding_buttons[action] = Widgets.button(row, action, "", _start_capture.bind(action))
 		Widgets.button(row, "Restore", "還原", _restore_binding.bind(action))
 
-	var pointer := _add_tab(tabs, "滑鼠與瞄準")
+	var pointer := Widgets.scroll_tab(tabs, "滑鼠與瞄準")
 	for key in OPTION_LABELS:
-		var row := _add_row(pointer, OPTION_LABELS[key])
+		var row := Widgets.caption_row(pointer, OPTION_LABELS[key])
 		if InputConfig.OPTION_RANGES.has(key):
 			var limits: Vector3 = InputConfig.OPTION_RANGES[key]
-			var spin := _add_spin(row, limits.x, limits.y, limits.z)
+			var spin := Widgets.spin_box(row, limits.x, limits.y, limits.z)
 			spin.value_changed.connect(_set_option.bind(key))
 			_option_controls[key] = spin
 		else:
@@ -106,9 +106,9 @@ func _ready() -> void:
 			_option_controls[key] = toggle
 		Widgets.button(row, "Restore", "還原", _restore_option.bind(key))
 
-	var layout := _add_tab(tabs, "布局")
-	var scale_row := _add_row(layout, "UI 比例（%）")
-	_layout_scale = _add_spin(scale_row, 75.0, 200.0, 1.0)
+	var layout := Widgets.scroll_tab(tabs, "布局")
+	var scale_row := Widgets.caption_row(layout, "UI 比例（%）")
+	_layout_scale = Widgets.spin_box(scale_row, 75.0, 200.0, 1.0)
 	_layout_scale.set_value_no_signal(_layout_scale_value * 100.0)
 	_layout_scale.value_changed.connect(_request_layout_scale)
 	Widgets.button(scale_row, "Restore", "還原", func(): _layout_scale.value = 100.0)
@@ -161,34 +161,6 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if visible:
 		get_viewport().set_input_as_handled()
-
-
-func _add_tab(tabs: TabContainer, caption: String) -> VBoxContainer:
-	var scroll := ScrollContainer.new()
-	scroll.name = caption
-	scroll.follow_focus = true
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(scroll)
-	var content := VBoxContainer.new()
-	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(content)
-	return content
-
-
-func _add_row(parent: Control, caption: String) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	parent.add_child(row)
-	Widgets.label(row, "Label", caption)
-	return row
-
-
-func _add_spin(parent: Control, minimum: float, maximum: float, increment: float) -> SpinBox:
-	var spin := SpinBox.new()
-	spin.min_value = minimum
-	spin.max_value = maximum
-	spin.step = increment
-	parent.add_child(spin)
-	return spin
 
 
 func _refresh() -> void:

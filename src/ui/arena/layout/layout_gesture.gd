@@ -1,5 +1,6 @@
 extends RefCounted
 ## Captures the configured mouse gesture from a title or resize handle.
+## Split from arena_layout.gd and may access its private members.
 
 const PanelView = preload("layout_panel.gd")
 const Store = preload("layout_store.gd")

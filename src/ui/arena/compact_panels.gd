@@ -11,13 +11,6 @@ func register(parent: Control,id: String,title: String,contents: Array) -> void:
 	sections[id] = {"open":false,"toggle":toggle,"contents":contents,"title":title}
 	apply(id)
 
-func set_compact(value: bool) -> void:
-	if compact == value:
-		return
-	compact = value
-	for id in sections:
-		apply(id)
-
 func flip(id: String) -> void:
 	sections[id].open = not sections[id].open
 	apply(id)

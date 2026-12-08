@@ -21,6 +21,31 @@ static func label(parent: Node, id: String, caption: String = "") -> Label:
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
+static func scroll_tab(tabs: TabContainer, caption: String) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = caption
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tabs.add_child(scroll)
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+	return content
+
+static func caption_row(parent: Control, caption: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	label(row, "Label", caption)
+	return row
+
+static func spin_box(parent: Control, minimum: float, maximum: float, increment: float) -> SpinBox:
+	var spin := SpinBox.new()
+	spin.min_value = minimum
+	spin.max_value = maximum
+	spin.step = increment
+	parent.add_child(spin)
+	return spin
+
 static func box(color: Color, border: Color) -> StyleBoxFlat:
 	var s = StyleBoxFlat.new()
 	s.bg_color = color

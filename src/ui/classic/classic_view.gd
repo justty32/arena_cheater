@@ -176,7 +176,7 @@ func _request_mode(mode: String) -> void:
 
 func _new_battle(speed: float) -> void:
 	_state = _engine.create_battle(_mode, _seed)
-	_state.speed = speed
+	_engine.set_speed(_state, speed)
 	_selected = ""
 	for unit: Dictionary in _state.units:
 		if unit.team == 0:
@@ -201,7 +201,7 @@ func _reset() -> void:
 
 
 func _set_speed(speed: float) -> void:
-	_state.speed = speed
+	_engine.set_speed(_state, speed)
 	_refresh()
 
 
