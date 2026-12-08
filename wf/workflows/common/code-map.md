@@ -12,6 +12,7 @@
 | 主場景與模式 | [project.godot](../../../project.godot)、[main.tscn](../../../scenes/main.tscn)、[main.gd](../../../src/Godot/main.gd) | 入口、預設圓場與經典模式切換。 |
 | 圓場核心 | [arena_engine.gd](../../../src/Core/arena_engine.gd)、[Core](../../../src/Core/README.md) | 開局、seed、模擬步進、清算與結算。共用狀態、卡牌、投送、戰鬥與傷害位於同目錄。 |
 | 圓場呈現 | [arena_view.gd](../../../src/Godot/arena_view.gd)、[arena_hand.gd](../../../src/Godot/arena_hand.gd)、[arena_field.gd](../../../src/Godot/Field/arena_field.gd) | 場地、HUD、手牌、付款、目標輸入與視覺呈現。 |
+| UI 字型 | [Arena Sans TC](../../../assets/fonts/README.md)、[共用 theme](../../../src/Godot/widgets.gd)、[子集重建工具](../../../tools/subset-ui-font.py)、[缺字 runner](../../../tests/GodotUI/font.gd) | 共用 theme 預載隨附的繁體字型。介面文字變更後重建字型子集，並停用系統字型 fallback 驗證字元覆蓋。 |
 | 經典棋盤 | [battle_engine.gd](../../../src/Classic/battle_engine.gd)、[classic_view.gd](../../../src/Godot/Classic/classic_view.gd) | 雙方／四方即時戰鬥、格位、資源、投射物和棋盤操作。 |
 | 數值資料 | [arena-balance.json](../../../src/arena/data/arena-balance.json)、[metadata](../../../src/arena/data/arena-balance-meta.json) | 圓場共用數值與來源記錄，Godot 匯出須涵蓋執行期 JSON。 |
 | 測試與環境 | [Godot runner](../../../tests/GodotCore/run.gd)、[parity fixtures](../../../tests/parity/fixtures.json)、[PowerShell helper](../../../tools/godot-env.ps1)、[匯出預設](../../../export_presets.cfg) | 核心、對照回歸、本機 headless 排程入口與匯出設定。 |

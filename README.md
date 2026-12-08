@@ -12,7 +12,7 @@
 
 Godot／GDScript 移植已完成本機 headless 驗證。主線通過核心 103 案（含舊版 parity）與 UI 121 項檢查。乾淨無 Node 副本也通過匯入和當時的 UI 117 項檢查。最新 Windows PCK 在無原始碼目錄通過圓場與經典模式從按下開始到結算的驗證。指令見 [開發環境](wf/workflows/dev-env.md)，日誌與驗收範圍見 [驗證](wf/workflows/testing.md)。
 
-舊 TypeScript／Vite 程式與測試保留供對照。[Pages 工作流](.github/workflows/pages.yml) 已設定 Godot headless 測試與 Web 匯出。現有 [GitHub Pages](https://justty32.github.io/arena_cheater/) 仍提供舊網頁原型。Godot 的圖形畫面、CI、瀏覽器載入、Web 模板與匯出、完整 Windows EXE 和發布尚未驗證。
+舊 TypeScript／Vite 程式與測試保留供對照。[GitHub Pages](https://justty32.github.io/arena_cheater/) 已部署 Godot 版（`b558386`），Chromium headless 載入與 canvas 啟動通過。截圖顯示中文字為方框，字型修復與重部署進行中。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。 [部署紀錄](https://github.com/justty32/arena_cheater/actions/runs/47962178531)
 
 ## 專案文件
 

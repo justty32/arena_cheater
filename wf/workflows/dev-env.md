@@ -23,7 +23,7 @@ helper 使用 repo 內的快取、日誌與單一工作鎖。主線已通過核�
 
 現有 [Pages 工作流](../../.github/workflows/pages.yml) 會在 CI 安裝標準版 Godot 4.7.2 與對應 templates，依序執行 headless 匯入、核心／parity 與場景測試。通過後匯出 Web 至 runner 暫存目錄，確認必要產物齊全才交給 Pages。沿用 `main` 推送與手動觸發、部署條件、權限和環境規則。
 
-[export_presets.cfg](../../export_presets.cfg) 包含 Windows Desktop 與 Web。Web 預設停用執行緒，避免依賴跨來源隔離標頭。本機未安裝 Web templates，這批尚未實跑匯出或驗證 Pages 子路徑載入。
+[export_presets.cfg](../../export_presets.cfg) 包含 Windows Desktop 與 Web。Web 預設停用執行緒，避免依賴跨來源隔離標頭。本機未安裝 Web templates，CI 已用對應模板匯出並部署 `b558386`。Chromium headless 已通過 Pages 子路徑載入與啟動，中文缺字仍在修復。 [部署與驗證紀錄](testing.md#判定與狀態)
 
 ## Done when
 

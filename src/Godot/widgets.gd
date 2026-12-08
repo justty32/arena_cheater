@@ -35,6 +35,7 @@ static func box(color: Color, border: Color) -> StyleBoxFlat:
 
 static func theme() -> Theme:
 	var t = Theme.new()
+	t.default_font = preload("res://assets/fonts/arena-sans-tc.ttf")
 	t.default_font_size = 15
 	t.set_stylebox("normal","Button",box(Color("#223532"),Color("#48605a")))
 	t.set_stylebox("hover","Button",box(Color("#304c45"),Color("#a0b6a5")))
