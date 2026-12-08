@@ -30,4 +30,4 @@ pwsh -NoProfile -File tools/godot-mcp.ps1 stop
 
 主線已在乾淨無 Node 副本通過 headless 匯入與當時的 UI 117 項檢查。根工作樹通過核心 103 案與 UI 121 項，後者包含之後加上的 4 項偏好檢查。日誌 ID 見 [驗證紀錄](../wf/workflows/testing.md#主線已完成的-headless-驗證)。
 
-最新 Windows PCK 在無原始碼目錄使用 `-ProjectPath`、`--main-pack` 與 [外部驗證 runner](../tests/GodotUI/packed.gd)，圓場與經典模式皆通過從按下開始到結算的 headless 驗證。CI 已匯出並部署 Web 版，Chromium headless 載入與啟動通過。截圖顯示中文缺字，修復與重部署仍在進行。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。 [部署與驗證紀錄](../wf/workflows/testing.md#判定與狀態)
+最新 Windows PCK 在無原始碼目錄使用 `-ProjectPath`、`--main-pack` 與 [外部驗證 runner](../tests/GodotUI/packed.gd)，圓場與經典模式皆通過從按下開始到結算的 headless 驗證。CI 已部署 Web 字型修正版 `bc4e980`，Windows 原生 Chrome headless 載入與啟動通過，主線從主遊戲截圖確認中文可讀。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。 [部署與驗證紀錄](../wf/workflows/testing.md#判定與狀態)

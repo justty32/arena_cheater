@@ -4,7 +4,7 @@
 
 現役專案為 Godot 4.7.2 與純 GDScript，從 [主場景](scenes/main.tscn) 進入圓場或切換經典棋盤。移植以七人圓場、十八種卡、V3 戰鬥切片以及 8 × 8 經典玩法為驗收基準。舊 TypeScript／Vite 程式與測試保留供同 seed 的行為對照。
 
-Godot／GDScript 移植已完成本機 headless 驗證。主線通過核心 103 案（含舊版 parity）、UI 121 項檢查、乾淨無 Node 副本匯入，以及最新 PCK 在隔離目錄中兩種模式從開戰到結算。Godot Web 版已部署至 Pages 並通過 Chromium headless 載入與啟動。中文字顯示為方框，字型修復與重部署仍在進行，完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。現行入口與證據見 [README](README.md) 和 [驗證](wf/workflows/testing.md)。
+Godot／GDScript 移植已完成本機 headless 驗證。主線通過核心 103 案（含舊版 parity）、UI 121 項檢查、乾淨無 Node 副本匯入，以及最新 PCK 在隔離目錄中兩種模式從開戰到結算。Godot Web 字型修正版（`bc4e980`）已部署至 Pages，Windows 原生 Chrome headless 載入與啟動通過，主線從主遊戲截圖確認中文可讀。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。現行入口與證據見 [README](README.md) 和 [驗證](wf/workflows/testing.md)。
 
 ## 原始需求
 

@@ -11,7 +11,6 @@
 
 ## 最新進度
 
-- [testing] Godot Web 已部署 `b558386`，Chromium headless 載入與啟動通過，截圖顯示中文字為方框 → 主線修復字型後重部署並複查線上截圖。
 體系與規矩見 [org](org/README.md)；main 只協調，aos 用 new_mail 叫醒。**定時做事用 aos `clock_register`，絕不用 Claude Code 背景 Bash sleep**：會擋住 new_mail（2026-11-24 已回報 eca-aos，原因待查）。等人時用 `goal` 的 pause，收到信再 resume。
 
 **常設規矩（換帳號後也要照做）**

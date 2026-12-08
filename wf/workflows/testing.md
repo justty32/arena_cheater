@@ -37,6 +37,8 @@ runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 
 
 本機 headless 移植驗證已完成。[覆蓋對照](../../tests/GodotCore/coverage.md) 收錄 181 個舊測試宣告，其中 170 個為 `ported`、11 個為 `replaced`，`partial` 與 `gap` 皆為 0。主線已核對全部映射函式均出現在最終通過日誌。
 
-隨附字型 `arena-sans-tc.ttf` 為 160,504 bytes。停用系統字型 fallback 的 [headless runner](../../tests/GodotUI/font.gd) 掃描 27 份 GDScript、驗證 461 個不同中文字，0 失敗。日誌 ID 為 `a796e783705b40fe9e3f7544eefe243a`，修正後的線上字型顯示待重部署複查。
+隨附字型 `arena-sans-tc.ttf` 為 160,504 bytes。停用系統字型 fallback 的 [headless runner](../../tests/GodotUI/font.gd) 掃描 27 份 GDScript、驗證 461 個不同中文字，0 失敗。本機日誌 ID 為 `a796e783705b40fe9e3f7544eefe243a`。
 
-Linux CI 通過核心 103 案及 UI 121 項，Web 匯出成功並部署 `b558386`。Chromium headless 線上 smoke 確認 JS、WASM、PCK 皆為 HTTP 200，canvas 已啟動，無 page errors 或必要資源錯誤。本機摘要在 `.tools/pages-smoke-result.json`。截圖顯示中文字為方框，字型修復與重部署仍在進行。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。 [Actions run 47962178531](https://github.com/justty32/arena_cheater/actions/runs/47962178531)
+Linux CI 的核心 103 案、UI 121 項和 461 個中文字檢查均為 0 失敗，Web 匯出成功並部署字型修正版 `bc4e980`。 [Actions run 47963012654](https://github.com/justty32/arena_cheater/actions/runs/47963012654)
+
+WSL Chromium headless 線上 smoke 重試仍出現 `ERR_NETWORK_CHANGED`，紀錄在 `.tools/pages-smoke-wsl-retry.json`。Windows 原生 Chrome 首輪只憑狀態遮罩消失判定，截圖仍停在 splash。修正後允許狀態元素移除，且收到 Godot Engine console 啟動訊息才截圖。最終執行退出碼為 0，canvas 已啟動，JS、WASM、PCK 皆為 HTTP 200，失敗清單為空，主線確認截圖為主遊戲畫面且中文可讀。結果在 `.tools/pages-cdp/result.json`，截圖在 `.tools/pages-cdp/live.png`。完整瀏覽器操作、實機及 Windows EXE 驗收尚未完成。
