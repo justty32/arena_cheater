@@ -38,3 +38,5 @@ runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 
 `id` 與 `scope` 識別驗證項目，`status` 與 `result` 記結果，`evidence` 記日誌 ID、部署版本或瀏覽器產物，`runner_path` 導向驗證入口。本機日誌位於 `.tools/godot-runs/<日誌 ID>/`。介面 runner 與範圍見 [Godot UI 驗證範圍](../../tests/GodotUI/README.md)。
 
 前一輪可自訂競技場 UI 的部署版本為 `1ffa697`，詳見[歷史 Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47976077196)。
+
+架構 v2 重構版 `8f63fb7` 已部署至 Pages（2026-12-08）；本機每期的 headless 數字見[驗收紀錄](../org/design/assets/plans/godot-architecture-v2/baseline.md)，正式站的實機操作尚待使用者確認。一次 push 的最新提交若帶 `[skip ci]`，整次 push 都不會跑工作流程；含程式變更的 push 要讓最後一個提交不帶此標記，或事後補一個空提交。

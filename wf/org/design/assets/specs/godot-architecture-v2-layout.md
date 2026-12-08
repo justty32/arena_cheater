@@ -2,7 +2,7 @@
 
 [規格本文](godot-architecture-v2.md)｜[資產庫](../README.md)
 
-**狀態：已定案（2026-12-08）。** 函式級的搬移對照表、codex 任務書與基準紀錄已由細化線產出，見 [細化計畫](../plans/godot-architecture-v2/README.md)。
+**狀態：已實作（2026-12-08）。** 函式級的搬移對照表、codex 任務書與基準紀錄已由細化線產出，見 [細化計畫](../plans/godot-architecture-v2/README.md)。
 
 ## 目標目錄
 

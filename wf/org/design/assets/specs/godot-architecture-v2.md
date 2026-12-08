@@ -2,7 +2,7 @@
 
 [資產庫](../README.md)｜[佈局與分期](godot-architecture-v2-layout.md)｜[plans](../plans/godot-architecture-v2/README.md)｜[彙總](../../../../notes/investigations/arch-refactor-2026-12-08/summary/README.md)
 
-**狀態：已定案（2026-12-08）。** 來源 [使用者偏好](../../../../workflows/common/user.md)。七題[定案](godot-architecture-v2-layout.md#使用者定案2026-12-08)。
+**狀態：已實作（2026-12-08）。** 來源 [使用者偏好](../../../../workflows/common/user.md)。七題[定案](godot-architecture-v2-layout.md#使用者定案2026-12-08)。
 
 ## 範圍
 
