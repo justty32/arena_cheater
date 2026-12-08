@@ -7,3 +7,5 @@
 | [bear-trap-plan-2026-11-23.md](bear-trap-plan-2026-11-23.md) | 捕獸夾切片的原實作計畫，已交付封存。 | 2026-11-23 | `wf/org/design/assets/plans/bear-trap.md` |
 | [customizable-arena-ui.md](customizable-arena-ui/specs/customizable-arena-ui.md) | 可自訂競技場介面規格，實作及正式網站驗證完成。 | 2026-12-08 | `wf/org/design/assets/specs/customizable-arena-ui.md` |
 | [customizable-arena-ui.md](customizable-arena-ui/plans/customizable-arena-ui.md) | 可自訂競技場介面實作計畫，收錄本機及正式網站驗收。 | 2026-12-08 | `wf/org/design/assets/plans/customizable-arena-ui.md` |
+| [rival-wizards-prebattle.md](rival-wizards-prebattle/specs/rival-wizards-prebattle.md) | 對手巫師、戰前介面及場邊巫師視覺規格，正式站驗證完成。 | 2026-12-08 | `wf/org/design/assets/specs/rival-wizards-prebattle.md` |
+| [rival-wizards-prebattle.md](rival-wizards-prebattle/plans/rival-wizards-prebattle.md) | 對手巫師與戰前介面實作計畫，含場邊巫師正式站驗證。 | 2026-12-08 | `wf/org/design/assets/plans/rival-wizards-prebattle.md` |

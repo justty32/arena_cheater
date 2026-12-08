@@ -25,9 +25,9 @@ runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 
 
 ### 對手巫師與戰前介面
 
-[本輪驗證紀錄](testing-rival-wizards-prebattle.json) 共 18 列，14 項通過、2 項負向自測按預期退出 1、2 項待驗證。對手巫師初版 `d6f3204` 已部署，正式站戰前流程與對手出手驗證通過。 [Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47981937161)
+[本輪驗證紀錄](testing-rival-wizards-prebattle.json) 共 18 列，16 項通過、2 項負向自測按預期退出 1。對手巫師初版 `d6f3204` 已部署，正式站戰前流程與對手出手驗證通過。 [Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47981937161)
 
-場邊巫師版的本機 UI、Field、布局、字型及 Windows PCK 流程已通過。新版部署及正式站場邊呈現仍待驗證。
+含手機遮擋修正的場邊巫師版 `aae6902` 已部署。主控核對正式站四張截圖，1280×900 的 0／3／6 名對手配置正確，390×844 的六對手畫面中，玩家與六名對手共七位巫師的帽、袍、杖與名稱皆可辨識。出手閃光由本機 Field／UI 測試驗證。退出灰化經源碼覆審。正式站截圖驗證可見站位。 [Actions 執行紀錄](https://github.com/justty32/arena_cheater/actions/runs/47984847709)
 
 `id` 與 `scope` 識別驗證項目，`status` 與 `result` 記結果，`evidence` 記日誌 ID、部署版本或瀏覽器產物，`runner_path` 導向驗證入口。本機日誌位於 `.tools/godot-runs/<日誌 ID>/`。介面 runner 與範圍見 [Godot UI 驗證範圍](../../tests/GodotUI/README.md)。
 

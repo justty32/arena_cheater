@@ -42,8 +42,8 @@
    "id": "ui",
    "scope": "UI 整合",
    "status": "passed",
-   "result": "場邊巫師版 223 項，0 失敗，stderr 空。",
-   "evidence": "216e700f895d49719eea0984c8e8e563",
+   "result": "手機遮擋修正後 223 項，0 失敗，stderr 空。",
+   "evidence": "4c5b56662aed4603b24e3a9795bc4f53",
    "runner_path": "../../tests/GodotUI/run.gd"
   },
   {
@@ -74,8 +74,8 @@
    "id": "field",
    "scope": "場地視角與瞄準",
    "status": "passed",
-   "result": "場邊巫師版最終重測 145 項，0 失敗，stderr 空。",
-   "evidence": "6d83463672664739a35a44b9f1e9bf03",
+   "result": "手機遮擋修正後 244 項，0 失敗，stderr 空。巫師出手閃光由本機 Field／UI 測試驗證，退出灰化經源碼覆審。",
+   "evidence": "b003dee88bd1469f8171d85447689527",
    "runner_path": "../../tests/GodotUI/field_controls_cases.gd"
   },
   {
@@ -114,32 +114,52 @@
    "id": "pck-export",
    "scope": "Windows PCK 匯出",
    "status": "passed",
-   "result": "場邊巫師版匯出完成，stderr 空。",
-   "evidence": "4ebeabe1c2bf431c8b35964ed3e2cbbe",
+   "result": "含手機遮擋修正的 Windows PCK 匯出完成，stderr 空。",
+   "evidence": "b0add1fc59d44bb3a73e46780916094b",
    "runner_path": ""
   },
   {
    "id": "pck-packed",
    "scope": "Windows PCK 流程",
    "status": "passed",
-   "result": "場邊巫師版在隔離目錄以外部 runner 驗證圓場與經典兩種模式，0 失敗，stderr 空。",
-   "evidence": "a8029823d61b4ea7bb4d87a582608f23",
+   "result": "含手機遮擋修正的 Windows PCK 在隔離目錄以外部 runner 驗證圓場與經典兩種模式，0 失敗，stderr 空。",
+   "evidence": "8c72541d24b64f4483c5065d54f5e359",
    "runner_path": "../../tests/GodotUI/packed.gd"
   },
   {
    "id": "ci",
    "scope": "場邊巫師版 GitHub Actions 與 Pages 部署",
-   "status": "pending",
-   "result": "本機驗證已完成，待部署新版。",
-   "evidence": "",
+   "status": "passed",
+   "result": "含手機遮擋修正的場邊巫師版已通過 GitHub Actions 並部署至 Pages。",
+   "evidence": {
+    "revision": "aae6902dbe8601acf95c5edc18b8263c3b4498a8",
+    "actionsRun": "47984847709"
+   },
    "runner_path": ""
   },
   {
    "id": "live",
    "scope": "場邊巫師版 Pages 正式站互動驗證",
-   "status": "pending",
-   "result": "待部署後確認 3 名、6 名、6 名窄畫面及 0 名對手時的場邊巫師呈現。",
-   "evidence": "",
+   "status": "passed",
+   "result": "Windows headless Chrome 結果 ok=true、runtimeErrors 空。主控檢視四張截圖。在 1280×900，玩家與 0／3／6 名對手的席位數量正確。在 390×844 六對手案例中，玩家與六名對手共七位巫師的帽、袍、杖與名稱可辨識，原有鬥士標籤遮擋已解除。正式站截圖涵蓋席位與可讀性。",
+   "evidence": {
+    "revision": "aae6902dbe8601acf95c5edc18b8263c3b4498a8",
+    "directory": ".tools/pages-pregame-cdp",
+    "run": "2ae2615721a544a78d83939b83731cd5",
+    "screenshots": [
+     "edge-wizards-3.png",
+     "edge-wizards-6.png",
+     "edge-wizards-0.png",
+     "edge-wizards-6-mobile.png"
+    ],
+    "priorMobileIssue": {
+     "revision": "e1f0b4c",
+     "actionsRun": "47984149965",
+     "run": "cb84be45a96b4a848deac5cd45e681cc",
+     "screenshot": "edge-wizards-6-mobile.png",
+     "observed": "鬥士標籤遮住玩家與上方對手。"
+    }
+   },
    "runner_path": ""
   },
   {

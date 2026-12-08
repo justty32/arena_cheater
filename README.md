@@ -12,7 +12,7 @@
 
 ## 開發與發布狀態
 
-戰前介面與 AI 對手已隨 `d6f3204` 發布並通過初驗。新增的場邊視覺已接入本機版本，玩家與 NPC 巫師會站在場邊，顯示支持對象並在出手時亮起。這批視覺仍待驗收與部署。 [正式站](https://justty32.github.io/arena_cheater/)｜[驗證與部署紀錄](wf/workflows/testing.md)｜[開發環境](wf/workflows/dev-env.md)
+戰前介面、AI 對手與場邊巫師視覺已隨 `aae6902` 部署並通過正式站驗證。玩家與 NPC 巫師站在場邊，顯示支持對象並在出手時亮起。 [正式站](https://justty32.github.io/arena_cheater/)｜[驗證與部署紀錄](wf/workflows/testing.md)｜[開發環境](wf/workflows/dev-env.md)
 
 ## 專案文件
 

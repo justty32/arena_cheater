@@ -11,7 +11,6 @@
 
 ## 最新進度
 
-- [game] 對手巫師與戰前介面 d6f3204 已部署並完成正式站初驗；依新增需求加入競技場邊緣可見巫師角色，待視覺驗證與更新部署 → [計畫](org/design/assets/plans/rival-wizards-prebattle.md)。
 
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與鎖屬舊環境，適用性待確認，入口見 [AOS](aos/README.md)。
