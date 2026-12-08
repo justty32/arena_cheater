@@ -1,4 +1,4 @@
-import table from '../data/arena-balance.json' with { type: 'json' };
+import table from '../../../../../data/arena-balance.json' with { type: 'json' };
 import { BALANCE_SCHEMA } from './balance-schema';
 import type { Balance, BalanceKey } from './balance-schema';
 

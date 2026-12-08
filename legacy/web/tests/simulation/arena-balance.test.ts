@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import table from '../../src/arena/data/arena-balance.json';
+import table from '../../../../data/arena-balance.json';
 import { BALANCE, loadBalance } from '../../src/arena/shared/balance';
 import { createArena } from '../../src/arena/sim/engine';
 import { CARDS } from '../../src/arena/shared/card-catalog';

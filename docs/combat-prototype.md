@@ -70,7 +70,7 @@ Esc 可取消瞄準。Space 暫停／繼續，F5–F9 依序切換 0.25×／0.5�
 
 ### 現值與暫定範圍
 
-本節只說明意圖與規則，不維護第二份數值表。遊戲時限查 [runtime 數值表](../src/arena/data/arena-balance.json) 的 `world.matchDuration`；鬥士能力、武器加值／距離／耗體、恢復、防禦與控制時間亦以該表及 `src/Core/` 實作為準。來源與暫定理由見 [metadata](../src/arena/data/arena-balance-meta.json)。本批採 main 推薦方案，待遊戲策劃確認；卡費、投送與法術傷害、牌庫及資源經濟未隨本次持用戰鬥尺度一起調整。
+本節只說明意圖與規則，不維護第二份數值表。遊戲時限查 [runtime 數值表](../data/arena-balance.json) 的 `world.matchDuration`；鬥士能力、武器加值／距離／耗體、恢復、防禦與控制時間亦以該表及 `src/Core/` 實作為準。來源與暫定理由見 [metadata](../data/arena-balance-meta.json)。本批採 main 推薦方案，待遊戲策劃確認；卡費、投送與法術傷害、牌庫及資源經濟未隨本次持用戰鬥尺度一起調整。
 
 ## 卡牌與資源設定
 

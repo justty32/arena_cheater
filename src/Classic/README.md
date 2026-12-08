@@ -20,7 +20,7 @@ var applied = engine.use_cheat(state, "team-0-guard")
 
 ## 狀態與演出
 
-Dictionary 欄位沿用 [model.ts](../game/model.ts) 的 camelCase 鍵、字串種類與 ID。可選欄位缺席時以 `.get("鍵")` 讀取；`winner` 在 `"finished"` 時為隊伍編號或代表平局的 `null`。各對局有自己的 `units`、`events` 和 `projectiles`。每幀從 `state` 重新讀取陣列，結算可能替換 `projectiles`。
+Dictionary 欄位沿用 [model.ts](../../legacy/web/src/game/model.ts) 的 camelCase 鍵、字串種類與 ID。可選欄位缺席時以 `.get("鍵")` 讀取；`winner` 在 `"finished"` 時為隊伍編號或代表平局的 `null`。各對局有自己的 `units`、`events` 和 `projectiles`。每幀從 `state` 重新讀取陣列，結算可能替換 `projectiles`。
 
 - `BOARD_SIZE`、`BATTLE_SPEEDS`、`TEAM_NAMES`、`ROLE_NAMES`、`CHEAT_COST` 可供介面顯示。
 - 移動開始時 `unit.x/y` 已是目的格。從 `unit.action.fromX/fromY` 用 `1.0 - remaining / duration` 插值到目的格。
@@ -30,8 +30,8 @@ Dictionary 欄位沿用 [model.ts](../game/model.ts) 的 camelCase 鍵、字串�
 ## TypeScript 對照
 
 <!-- wf-nav -->
-- [engine.ts](../game/engine.ts) → `create_battle`、`toggle_battle`、`advance_battle`、`use_cheat`。
-- [rules.ts](../game/rules.ts) → `idle_action`、`random`、`add_event`、`create_units`。
-- [combat.ts](../game/combat.ts) → `choose_action`、`finish_action`。
-- [attacks.ts](../game/attacks.ts) → `roll_damage`、`apply_damage`、`launch_projectile`、`advance_projectiles`。
-- [pathfinding.ts](../game/pathfinding.ts) → `distance`、`has_line_of_sight`、`can_reach_target`、`next_step`。格位沿用 `{"x": x, "y": y}`，無路徑時回傳 `null`。
+- [engine.ts](../../legacy/web/src/game/engine.ts) → `create_battle`、`toggle_battle`、`advance_battle`、`use_cheat`。
+- [rules.ts](../../legacy/web/src/game/rules.ts) → `idle_action`、`random`、`add_event`、`create_units`。
+- [combat.ts](../../legacy/web/src/game/combat.ts) → `choose_action`、`finish_action`。
+- [attacks.ts](../../legacy/web/src/game/attacks.ts) → `roll_damage`、`apply_damage`、`launch_projectile`、`advance_projectiles`。
+- [pathfinding.ts](../../legacy/web/src/game/pathfinding.ts) → `distance`、`has_line_of_sight`、`can_reach_target`、`next_step`。格位沿用 `{"x": x, "y": y}`，無路徑時回傳 `null`。

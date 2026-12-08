@@ -17,7 +17,7 @@
  "rows": [
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "26",
    "old_test": "spawns seven distinct fighters within the circular arena and resolves battles",
    "new_tests": {
@@ -29,7 +29,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "41",
    "old_test": "replays the same seed and remains equivalent at different speeds",
    "new_tests": {
@@ -41,7 +41,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "52",
    "old_test": "freezes battle, resources and flights while paused, and rejects invalid elapsed times",
    "new_tests": {
@@ -53,7 +53,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "66",
    "old_test": "casts while paused and freezes durations and new deliveries until resumed",
    "new_tests": {
@@ -66,7 +66,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "78",
    "old_test": "waits two seconds after attack before stamina regeneration and rewards standing still",
    "new_tests": {
@@ -79,7 +79,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "89",
    "old_test": "lands a thrown weapon before exactly one fighter can pick it up",
    "new_tests": {
@@ -91,7 +91,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena.test.ts",
    "old_line": "107",
    "old_test": "applies front shields and back attack bonuses from target facing",
    "new_tests": {
@@ -103,7 +103,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena-bear-trap-integration.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap-integration.test.ts",
    "old_line": "19",
    "old_test": "accepts paused placement, freezes arming, lifetime and root, then resumes in game time",
    "new_tests": {
@@ -117,7 +117,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena-bear-trap-integration.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap-integration.test.ts",
    "old_line": "31",
    "old_test": "does not overwrite the most recent delivery with a ground placement",
    "new_tests": {
@@ -131,7 +131,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena-bear-trap-integration.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap-integration.test.ts",
    "old_line": "38",
    "old_test": "clears roots and traps on retry or a new seed",
    "new_tests": {
@@ -143,7 +143,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena-bear-trap-integration.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap-integration.test.ts",
    "old_line": "47",
    "old_test": "does not delay final settlement and rejects placement while only an arrow is draining",
    "new_tests": {
@@ -157,7 +157,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena-bear-trap-integration.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap-integration.test.ts",
    "old_line": "61",
    "old_test": "clears an untriggered trap at settlement without waiting for expiry",
    "new_tests": {
@@ -169,7 +169,7 @@
   },
   {
    "category": "入場與時鐘",
-   "old_path": "../simulation/arena-bear-trap-integration.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap-integration.test.ts",
    "old_line": "67",
    "old_test": "replays identical seeded commands and is equivalent at double speed",
    "new_tests": {
@@ -183,7 +183,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "15",
    "old_test": "requires exact distinct payment with the specified colors",
    "new_tests": {
@@ -195,7 +195,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "22",
    "old_test": "reports actionable payment deficits without replacing the selected stones",
    "new_tests": {
@@ -207,7 +207,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "31",
    "old_test": "distinguishes dead and missing targets and revalidates a previously accepted target on submission",
    "new_tests": {
@@ -219,7 +219,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "39",
    "old_test": "separates unavailable resources from an invalid exact payment without changing state",
    "new_tests": {
@@ -231,7 +231,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "46",
    "old_test": "spends once, draws two stones and one card and bypasses physical defense",
    "new_tests": {
@@ -244,7 +244,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "53",
    "old_test": "adds three attack and caps healing",
    "new_tests": {
@@ -257,7 +257,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "59",
    "old_test": "rejects healing a full-health target without spending cards, stones or random draws",
    "new_tests": {
@@ -269,7 +269,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "63",
    "old_test": "refreshes bloodlust without stacking, freezes while paused and restores attack after expiry",
    "new_tests": {
@@ -281,7 +281,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "76",
    "old_test": "rejects all invalid commands without changing any state",
    "new_tests": {
@@ -294,7 +294,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "87",
    "old_test": "refuses payable spells, deliveries and redraws outside active combat, including paused final arrows",
    "new_tests": {
@@ -306,7 +306,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "104",
    "old_test": "keeps stone income tied to commands and kills rather than elapsed time",
    "new_tests": {
@@ -318,7 +318,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "107",
    "old_test": "replays card and stone draws across matching command sequences",
    "new_tests": {
@@ -330,7 +330,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "112",
    "old_test": "exchanges N stones for N+1 and a replacement card, with a frozen paused cooldown",
    "new_tests": {
@@ -342,7 +342,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-cards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-cards.test.ts",
    "old_line": "118",
    "old_test": "does not stun a distant archer when its arrow is parried",
    "new_tests": {
@@ -354,7 +354,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "14",
    "old_test": "deals three cards and three stones from a reproducible finite deck",
    "new_tests": {
@@ -367,7 +367,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "19",
    "old_test": "reveals the real draw order across recycling, equipment play and stone exchange",
    "new_tests": {
@@ -379,7 +379,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "46",
    "old_test": "keeps intuition preflight pure and consumes known cards when deliberation reveals them",
    "new_tests": {
@@ -392,7 +392,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "75",
    "old_test": "rejects intuition without blue or a draw pile and reveals just one card when available",
    "new_tests": {
@@ -406,7 +406,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "105",
    "old_test": "pays once, holds all candidates until one is chosen, and resumes a running arena",
    "new_tests": {
@@ -418,7 +418,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "139",
    "old_test": "recycles only cards already discarded and protects an outstanding offer from old choices",
    "new_tests": {
@@ -431,7 +431,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "158",
    "old_test": "rejects deliberation without candidates before spending a card, stones, or random draws",
    "new_tests": {
@@ -443,7 +443,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "165",
    "old_test": "recycles only discarded cards when the deck runs dry",
    "new_tests": {
@@ -455,7 +455,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-card-draw.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-card-draw.test.ts",
    "old_line": "174",
    "old_test": "conserves two copies of every card over repeated discard reshuffles",
    "new_tests": {
@@ -467,7 +467,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-resources.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-resources.test.ts",
    "old_line": "10",
    "old_test": "preserves resource checkpoints for seed %s",
    "new_tests": {
@@ -479,7 +479,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-bear-trap.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap.test.ts",
    "old_line": "15",
    "old_test": "adds exactly two copies and conserves every card through recycling",
    "new_tests": {
@@ -491,7 +491,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-bear-trap.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap.test.ts",
    "old_line": "26",
    "old_test": "places on empty ground immediately, pays once and replenishes two stones and one card",
    "new_tests": {
@@ -504,7 +504,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-bear-trap.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap.test.ts",
    "old_line": "44",
    "old_test": "rejects %s atomically including RNG and deck",
    "new_tests": {
@@ -517,7 +517,7 @@
   },
   {
    "category": "付款、牌庫與資源",
-   "old_path": "../simulation/arena-bear-trap.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-bear-trap.test.ts",
    "old_line": "62",
    "old_test": "rejects insufficient funds without drawing or advancing random state",
    "new_tests": {
@@ -530,7 +530,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "13",
    "old_test": "uses diameter-based center distance, includes the boundary and ignores dead bodies",
    "new_tests": {
@@ -542,7 +542,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "22",
    "old_test": "hits all selected fighters instantly, bypasses shields and settles one card transaction",
    "new_tests": {
@@ -554,7 +554,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "33",
    "old_test": "rejects empty, nonfinite and outside centers without spending or drawing",
    "new_tests": {
@@ -566,7 +566,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "39",
    "old_test": "allows edge-centered circles and freezes the new spell effect while paused",
    "new_tests": {
@@ -578,7 +578,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "45",
    "old_test": "uses four red stones for the larger blast, kills all targets without fighter rewards and resolves a draw",
    "new_tests": {
@@ -590,7 +590,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "55",
    "old_test": "rejects payable area commands before battle and while final attacks are resolving",
    "new_tests": {
@@ -602,7 +602,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "68",
    "old_test": "places once, waits for armed game time, then hits only the first eligible fighter",
    "new_tests": {
@@ -615,7 +615,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "110",
    "old_test": "uses the earliest grounded crossing, including crossings with both endpoints outside",
    "new_tests": {
@@ -628,7 +628,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-area.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-area.test.ts",
    "old_line": "137",
    "old_test": "expires after its armed lifetime and never holds up a finished battle",
    "new_tests": {
@@ -642,7 +642,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-rewards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-rewards.test.ts",
    "old_line": "16",
    "old_test": "does not reward kills made by an unsupported melee fighter or archer",
    "new_tests": {
@@ -655,7 +655,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-rewards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-rewards.test.ts",
    "old_line": "26",
    "old_test": "accumulates support rewards independently of spell payment and starts each round at zero",
    "new_tests": {
@@ -668,7 +668,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-rewards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-rewards.test.ts",
    "old_line": "49",
    "old_test": "does not award supported stones or wolf frenzy for wizard thrown kills",
    "new_tests": {
@@ -681,7 +681,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-rewards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-rewards.test.ts",
    "old_line": "54",
    "old_test": "refreshes living wolf frenzy on fighter kills, expires it, and makes deer fastest",
    "new_tests": {
@@ -693,7 +693,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-rewards.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-rewards.test.ts",
    "old_line": "61",
    "old_test": "does not grant frenzy to a dead wolf whose final arrow kills",
    "new_tests": {
@@ -706,7 +706,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-dung.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-dung.test.ts",
    "old_line": "20",
    "old_test": "applies a shield-ignoring hit, five timed ticks and temporary weakness only to the impacted fighter",
    "new_tests": {
@@ -719,7 +719,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-dung.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-dung.test.ts",
    "old_line": "62",
    "old_test": "keeps dung cadence after the last scheduled tick and preserves longer ordinary weakness",
    "new_tests": {
@@ -732,7 +732,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-dung.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-dung.test.ts",
    "old_line": "106",
    "old_test": "waits for the last dung flight and lethal tick without rewarding or ticking a dead fighter",
    "new_tests": {
@@ -744,7 +744,7 @@
   },
   {
    "category": "法術、狀態與擊殺",
-   "old_path": "../simulation/arena-dung.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-dung.test.ts",
    "old_line": "124",
    "old_test": "drains a nonlethal dung throw and its fifth tick after the 300-second limit",
    "new_tests": {
@@ -756,7 +756,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "17",
    "old_test": "starts and lands a spear attack from beyond sword reach with a faster cadence",
    "new_tests": {
@@ -769,7 +769,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "44",
    "old_test": "misses when a spear target retreats during windup",
    "new_tests": {
@@ -782,7 +782,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "59",
    "old_test": "spends exactly 1.5 stamina to swing the hatchet and swings faster than the club",
    "new_tests": {
@@ -796,7 +796,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "83",
    "old_test": "breaks a shield after its first ordinary block and lands the next attack undefended",
    "new_tests": {
@@ -808,7 +808,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "105",
    "old_test": "leaves the shield intact on a $condition hatchet hit",
    "new_tests": {
@@ -821,7 +821,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "120",
    "old_test": "lets an arrow be blocked without breaking the shield after the archer equips a hatchet",
    "new_tests": {
@@ -833,7 +833,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "136",
    "old_test": "fires three real arrows, preserves launch damage and returns to fists",
    "new_tests": {
@@ -845,7 +845,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "149",
    "old_test": "hits the first crossed body and misses targets that move off the fixed flight",
    "new_tests": {
@@ -857,7 +857,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "158",
    "old_test": "waits for a dead archer’s last arrow and can resolve a draw",
    "new_tests": {
@@ -869,7 +869,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "166",
    "old_test": "does not fire an extra prepared arrow after the last enemy dies in the same tick",
    "new_tests": {
@@ -881,7 +881,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "176",
    "old_test": "drains arrows after timeout without creating new attacks",
    "new_tests": {
@@ -894,7 +894,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "185",
    "old_test": "breaks a club on its second effective hit after applying knockback damage",
    "new_tests": {
@@ -906,7 +906,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "193",
    "old_test": "does not spend club durability for a miss or parry and preserves interrupted attack pose",
    "new_tests": {
@@ -918,7 +918,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "202",
    "old_test": "counts a damaging block as a club hit, but empty stamina and side attacks cannot block",
    "new_tests": {
@@ -930,7 +930,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "214",
    "old_test": "moves through airborne, fallen and rising poses within the boundary; death wins",
    "new_tests": {
@@ -944,7 +944,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "226",
    "old_test": "applies the elephant blunt bonus and lets the first intercepted body take an arrow",
    "new_tests": {
@@ -958,7 +958,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-p3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-p3.test.ts",
    "old_line": "237",
    "old_test": "refreshes weakness without multiplying caps, expires without free stamina, and freezes while paused",
    "new_tests": {
@@ -971,7 +971,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3.test.ts",
    "old_line": "7",
    "old_test": "checks candidate formula, decimal damage, arrows and control deadlines",
    "new_tests": {
@@ -985,7 +985,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3.test.ts",
    "old_line": "45",
    "old_test": "keeps positive sub-hundredth damage visible and zero damage at zero",
    "new_tests": {
@@ -997,7 +997,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3.test.ts",
    "old_line": "54",
    "old_test": "uses approved punches and additive weapon bonuses with elephant club only",
    "new_tests": {
@@ -1010,7 +1010,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3.test.ts",
    "old_line": "64",
    "old_test": "crosses every control deadline on a late update and recovers within one simulation tick",
    "new_tests": {
@@ -1023,7 +1023,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3-boundaries.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3-boundaries.test.ts",
    "old_line": "13",
    "old_test": "measures %s start and hit gaps from both body surfaces",
    "new_tests": {
@@ -1036,7 +1036,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3-boundaries.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3-boundaries.test.ts",
    "old_line": "28",
    "old_test": "uses center distance for bow starts without adding body radii",
    "new_tests": {
@@ -1049,7 +1049,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3-boundaries.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3-boundaries.test.ts",
    "old_line": "36",
    "old_test": "requires the exact %s stamina cost",
    "new_tests": {
@@ -1062,7 +1062,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-v3-boundaries.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-v3-boundaries.test.ts",
    "old_line": "45",
    "old_test": "moves on empty stamina but cannot attack, and recovers while fallen",
    "new_tests": {
@@ -1075,7 +1075,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "15",
    "old_test": "allows a single-handed weapon plus shield in either order and forbids two-handed conflicts",
    "new_tests": {
@@ -1087,7 +1087,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "41",
    "old_test": "gives one ground item only to the nearest eligible fighter and preserves conflicting items",
    "new_tests": {
@@ -1099,7 +1099,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "56",
    "old_test": "breaks equal-distance pickup ties by id and does not pick up distant equipment",
    "new_tests": {
@@ -1111,7 +1111,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "66",
    "old_test": "detects fast crossing deliveries between samples and leaves exactly two ground entities",
    "new_tests": {
@@ -1123,7 +1123,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "77",
    "old_test": "does not confuse geometric crossing with same-time contact",
    "new_tests": {
@@ -1135,7 +1135,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "85",
    "old_test": "detects contact before one delivery lands during the current tick",
    "new_tests": {
@@ -1148,7 +1148,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "93",
    "old_test": "ignores already-grounded items and agrees across coarse or fine flight steps",
    "new_tests": {
@@ -1161,7 +1161,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "109",
    "old_test": "sweeps staggered launches from different previous progress after launch immunity expires",
    "new_tests": {
@@ -1174,7 +1174,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/equipment.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/equipment.test.ts",
    "old_line": "128",
    "old_test": "handles stationary and initially touching geometry without invalid roots",
    "new_tests": {
@@ -1187,7 +1187,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "10",
    "old_test": "breaks equal preview contact times by fighter ID regardless of list order",
    "new_tests": {
@@ -1200,7 +1200,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "17",
    "old_test": "does not preview missing, invalid, out-of-range or non-ground aims",
    "new_tests": {
@@ -1212,7 +1212,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "28",
    "old_test": "previews and hits the first live fighter once, then leaves the equipment pickable",
    "new_tests": {
@@ -1224,7 +1224,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "42",
    "old_test": "delivers a pickable spear across the arena for one stone and preserves directional impact damage",
    "new_tests": {
@@ -1237,7 +1237,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "52",
    "old_test": "pays two any stones and one yellow to deliver a pickable hatchet without breaking a shield",
    "new_tests": {
@@ -1250,7 +1250,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "72",
    "old_test": "resolves an early body hit before a later item collision, and early item collision before body hits",
    "new_tests": {
@@ -1262,7 +1262,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "81",
    "old_test": "uses remaining live candidates after another thrown item kills the nearer body",
    "new_tests": {
@@ -1275,7 +1275,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "89",
    "old_test": "parries physical throws without a melee attacker and lets pots bypass defense",
    "new_tests": {
@@ -1287,7 +1287,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "98",
    "old_test": "blocks physical equipment throws without breaking the shield",
    "new_tests": {
@@ -1299,7 +1299,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "106",
    "old_test": "rejects out-of-range throws without any mutation and keeps disposable objects out of equipment",
    "new_tests": {
@@ -1312,7 +1312,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "124",
    "old_test": "discards dung after a midair collision without applying its status to a fighter downrange",
    "new_tests": {
@@ -1325,7 +1325,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "134",
    "old_test": "freezes a final thrown flight while paused and waits for its lethal impact to resolve a draw",
    "new_tests": {
@@ -1338,7 +1338,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throws.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throws.test.ts",
    "old_line": "140",
    "old_test": "drains harmless flights after timeout rather than leaving a permanent resolving state",
    "new_tests": {
@@ -1351,7 +1351,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throw-feedback.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throw-feedback.test.ts",
    "old_line": "10",
    "old_test": "tracks the launched card instance without extra ids and preserves it across instant spells",
    "new_tests": {
@@ -1364,7 +1364,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throw-feedback.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throw-feedback.test.ts",
    "old_line": "21",
    "old_test": "retains both the exact damage and pickup after a same-tick hit and pickup",
    "new_tests": {
@@ -1376,7 +1376,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throw-feedback.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throw-feedback.test.ts",
    "old_line": "30",
    "old_test": "does not let an old same-kind weapon pickup overwrite a newer flying throw",
    "new_tests": {
@@ -1389,7 +1389,7 @@
   },
   {
    "category": "武器、防禦與投送",
-   "old_path": "../simulation/arena-throw-feedback.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-throw-feedback.test.ts",
    "old_line": "37",
    "old_test": "distinguishes a parried zero-damage hit, a miss and an item collision after disposables disappear",
    "new_tests": {
@@ -1402,7 +1402,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "21",
    "old_test": "keeps %s arming and expiry boundaries",
    "new_tests": {
@@ -1415,7 +1415,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "38",
    "old_test": "tests center distance %s without adding fighter radius",
    "new_tests": {
@@ -1427,7 +1427,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "43",
    "old_test": "uses earliest swept contact even when both endpoints are outside",
    "new_tests": {
@@ -1439,7 +1439,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "51",
    "old_test": "breaks simultaneous ties by fighter id regardless of array order and supporter",
    "new_tests": {
@@ -1451,7 +1451,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "60",
    "old_test": "allows fighter %s of every species to trigger",
    "new_tests": {
@@ -1463,7 +1463,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "64",
    "old_test": "skips dead and airborne fighters, but accepts touchdown, fallen and rising",
    "new_tests": {
@@ -1475,7 +1475,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "78",
    "old_test": "processes mixed traps in placement order, never hitting a corpse twice",
    "new_tests": {
@@ -1487,7 +1487,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "87",
    "old_test": "bypasses shields without granting kill rewards or wolf fury, and never roots the dead",
    "new_tests": {
@@ -1500,7 +1500,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-traps.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-traps.test.ts",
    "old_line": "98",
    "old_test": "refreshes from the processing time without stacking and deals damage each time",
    "new_tests": {
@@ -1512,7 +1512,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "20",
    "old_test": "cannot chase until the exact expiry, but turns and restores stamina",
    "new_tests": {
@@ -1524,7 +1524,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "29",
    "old_test": "cannot walk to equipment but still picks up equipment already within reach",
    "new_tests": {
@@ -1536,7 +1536,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "37",
    "old_test": "prepares and lands a %s attack while rooted",
    "new_tests": {
@@ -1548,7 +1548,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "47",
    "old_test": "does not cancel an already prepared hit when root begins during windup",
    "new_tests": {
@@ -1560,7 +1560,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "53",
    "old_test": "keeps shield blocks, parry windows and their stamina costs",
    "new_tests": {
@@ -1572,7 +1572,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "65",
    "old_test": "preserves knockback, fallen and rising controls while the root clock runs",
    "new_tests": {
@@ -1584,7 +1584,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "78",
    "old_test": "allows separation and boundary correction instead of locking world coordinates",
    "new_tests": {
@@ -1596,7 +1596,7 @@
   },
   {
    "category": "陷阱與定身",
-   "old_path": "../simulation/arena-root.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-root.test.ts",
    "old_line": "84",
    "old_test": "never revives a dead rooted fighter at expiry",
    "new_tests": {
@@ -1608,7 +1608,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "18",
    "old_test": "selects the unique highest ratio, not highest HP, without kill rewards",
    "new_tests": {
@@ -1620,7 +1620,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "28",
    "old_test": "ties exactly equal ratios despite different absolute HP",
    "new_tests": {
@@ -1632,7 +1632,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "33",
    "old_test": "does not round ratios to display percentages before comparing",
    "new_tests": {
@@ -1644,7 +1644,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "38",
    "old_test": "waits for arrows and uses the changed final leader after cleanup",
    "new_tests": {
@@ -1656,7 +1656,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "50",
    "old_test": "waits for a throw and all dung ticks before selecting the final ratio",
    "new_tests": {
@@ -1668,7 +1668,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "63",
    "old_test": "preserves natural results with %s living fighters",
    "new_tests": {
@@ -1680,7 +1680,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "72",
    "old_test": "formats HP and damage at hundredth precision without trailing zeros",
    "new_tests": {
@@ -1692,7 +1692,7 @@
   },
   {
    "category": "結算",
-   "old_path": "../simulation/arena-result.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-result.test.ts",
    "old_line": "77",
    "old_test": "does not swing a club without two stamina and never spends below zero",
    "new_tests": {
@@ -1705,7 +1705,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "27",
    "old_test": "%s completes a legal battle for several seeds",
    "new_tests": {
@@ -1718,7 +1718,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "46",
    "old_test": "replays the same seed and produces different damage sequences for a different seed",
    "new_tests": {
@@ -1730,7 +1730,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "58",
    "old_test": "slow and fast speeds preserve identical combat at equivalent game times",
    "new_tests": {
@@ -1742,7 +1742,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "75",
    "old_test": "ready and paused battles do not spend time, move, or regenerate resources",
    "new_tests": {
@@ -1754,7 +1754,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "91",
    "old_test": "regenerates energy at the specified rates without natural healing",
    "new_tests": {
@@ -1766,7 +1766,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "105",
    "old_test": "spends magic on windup, hits after casting, then enters recovery",
    "new_tests": {
@@ -1778,7 +1778,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "123",
    "old_test": "uses a free basic attack when magic or stamina is insufficient",
    "new_tests": {
@@ -1790,7 +1790,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "136",
    "old_test": "spends stamina on a visible weapon-skill preparation",
    "new_tests": {
@@ -1802,7 +1802,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/battle.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/battle.test.ts",
    "old_line": "146",
    "old_test": "ignores invalid time deltas",
    "new_tests": {
@@ -1814,7 +1814,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/potion.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/potion.test.ts",
    "old_line": "7",
    "old_test": "rejects full-health, missing, enemy, dead, paused and unaffordable targets without spending",
    "new_tests": {
@@ -1826,7 +1826,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/potion.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/potion.test.ts",
    "old_line": "27",
    "old_test": "heals and restores stamina while spending a regenerating energy bar",
    "new_tests": {
@@ -1838,7 +1838,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/potion.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/potion.test.ts",
    "old_line": "43",
    "old_test": "caps restoration at maximum health and stamina",
    "new_tests": {
@@ -1850,7 +1850,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/projectiles.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/projectiles.test.ts",
    "old_line": "6",
    "old_test": "launches arrows and magic bolts before dealing damage",
    "new_tests": {
@@ -1862,7 +1862,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/projectiles.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/projectiles.test.ts",
    "old_line": "19",
    "old_test": "freezes an airborne projectile during pause and resumes the same flight",
    "new_tests": {
@@ -1874,7 +1874,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/projectiles.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/projectiles.test.ts",
    "old_line": "35",
    "old_test": "discards an arriving projectile whose target already died without a second hit",
    "new_tests": {
@@ -1886,7 +1886,7 @@
   },
   {
    "category": "經典模式",
-   "old_path": "../simulation/projectiles.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/projectiles.test.ts",
    "old_line": "48",
    "old_test": "settles both final projectiles even after their casters die, allowing a draw",
    "new_tests": {
@@ -1898,7 +1898,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance.test.ts",
    "old_line": "11",
    "old_test": "matches the approved candidate_a fixture and unlisted baseline values",
    "new_tests": {
@@ -1910,7 +1910,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance.test.ts",
    "old_line": "14",
    "old_test": "keeps the independent entry RNG stream for seed %s",
    "new_tests": {
@@ -1922,7 +1922,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance.test.ts",
    "old_line": "17",
    "old_test": "preserves card order, costs and optional effect shapes",
    "new_tests": {
@@ -1935,7 +1935,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance.test.ts",
    "old_line": "32",
    "old_test": "loads native numeric and boolean values without exposing row aliases",
    "new_tests": {
@@ -1947,7 +1947,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance.test.ts",
    "old_line": "39",
    "old_test": "rejects %s",
    "new_tests": {
@@ -1959,7 +1959,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance.test.ts",
    "old_line": "55",
    "old_test": "rejects malformed contracts and rows",
    "new_tests": {
@@ -1971,7 +1971,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance-metadata.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance-metadata.test.ts",
    "old_line": "12",
    "old_test": "keeps metadata references out of runtime source",
    "new_tests": {
@@ -1984,7 +1984,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance-metadata.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance-metadata.test.ts",
    "old_line": "17",
    "old_test": "validates both tables against the exact schema id set",
    "new_tests": {
@@ -1997,7 +1997,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance-metadata.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance-metadata.test.ts",
    "old_line": "23",
    "old_test": "rejects missing, unknown and duplicate ids in %s",
    "new_tests": {
@@ -2010,7 +2010,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance-metadata.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance-metadata.test.ts",
    "old_line": "34",
    "old_test": "rejects invalid %s (%s)",
    "new_tests": {
@@ -2023,7 +2023,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance-metadata.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance-metadata.test.ts",
    "old_line": "42",
    "old_test": "rejects malformed metadata contracts and row shapes",
    "new_tests": {
@@ -2036,7 +2036,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-balance-metadata.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-balance-metadata.test.ts",
    "old_line": "49",
    "old_test": "joins by id rather than requiring matching row order",
    "new_tests": {
@@ -2049,7 +2049,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "23",
    "old_test": "preserves every card description byte for byte",
    "new_tests": {
@@ -2061,7 +2061,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "26",
    "old_test": "keeps all card-face damage, duration, range and area numerals consistent",
    "new_tests": {
@@ -2074,7 +2074,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "39",
    "old_test": "keeps Chinese card counts and derived card subtitles consistent",
    "new_tests": {
@@ -2087,7 +2087,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "47",
    "old_test": "ties the elephant trait additive copy to the approved bonus",
    "new_tests": {
@@ -2100,7 +2100,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "51",
    "old_test": "ties the HUD redraw preview bonus to the resource rule",
    "new_tests": {
@@ -2113,7 +2113,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "55",
    "old_test": "ties the dynamic HUD hand heading to the initial hand size",
    "new_tests": {
@@ -2126,7 +2126,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "60",
    "old_test": "ties the initial layout hand heading to the initial hand size",
    "new_tests": {
@@ -2139,7 +2139,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "65",
    "old_test": "ties the layout play reward explanation to the stone rule",
    "new_tests": {
@@ -2152,7 +2152,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "70",
    "old_test": "ties the layout payment button to the deliberate offer count",
    "new_tests": {
@@ -2165,7 +2165,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "75",
    "old_test": "ties the layout deliberate card subtitle to its offer count",
    "new_tests": {
@@ -2178,7 +2178,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "80",
    "old_test": "ties the payment action copy to the deliberate offer count",
    "new_tests": {
@@ -2191,7 +2191,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "85",
    "old_test": "keeps the arrow and rooting combat logs consistent with their rules",
    "new_tests": {
@@ -2204,7 +2204,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/arena-copy.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/arena-copy.test.ts",
    "old_line": "90",
    "old_test": "keeps repeated HUD and feedback numbers tied to their current values",
    "new_tests": {
@@ -2219,7 +2219,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/projection.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/projection.test.ts",
    "old_line": "4",
    "old_test": "不同畫布尺寸都能把場地點反投影回世界座標",
    "new_tests": {
@@ -2231,7 +2231,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/projection.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/projection.test.ts",
    "old_line": "13",
    "old_test": "視角壓縮不改變圓形碰撞邊界",
    "new_tests": {
@@ -2243,7 +2243,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/label-layout.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/label-layout.test.ts",
    "old_line": "17",
    "old_test": "keeps seven crowded full-size labels separate from each other and a body, contained without mutating anchors, including after resize",
    "new_tests": {
@@ -2255,7 +2255,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/label-layout.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/label-layout.test.ts",
    "old_line": "41",
    "old_test": "stays stable across ordering and paused redraws, then returns home only after game time advances",
    "new_tests": {
@@ -2267,7 +2267,7 @@
   },
   {
    "category": "資料與呈現",
-   "old_path": "../simulation/label-layout.test.ts",
+   "old_path": "../../legacy/web/tests/simulation/label-layout.test.ts",
    "old_line": "56",
    "old_test": "forgets old offsets when a new round reuses the same ids at the same game time",
    "new_tests": {

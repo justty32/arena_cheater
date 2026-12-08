@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import table from '../../src/arena/data/arena-balance.json';
-import metadata from '../../src/arena/data/arena-balance-meta.json';
+import table from '../../../../data/arena-balance.json';
+import metadata from '../../../../data/arena-balance-meta.json';
 import { BALANCE_SCHEMA } from '../../src/arena/shared/balance-schema';
 import { validateBalanceMetadata } from './arena-balance-metadata';
 

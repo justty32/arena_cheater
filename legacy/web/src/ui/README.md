@@ -13,4 +13,4 @@
 
 樣式由 `classic.ts` 依序載入 [base.css](base.css)、[board.css](board.css)、[effects.css](effects.css)。`base.css` 是全站與面板樣式入口，職責及內部順序見 [styles/](styles/README.md)；棋盤與戰鬥特效樣式各自維護，保留既有層疊順序。
 
-行為驗證見 [瀏覽器測試](../../tests/e2e/README.md)，執行方式見 [testing](../../wf/workflows/testing.md)。
+行為驗證見 [瀏覽器測試](../../tests/e2e/README.md)，執行方式見 [testing](../../../../wf/workflows/testing.md)。

@@ -1,7 +1,7 @@
 extends RefCounted
 
 const Catalog = preload("res://src/Core/arena_catalog.gd")
-const DEFAULT_PATH = "res://src/arena/data/arena-balance.json"
+const DEFAULT_PATH = "res://data/arena-balance.json"
 const COLORS = ["yellow", "blue", "green", "black", "red"]
 const DUNG_TICK_EPSILON = 1e-9
 const JS_EPSILON = 2.220446049250313e-16

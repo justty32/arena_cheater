@@ -8,7 +8,7 @@ engine.toggle_arena(state)
 engine.advance_arena(state, elapsed_seconds)
 ```
 
-建構時預設載入 res://src/arena/data/arena-balance.json。可傳入 JSON 文字或檔案路徑。engine.balance 是以 TS balance-schema 別名查值的 Dictionary。engine.cards 是以 cardId 查卡面資料的 Dictionary，迭代順序為原始牌表順序。
+建構時預設載入 res://data/arena-balance.json。可傳入 JSON 文字或檔案路徑。engine.balance 是以 TS balance-schema 別名查值的 Dictionary。engine.cards 是以 cardId 查卡面資料的 Dictionary，迭代順序為原始牌表順序。
 
 ### 場邊對手
 
@@ -31,7 +31,7 @@ engine.advance_arena(state, elapsed_seconds)
 - [arena_opponent_geometry.gd](arena_opponent_geometry.gd) 產生有限的範圍圓心，依飛行或武裝延遲估計短距移動，檢查投送首撞與在途物件交會。命中與拾取仍由核心物理結算。
 - [arena_opponent_resources.gd](arena_opponent_resources.gd) 依指定色、其他手牌與已揭示的下一張牌挑選付款石，並依保留價值選擇換石時的棄牌與石。規劃過程不推進 RNG。
 
-所有狀態、卡面、點與回傳物件逐鍵沿用 src/arena/shared/types.ts 與 src/arena/items 的 camelCase 字典。完整欄位如下，? 表示鍵可省略，用 get 存取。物件 id 為 int，鬥士 id、卡牌種類、姿勢、事件與結果理由為原字串。座標是兩個 float 欄位 x/y。
+所有狀態、卡面、點與回傳物件逐鍵沿用 legacy/web/src/arena/shared/types.ts 與 legacy/web/src/arena/items 的 camelCase 字典。完整欄位如下，? 表示鍵可省略，用 get 存取。物件 id 為 int，鬥士 id、卡牌種類、姿勢、事件與結果理由為原字串。座標是兩個 float 欄位 x/y。
 
 ```
 ArenaState: seed time accumulator status speed pendingDeliberation? knownUpcomingCount fighters latestThrow? items traps arrows effects logs hand stones randomState deck discard redrawAvailableAt supportedId winnerId? resultReason? nextId supportKillRewardStones opponents? difficulty? opponentOpeningId?

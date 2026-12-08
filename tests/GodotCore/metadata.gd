@@ -1,9 +1,9 @@
 extends RefCounted
 
 const Catalog = preload("res://src/Core/arena_catalog.gd")
-const VALUES_PATH = "res://src/arena/data/arena-balance.json"
-const METADATA_PATH = "res://src/arena/data/arena-balance-meta.json"
-const TS_SCHEMA_PATH = "res://src/arena/shared/balance-schema.ts"
+const VALUES_PATH = "res://data/arena-balance.json"
+const METADATA_PATH = "res://data/arena-balance-meta.json"
+const TS_SCHEMA_PATH = "res://legacy/web/src/arena/shared/balance-schema.ts"
 const COLUMNS = ["id", "source_path", "source_locator", "source_revision", "decision", "rationale"]
 const DECISIONS = [
 	"現值等價抽取，非平衡批准",
@@ -34,8 +34,9 @@ func tests() -> Array[Callable]:
 
 func metadata_stays_out_of_runtime() -> bool:
 	var files: Array[String] = _runtime_sources("res://src")
+	files.append_array(_runtime_sources("res://legacy/web/src"))
 	test.check("res://src/Core/arena_shared.gd" in files, "scans Godot runtime code")
-	test.check("res://src/arena/shared/balance.ts" in files, "scans legacy runtime code")
+	test.check("res://legacy/web/src/arena/shared/balance.ts" in files, "scans legacy runtime code")
 	for path in files:
 		var source: String = FileAccess.get_file_as_string(path)
 		test.check(not source.is_empty(), "reads runtime source " + path)
@@ -94,8 +95,8 @@ func metadata_rejects_invalid_fields() -> bool:
 	if not _check_baseline():
 		return false
 	for mutation in [
-		["source_path", ""], ["source_path", "src/arena/../bad.ts"], ["source_path", "outside.ts"],
-		["source_path", "src/arena/__metadata_missing_source__.ts"],
+		["source_path", ""], ["source_path", "legacy/web/src/arena/../bad.ts"], ["source_path", "outside.ts"],
+		["source_path", "legacy/web/src/arena/__metadata_missing_source__.ts"],
 		["source_locator", " "], ["source_revision", "HEAD"], ["decision", "approved"], ["rationale", " "],
 	]:
 		var copy: Dictionary = metadata.duplicate(true)
@@ -167,7 +168,7 @@ func _valid(runtime_table: Variant, authoring_table: Variant) -> bool:
 func _valid_source_path(value: Variant) -> bool:
 	if not value is String or value.contains(".."):
 		return false
-	if not value.begins_with("src/arena/") and not value.begins_with("wf/org/design/assets/specs/"):
+	if not value.begins_with("legacy/web/src/arena/") and not value.begins_with("wf/org/design/assets/specs/"):
 		return false
 	return FileAccess.file_exists("res://" + value)
 

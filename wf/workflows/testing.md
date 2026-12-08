@@ -17,7 +17,7 @@ Godot 4.7.2 是現役驗證入口。所有 Godot 與舊 Node 工作由主 agent 
 
 圓場覆蓋 18 種卡、精確付款、牌庫回收、補牌補石、範圍與陷阱、投送／箭矢與拾取、防禦、定身與持傷，以及 300 遊戲秒後的在途清算與生命比例裁決。經典模式覆蓋雙方／四方、合法格位、seed、倍速、暫停、藥劑及投射物結算。
 
-舊 Vitest／Playwright 案例保留在 [simulation](../../tests/simulation/README.md) 與 [e2e](../../tests/e2e/README.md)，供行為盤點。舊 Node 環境缺少 native 依賴，這輪不連網補裝。
+舊 Vitest／Playwright 案例保留在 [simulation](../../legacy/web/tests/simulation/README.md) 與 [e2e](../../legacy/web/tests/e2e/README.md)，供行為盤點。舊 Node 環境缺少 native 依賴，這輪不連網補裝。
 
 ## 判定與狀態
 

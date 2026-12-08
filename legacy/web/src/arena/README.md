@@ -1,15 +1,15 @@
 # 詐賭競技場
 
-> 此處保留原版 TypeScript 圓場作為對照。現役 Godot 入口見 [程式碼導航](../../wf/workflows/common/code-map.md)。
+> 此處保留原版 TypeScript 圓場作為對照。現役 Godot 入口見 [程式碼導航](../../../../wf/workflows/common/code-map.md)。
 
-[main.ts](../main.ts) 預設載入 [app.ts](app.ts)；`?prototype=classic` 另載入經典原型。規則與操作見 [戰鬥原型](../../docs/combat-prototype.md)。
+[main.ts](../main.ts) 預設載入 [app.ts](app.ts)；`?prototype=classic` 另載入經典原型。規則與操作見 [戰鬥原型](../../../../docs/combat-prototype.md)。
 
 <!-- wf-nav -->
 | 入口 | 職責 |
 |------|------|
 | [model.ts](model.ts) | 相容入口，明確轉出 shared 型別、規則、卡牌表與判定；內部直接引用各來源 |
-| [data/arena-balance.json](data/arena-balance.json) | runtime 現值唯一手填來源；wf-table/1、schema_version=2，僅 id／value／unit |
-| [data/arena-balance-meta.json](data/arena-balance-meta.json) | 同 id 的抽取前來源及決策 metadata；僅測試驗證，不進 runtime import graph 或建置產物 |
+| [data/arena-balance.json](../../../../data/arena-balance.json) | runtime 現值唯一手填來源；wf-table/1、schema_version=2，僅 id／value／unit |
+| [data/arena-balance-meta.json](../../../../data/arena-balance-meta.json) | 同 id 的抽取前來源及決策 metadata；僅測試驗證，不進 runtime import graph 或建置產物 |
 | [shared/balance-schema.ts](shared/balance-schema.ts)、[shared/balance.ts](shared/balance.ts) | id／型別／單位契約、一次性驗證與 typed 數值載入；公式仍留原模組 |
 | [shared/types.ts](shared/types.ts) | 鬥士、卡牌、裝備、地面陷阱與定身截止狀態及對局型別 |
 | [shared/rules.ts](shared/rules.ts) | 場地與陷阱半徑、投送起點／範圍／傷害設定、持續傷害時間容差 |

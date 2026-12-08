@@ -8,7 +8,7 @@ const Hand = preload("res://src/Godot/arena_hand.gd")
 const MatchSetup = preload("res://src/Godot/Pregame/arena_match_setup.gd")
 const PregamePanel = preload("res://src/Godot/Pregame/pregame_panel.gd")
 const OpponentPanel = preload("res://src/Godot/Pregame/opponent_panel.gd")
-const BALANCE_PATH = "res://src/arena/data/arena-balance.json"
+const BALANCE_PATH = "res://data/arena-balance.json"
 var engine
 var state: Dictionary
 var selected_id: String

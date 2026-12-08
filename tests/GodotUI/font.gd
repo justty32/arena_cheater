@@ -1,7 +1,7 @@
 extends SceneTree
 
 const FONT_PATH = "res://assets/fonts/arena-sans-tc.ttf"
-const BALANCE_PATH = "res://src/arena/data/arena-balance.json"
+const BALANCE_PATH = "res://data/arena-balance.json"
 var characters: Dictionary = {}
 var failures = 0
 var scripts = 0

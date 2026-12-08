@@ -79,7 +79,7 @@ for (const mode of ['duel','melee']) for (const seed of [42,2026]) {
 const body = {
   sourceCommit:'c9f520f17c9fa7b78d6544618bdfb660a1879467',
   source:'Original TypeScript engines, offline Node built-in type erasure',
-  balanceSha256:createHash('sha256').update(readFileSync(resolve(root,source,'arena/data/arena-balance.json'))).digest('hex'),
+  balanceSha256:createHash('sha256').update(readFileSync(resolve(root,'data/arena-balance.json'))).digest('hex'),
   cases,
 };
 const target = resolve(root, 'tests/parity/fixtures.json');

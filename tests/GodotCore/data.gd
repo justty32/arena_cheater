@@ -1,7 +1,7 @@
 extends RefCounted
 
 const FIXTURES = "res://tests/GodotCore/Fixtures/"
-const BALANCE_PATH = "res://src/arena/data/arena-balance.json"
+const BALANCE_PATH = "res://data/arena-balance.json"
 var engine
 var test
 

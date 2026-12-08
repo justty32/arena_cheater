@@ -18,7 +18,7 @@ chars = set(chr(i) for i in range(32, 127))
 for directory in ("src/Core", "src/Classic", "src/Godot"):
     for file in (root / directory).rglob("*.gd"):
         chars.update(file.read_text(encoding="utf-8"))
-data = json.loads((root / "src/arena/data/arena-balance.json").read_text(encoding="utf-8"))
+data = json.loads((root / "data/arena-balance.json").read_text(encoding="utf-8"))
 chars.update(json.dumps(data, ensure_ascii=False))
 font = TTFont(source)
 if "fvar" in font:
