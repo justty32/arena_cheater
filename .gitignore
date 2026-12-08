@@ -22,3 +22,17 @@ dist/
 coverage/
 playwright-report/
 test-results/
+
+# Godot 本機工具、封存檔及產物
+/.tools/
+Godot*.exe
+Godot*.zip
+Godot*.7z
+Godot*.tar.*
+dotnet-sdk-*.zip
+dotnet-sdk-*.tar.*
+/GodotSharp/
+.godot/
+[Bb]in/
+[Oo]bj/
+exports/

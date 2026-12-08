@@ -1,5 +1,7 @@
 # 詐賭競技場
 
+> 此處保留原版 TypeScript 圓場作為對照。現役 Godot 入口見 [程式碼導航](../../wf/workflows/common/code-map.md)。
+
 [main.ts](../main.ts) 預設載入 [app.ts](app.ts)；`?prototype=classic` 另載入經典原型。規則與操作見 [戰鬥原型](../../docs/combat-prototype.md)。
 
 <!-- wf-nav -->

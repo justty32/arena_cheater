@@ -1,5 +1,7 @@
 # 戰鬥模擬測試
 
+> 此處保留原版 TypeScript／Vitest 測試作為對照。現役 Godot runner 見 [測試導航](../README.md)。
+
 不依賴瀏覽器的核心行為與呈現幾何回歸；執行方式與驗收範圍見 [testing](../../wf/workflows/testing.md)。
 
 | 檔案 | 驗證範圍 |

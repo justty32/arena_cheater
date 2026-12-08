@@ -2,44 +2,36 @@
 
 [WORKFLOWS](../WORKFLOWS.md)｜[INDEX](../INDEX.md)
 
-**何時用**：修改後驗證、重構前記錄基準，或使用者要求測試。
-**何時不用**：環境問題走 [dev-env](dev-env.md)，失敗原因調查走 [investigation](investigation.md)。
+Godot 4.7.2 是現役驗證入口。所有 Godot 與舊 Node 工作由主 agent 串行排程。從新工作樹先匯入，再執行 [開發環境](dev-env.md) 中的 headless runner。
 
-## 改完必跑
+| 範圍 | 驗收證據 |
+|------|------|
+| 匯入與編譯 | Headless 匯入完成，日誌無解析錯誤或缺資源。 |
+| 核心與回歸 | [Godot runner](../../tests/GodotCore/run.gd) 有執行案例並回傳 0，日誌無 `SCRIPT ERROR`。範圍見 [舊案例對照](../../tests/GodotCore/coverage.md)。 |
+| 舊版 parity | 用 [固定 fixtures](../../tests/parity/fixtures.json) 重播相同 seed 與操作，核對開局、資源、命中、經典局及 V3 結算。 |
+| 場景輸入 | 載入現役主場景，送入實際 Godot 輸入事件，確認切換模式、開戰、暫停／倍率、圓場出牌與經典介入的狀態變化。只載入場景屬 smoke。 |
+| 文件 | 核對路徑、導航，以及已驗證與待驗證狀態。 |
 
-| 變更範圍 | 驗證 | 誰跑 |
-|----------|------|------|
-| 遊戲邏輯 | `npm test` | [dev](../org/dev/README.md) |
-| TypeScript、介面或建置設定 | `npm run build`（含型別檢查） | [dev](../org/dev/README.md) |
-| 介面互動、動畫或戰鬥整合 | `npm run test:e2e` | [qa](../org/qa/README.md)（獨佔） |
-| 文件 | 相對連結、導航與已確認／提案／實作狀態核對 | 寫文件的部門 |
+## 回歸重點
 
-試玩、啟動 dev server 和 Playwright，同一時間只能有一個 agent 在跑，所以一律交給 qa，詳見 [org](../org/README.md)。
+圓場覆蓋 18 種卡、精確付款、牌庫回收、補牌補石、範圍與陷阱、投送／箭矢與拾取、防禦、定身與持傷，以及 300 遊戲秒後的在途清算與生命比例裁決。經典模式覆蓋雙方／四方、合法格位、seed、倍速、暫停、藥劑及投射物結算。
 
-首次安裝與 Chromium 環境見 [dev-env](dev-env.md)。Vitest 只載入 `tests/**/*.test.ts`，瀏覽器案例由 Playwright 另行執行。
+舊 Vitest／Playwright 案例保留在 [simulation](../../tests/simulation/README.md) 與 [e2e](../../tests/e2e/README.md)，供行為盤點。舊 Node 環境缺少 native 依賴，這輪不連網補裝。
 
-## 驗證範圍
+## 判定與狀態
 
-核心測試位於 [tests/simulation/](../../tests/simulation/README.md)。新圓場檢查七人對局與場界、seed／倍速、暫停出牌、體力及效果到期；卡牌案例覆蓋各種卡各兩張、三牌三石、實例付款、補牌補石、三秒換石冷卻、seed 重現、牌堆回收及擊殺獎勵。投擲案例覆蓋路徑首次命中與人物／物件混合碰撞排序、超距時整個狀態不變、盾防禦與陶罐、一次性物件不可拾取、在途投送物與箭的結算，以及狼擊殺狂熱和鹿高速。P3 專項覆蓋三箭與末箭結算、木棍耐久／擊飛、盾防禦耗能、虛弱體力、單雙手槽、最近者拾取及投送掃掠。等待在途投送物與箭時拒絕出牌，普通暫停仍可出牌。投影案例驗證不同尺寸的正逆投影及世界場界。
+runner 應在失敗、沒有執行案例、逾時或日誌出現 `SCRIPT ERROR` 或行首 `ERROR:` 時判失敗。保留 stdout、stderr 和實跑指令。
 
-經典模式保留戰鬥生命週期、藥劑及投射物回歸：雙方與四方結算、合法格位與資源範圍、seed 重現、倍速等價、暫停、技能耗能與作弊。無效作弊不得扣資源，有效作弊應改變目標生命、耐力與影響力。投射物案例檢查延遲傷害、暫停續飛、死目標不重複命中，以及雙方最後投射物造成平局。
+### 主線已完成的 headless 驗證
 
-瀏覽器測試位於 `tests/e2e/`：`arena*.spec.ts` 從預設首頁操作新圓場卡牌、控制、資源、投送、代表性裝備拾取、射程投擲接線與窄畫面，依主題拆成 `arena`、`arena-delivery`、`arena-spells`、`arena-results`、`arena-mobile` 五檔，共用 setup 在 `arena-helpers.ts`；分檔內容見 `tests/e2e/README.md`。`battle.spec.ts`、`effects.spec.ts` 從 `?prototype=classic` 驗證舊棋盤開局、暫停、倍速、重置、模式切換、藥劑，以及投射物暫停／續飛、命中資訊與降低動態效果。共用時計與瀏覽器錯誤觀察放在 `helpers.ts`；產物位於忽略版控的 `test-results/` 或 `playwright-report/`。Canvas 美術、骨骼姿態及紙娃娃辨識度另以畫面檢視確認，不能只靠 DOM 測試宣稱視覺通過。
+| 範圍 | 結果 | 本機日誌 ID |
+|------|------|------|
+| 根工作樹核心 | 103 案、0 失敗斷言，含舊版 parity。 | `81cdc831262f492889ec08c7305d8f8d` |
+| 根工作樹 UI | 121 項、0 失敗。 | `5725cf7733d045d686009aad81fc8b86` |
+| 乾淨無 Node 副本 | 匯入通過，當時的 UI 117 項通過。 | 匯入 `79f803603fbc4b02afea9825161e94c5`，UI `62afbbdff97e492aa83e7ffe7b1fd9fa` |
+| Windows PCK 匯出與流程 | 匯出成功，圓場與經典模式從開始到結算皆通過。 | 匯出 `0462cdc769af49f1a88a89365499835d`，流程 `022c0b5464f74f929dd0d9ac04992c1a` |
+| PCK 預設入口 smoke | Headless 啟動 120 幀後退出。 | `1d9b01101af74bc2ab731d76683c2a48` |
 
-文件檢查應略過程式碼圍籬中的示範連結及封存內容。既有文件工具可用於核對錨點與大清單，不以未執行的完整 lint 作通過宣稱。
+本輪 Windows PCK 重測使用 `.tools/export/ArenaCheater-recheck.pck`，隔離目錄 `.tools/packed-recheck-e044c92850474b9babb96cebf80bb884` 在測試前為空。流程測試以絕對路徑指定 PCK 及 [外部 runner](../../tests/GodotUI/packed.gd)。預設入口 smoke 只用 `--main-pack` 與 `--quit-after 120`，未帶 `--script`。本輪五個命令退出碼皆為 0，stderr 皆為空，stdout 與引擎日誌均未見 `SCRIPT ERROR` 或行首 `ERROR:`。
 
-## 驗證原則
-
-核心規則放 unit；E2E 驗不同輸入與呈現接線，不鎖文案、可調平衡與純像素。
-
-測試觀察狀態轉換與結果，不只重述常數或複製實作。隨機 seed 和遊戲時間應可控制，讓失敗能重現；新增驗證器以應成功與應失敗的輸入確認能擋錯。文件小修不另寫鏡像測試。
-
-未跑、不可跑與不適用要分開回報；未做瀏覽器驗證時要說明限制。只將必須由使用者處理的阻礙寫入 [WAIT_USER](../WAIT_USER.md)。試玩回饋用於節奏與平衡調整，不能由技術測試替代。
-
-## Done when
-
-對應範圍的驗證命令回傳 0，文件連結及導航一致；commit 前同步 [code map](common/code-map.md)。若有實際無法執行的驗證，留下具體阻礙與接手方式，不宣稱已通過。
-
-## 交接
-
-驗證後回 [feature-dev](feature-dev/README.md) 同步文件；反覆失敗先走 [investigation](investigation.md)。
+本機 headless 移植驗證已完成。[覆蓋對照](../../tests/GodotCore/coverage.md) 收錄 181 個舊測試宣告，其中 170 個為 `ported`、11 個為 `replaced`，`partial` 與 `gap` 皆為 0。主線已核對全部映射函式均出現在最終通過日誌。圖形畫面、瀏覽器、CI、Web 模板與匯出、完整 Windows EXE 和發布均尚未驗證。

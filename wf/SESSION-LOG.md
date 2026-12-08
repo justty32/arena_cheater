@@ -11,6 +11,7 @@
 
 ## 最新進度
 
+- [testing] 使用者已授權「可以部屬到github pages，去吧」；準備以 justty32 提交 Godot 遷移並部署 → 追蹤 Actions 與線上產物。
 體系與規矩見 [org](org/README.md)；main 只協調，aos 用 new_mail 叫醒。**定時做事用 aos `clock_register`，絕不用 Claude Code 背景 Bash sleep**：會擋住 new_mail（2026-11-24 已回報 eca-aos，原因待查）。等人時用 `goal` 的 pause，收到信再 resume。
 
 **常設規矩（換帳號後也要照做）**

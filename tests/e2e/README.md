@@ -1,5 +1,7 @@
 # 瀏覽器測試
 
+> 此處保留原版 Playwright 瀏覽器測試作為對照。現役 Godot runner 見 [測試導航](../README.md)。
+
 以 Playwright 操作真實頁面；執行方式與環境見 [testing](../../wf/workflows/testing.md)。
 
 | 檔案 | 範圍 |

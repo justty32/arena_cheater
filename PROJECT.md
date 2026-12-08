@@ -1,5 +1,11 @@
 # PROJECT — arena_cheater
 
+## 現況（2026-12-08）
+
+現役專案為 Godot 4.7.2 與純 GDScript，從 [主場景](scenes/main.tscn) 進入圓場或切換經典棋盤。移植以七人圓場、十八種卡、V3 戰鬥切片以及 8 × 8 經典玩法為驗收基準。舊 TypeScript／Vite 程式與測試保留供同 seed 的行為對照。
+
+Godot／GDScript 移植已完成本機 headless 驗證。主線通過核心 103 案（含舊版 parity）、UI 121 項檢查、乾淨無 Node 副本匯入，以及最新 PCK 在隔離目錄中兩種模式從開戰到結算。圖形與瀏覽器驗收、CI、Web 模板與匯出、完整 Windows EXE 和 Godot 發布尚未實測。既有 Pages 提供舊網頁版。現行入口與證據見 [README](README.md) 和 [驗證](wf/workflows/testing.md)。
+
 ## 原始需求
 
 2026-10-29 使用者原文：

@@ -2,74 +2,29 @@
 
 [WORKFLOWS](../WORKFLOWS.md)｜[INDEX](../INDEX.md)
 
-**何時用**：換機、安裝工具、建立遊戲開發環境或查啟動方式。
-**何時不用**：驗證方法見 [testing](testing.md)，寫碼慣例見 [conventions](common/conventions.md)。
-
 ## 環境與相依
 
-原型使用 Node.js 22.12.0 以上及 npm，版本需求以根目錄 `package.json` 為準。2026-10-29 本機實測 Node v24.19.0、npm 12.1.0，shell 為 zsh，另有 Bash 與 Python 3.12.3 供工作流工具使用；時區 Asia/Taipei。
+現役專案使用標準版 Godot 4.7.2 與純 GDScript，Windows 使用根目錄的 `Godot_v4.7.2-stable_win64.exe` 與 console 版。本機驗證可以離線進行，無需 .NET、Node 或 npm。工作流文件工具仍可使用 Python 3。專案內 skills 與 Native MCP 見 [Godot 工具說明](../../tools/GODOT-TOOLS.md)。
 
-TypeScript 負責型別檢查，Vite 提供開發伺服器與建置，Vitest 驗證純戰鬥邏輯，Playwright 驗證瀏覽器操作。版本由 `package.json` 精確指定並由 `package-lock.json` 鎖定。遊戲沒有環境變數、金鑰、後端或外部執行期服務。
+## 匯入與測試
 
-## 安裝與啟動
+由主 agent 在 repo 根目錄按順序使用 PowerShell 7.2 以上執行。先停止同專案的 MCP editor。全新工作樹須先建立 Godot 匯入快取，再執行 runner。
 
-在專案根目錄執行：
-
-```sh
-npm ci
-npm run dev
+```powershell
+. ./tools/godot-env.ps1
+Invoke-GodotHeadless -GodotArguments @('--import') -TimeoutSeconds 180
+Invoke-GodotHeadless -GodotArguments @('--script', 'res://tests/GodotCore/run.gd')
+Invoke-GodotHeadless -GodotArguments @('--script', 'res://tests/GodotUI/run.gd')
 ```
 
-開啟終端顯示的網址，預設為 `http://localhost:5173`。開發伺服器綁定 `0.0.0.0`，實際可達網址依執行環境而定。
-
-```sh
-npm run build
-npm run preview
-```
-
-建置先做型別檢查，再產生 `dist/` 靜態檔案；預覽網址以終端輸出為準。依賴與產物不進版控。
-
-WSL 的 `/mnt/c/` 等掛載資料夾若未觸發熱更新，可停止開發伺服器後用輪詢監看重新啟動：
-
-```sh
-CHOKIDAR_USEPOLLING=true npm run dev
-```
-
-輪詢只影響開發時的檔案監看，不改變遊戲規則或建置產物。
-
-## 瀏覽器測試環境
-
-首次執行瀏覽器測試前安裝 Chromium：
-
-```sh
-npx playwright install chromium
-npm run test:e2e
-```
-
-Playwright 設定負責測試伺服器與瀏覽器環境。Linux 若回報缺少瀏覽器系統函式庫，依錯誤安裝必要相依，再重跑；可用 `npx playwright install --with-deps chromium` 一併安裝，系統套件安裝可能需要管理員權限。不要把單純的套件下載成功當成瀏覽器已能啟動。
-
-測試伺服器預設使用 4173 埠；需要避開埠衝突時，可覆寫：
-
-```sh
-ARENA_E2E_PORT=45999 npm run test:e2e
-```
+helper 使用 repo 內的快取、日誌與單一工作鎖。主線已通過核心 103 案、UI 121 項與隔離 PCK 的兩種模式流程及預設入口 smoke。圖形畫面仍待驗證，詳見 [testing](testing.md)。舊 TypeScript／Vite 與 npm 設定保留作為行為對照，既有 oracle fixtures 可由 Godot 測試讀取。
 
 ## GitHub Pages
 
-線上試玩網址為 <https://justty32.github.io/arena_cheater/>。[部署工作流](../../.github/workflows/pages.yml) 在推送 `main` 或從 GitHub Actions 手動執行時，以 Node.js 24 安裝鎖定相依、執行核心測試、建置與 Chromium 瀏覽器測試；全部通過才上傳 `dist/` 並發布，只有 `main` 可部署。
+現有 [Pages 工作流](../../.github/workflows/pages.yml) 會在 CI 安裝標準版 Godot 4.7.2 與對應 templates，依序執行 headless 匯入、核心／parity 與場景測試。通過後匯出 Web 至 runner 暫存目錄，確認必要產物齊全才交給 Pages。沿用 `main` 推送與手動觸發、部署條件、權限和環境規則。
 
-Repository 的 Settings → Pages → Source 使用 **GitHub Actions**。重跑可在 Actions → Deploy to GitHub Pages → Run workflow 選 `main`。工作流使用 GitHub 提供的 `GITHUB_TOKEN`，不需自訂 secrets 或 `gh-pages` 分支；Pages 寫入與 OIDC 權限只給部署 job。
-
-`vite.config.ts` 的 `base: './'` 讓建置資源使用相對網址，可從 `/arena_cheater/` 載入，也保留本機預覽。部署只發布 `dist/`，不發布原始碼目錄或工作流文件。
-
-## 工作流工具
-
-`wf/tools/` 的 shell 工具使用 Bash，資料與文件工具使用 Python 3。遊戲驗證命令集中在 [testing](testing.md)。
+[export_presets.cfg](../../export_presets.cfg) 包含 Windows Desktop 與 Web。Web 預設停用執行緒，避免依賴跨來源隔離標頭。本機未安裝 Web templates，這批尚未實跑匯出或驗證 Pages 子路徑載入。
 
 ## Done when
 
-`npm ci`、`npm run build` 回傳 0，開發伺服器首頁回傳成功 HTTP 狀態；需要瀏覽器驗證的變更另依 testing 執行。環境或腳本改動後，指令與 [code map](common/code-map.md) 必須同步。
-
-## 交接
-
-開始實作走 [feature-dev](feature-dev/README.md)；驗證走 [testing](testing.md)。
+在 fresh checkout 完成 Godot 匯入與 [測試規定](testing.md) 的對應驗證，命令與 [程式碼導航](common/code-map.md) 一致。Web 匯出另以實際產物和瀏覽器載入結果驗收。

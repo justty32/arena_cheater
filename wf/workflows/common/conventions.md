@@ -2,17 +2,17 @@
 
 [common/README](README.md)｜[code-map](code-map.md)
 
-原型採 TypeScript＋Vite，戰鬥與介面分離；玩法及邊界見 [戰鬥原型](../../../docs/combat-prototype.md)。
+現役專案採 Godot 4.7.2 與純 GDScript，玩法與介面分離。舊 TypeScript 保留供行為與資料對照。
 
 | 項目 | 規矩 |
 |------|------|
-| 文件 | 繁體中文；已確認、提案與已實作分開寫；來源原文保留 |
-| 佈局 | 工作流收在 `wf/`；根目錄只放產品入口與必要適配檔 |
-| 檔案 | UTF-8、LF；檔名優先 kebab-case，既有入口名稱保留 |
-| 規模 | 有實際內容才建目錄，按領域拆分；門檻依 [STRUCTURE](../../STRUCTURE.md) |
-| 參考 | 來源 repo 唯讀；不繼承其權限、版本或團隊配置 |
-| 介面變更 | 先以 `rg` 找引用，修改後同步消費端、測試與文件 |
-| 相依 | 以 package.json 與 lockfile 鎖定版本；新增相依需記錄用途 |
-| 規格 | 實作與已確認需求衝突時先釐清，不能以實作覆寫使用者原意 |
+| 文件 | 繁體中文，區分已確認、提案、實作與驗收，保留來源原文。 |
+| 佈局 | Godot 入口位於根目錄，場景用 `scenes/`，工作流用 `wf/`。 |
+| 檔案 | UTF-8、LF。GDScript 檔案與函式用 snake_case，保留既有入口、資源路徑及 UID。 |
+| 相依 | 現役使用標準版 Godot，版本與匯出模板保持一致。現有 npm lockfile 隨舊版保留。 |
+| 介面變更 | 先用 `rg` 找引用，同步消費端、測試與文件。 |
+| 來源 | 參考 repo 唯讀。行為與已確認需求衝突時先釐清。 |
 
-新圓場的 `src/arena/sim/`、`src/arena/items/` 與經典模式的 `src/game/` 為不依賴 DOM 的模擬層。`src/main.ts` 選擇模式；新圓場由 `src/arena/app.ts`、`view.ts` 等處理輸入與 Canvas 演出，經典模式由 `src/classic.ts` 與 `src/ui/` 處理。遊戲時間、seed 與作弊指令由模擬層控制；介面不得另算傷害或資源恢復。行為變更同步核心測試及必要瀏覽器驗證。
+對照舊模擬時保留 Dictionary 的 camelCase 鍵與字串 ID，TypeScript 的雙精度數對應 GDScript `float`，LCG 用 `& 0xffffffff` 保留 32 位元行為。Variant 來源用明確型別或 `var x = …`，避免以 `:=` 推斷及循環 preload。
+
+遊戲時間、seed、傷害、資源與作弊指令由核心模擬控制。介面負責輸入和呈現。改動按範圍補核心回歸或場景輸入驗證，依 [testing](../testing.md) 由主 agent 排程。

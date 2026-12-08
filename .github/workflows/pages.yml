@@ -16,28 +16,73 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      GODOT_VERSION: '4.7.2'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Test battle simulation
-        run: npm test
-      - name: Build
-        run: npm run build
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Test browser interactions
-        run: npm run test:e2e
+      - name: Install Godot and matching export templates
+        shell: bash
+        run: |
+          release="${GODOT_VERSION}-stable"
+          base="https://github.com/godotengine/godot-builds/releases/download/${release}"
+          engine="Godot_v${release}_linux.x86_64"
+          templates="Godot_v${release}_export_templates.tpz"
+          install_dir="$RUNNER_TEMP/godot"
+          mkdir -p "$install_dir/bin"
+          curl --fail --location --retry 3 --output "$install_dir/engine.zip" "$base/$engine.zip"
+          curl --fail --location --retry 3 --output "$install_dir/$templates" "$base/$templates"
+          unzip -q "$install_dir/engine.zip" -d "$install_dir"
+          install -m 755 "$install_dir/$engine" "$install_dir/bin/godot"
+          "$install_dir/bin/godot" --headless --version
+
+          unzip -q "$install_dir/$templates" 'templates/version.txt' 'templates/web_*.zip' -d "$install_dir"
+          template_version="$(tr -d '\r\n' < "$install_dir/templates/version.txt")"
+          test "$template_version" = "${GODOT_VERSION}.stable"
+          template_dir="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/$template_version"
+          mkdir -p "$template_dir"
+          install -m 644 "$install_dir/templates/"web_*.zip "$template_dir/"
+          test -s "$template_dir/web_nothreads_release.zip"
+          echo "$install_dir/bin" >> "$GITHUB_PATH"
+      - name: Run Godot headless validation
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          run_godot() {
+            local name="$1"
+            shift
+            local log="$RUNNER_TEMP/godot-$name.log"
+            if ! timeout 90s godot --headless --path "$GITHUB_WORKSPACE" "$@" 2>&1 | tee "$log"; then
+              echo "::error::Godot $name failed or timed out"
+              return 1
+            fi
+            if grep -nE 'SCRIPT ERROR|(^|[[:space:]])ERROR:' "$log"; then
+              echo "::error::Godot $name reported errors"
+              return 1
+            fi
+          }
+          run_godot import --import
+          run_godot core --script res://tests/GodotCore/run.gd
+          run_godot ui --script res://tests/GodotUI/run.gd
+      - name: Export and verify Web files
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          site="$RUNNER_TEMP/godot-pages"
+          log="$RUNNER_TEMP/godot-export.log"
+          mkdir -p "$site"
+          timeout 120s godot --headless --path "$GITHUB_WORKSPACE" --export-release Web "$site/index.html" 2>&1 | tee "$log"
+          if grep -nE 'SCRIPT ERROR|(^|[[:space:]])ERROR:' "$log"; then
+            echo "::error::Godot Web export reported errors"
+            exit 1
+          fi
+          for artifact in index.html index.js index.wasm index.pck; do
+            test -s "$site/$artifact"
+          done
       - name: Upload site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist
+          path: ${{ runner.temp }}/godot-pages
 
   deploy:
     if: github.ref == 'refs/heads/main'

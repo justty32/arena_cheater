@@ -1,6 +1,6 @@
 # arena_cheater — AI agent 專案備忘
 
-arena_cheater = **奇幻類自走棋，主要看點為玩家場邊作弊；網頁戰鬥原型已落地**。本檔是最頂層路由器，只指向下一層；細節不寫這裡（分層原則見 [STRUCTURE.md](wf/STRUCTURE.md)）。
+arena_cheater = **奇幻類自走棋，主要看點為玩家場邊作弊，現役為 Godot／GDScript，舊網頁原型保留供對照**。本檔是最頂層路由器，只指向下一層；細節不寫這裡（分層原則見 [STRUCTURE.md](wf/STRUCTURE.md)）。
 
 ## 開場與入口
 
