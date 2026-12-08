@@ -15,7 +15,7 @@
 
 現役規矩見 [使用者偏好](workflows/common/user.md)、[Godot 開發環境](workflows/dev-env.md) 與 [驗證](workflows/testing.md)。原 AOS／Node 工具與鎖屬舊環境，適用性待確認，入口見 [AOS](aos/README.md)。
 
-- [refactor] 2026-12-08 架構 v2 已定案；S1–S4b 任務書齊備，headless 基準已記錄，程式未動 → 下一步 S1； 純搬檔期（S1、S4a）由 Claude 側以 `git mv` 做，改寫期（S2、S3、S4b）派 codex；每期由主控驗證並提交。[規格](org/design/assets/specs/godot-architecture-v2.md)｜[計畫](org/design/assets/plans/godot-architecture-v2/README.md)
+- [refactor] 2026-12-08 架構 v2：S1 已提交（`1c27484`，驗證與基準相同）。S2 於 15:45 派 codex 進行中，thread `01a2549d-1a0a-7d51-8773-856d00ec76a4`，**工作區的 `src/`、`tests/` 變動屬 S2 未完成品，未驗證前不可提交** → 沒做完就用 `codex exec resume <thread>` 接續（啟動法見 [dev-env](workflows/dev-env.md#codex-cli)，任務書 [task-s2](org/design/assets/plans/godot-architecture-v2/task-s2.md)）；做完由主控跑 headless 匯入＋10 支 runner＋PCK，S2-11 要在暫存 `src/Core` 刪除前跑。之後 S3（codex）、S4a（Claude 側 `git mv`）、S4b（codex）、S5。[規格](org/design/assets/specs/godot-architecture-v2.md)｜[計畫](org/design/assets/plans/godot-architecture-v2/README.md)
 - [tidy] 2026-12-08 文件 tidy 第一批（不需裁示的六項）已完成 → 其餘病灶等架構定案與封存裁示，清單見 [彙總](notes/investigations/arch-refactor-2026-12-08/summary/docs-tidy.md)。
 - [game] 碰撞直徑 1 m 為候選 → 排入前由 art／dev 核對畫面與碰撞。[V3 第一切片結論](workflows/decisions.md)
 - [design] PD10 固定換石政策待策劃／真人回看，確認方向。[PD10 分析結論](org/design/assets/audits/pd10-2026-11-25/conclusions.md)
