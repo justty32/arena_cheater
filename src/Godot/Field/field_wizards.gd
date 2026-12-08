@@ -54,6 +54,9 @@ func _fade_npc(value: float, field: Control, id: String) -> void:
 static func seat(radius: float, index: int) -> Vector2:
 	return Vector2.from_angle(deg_to_rad(ANGLES[index])) * radius * 1.32
 
+static func figure_scale(field) -> float:
+	return maxf(field.field_scale / 32.0, 0.6 * field.zoom)
+
 static func _patch(canvas: CanvasItem, points: PackedVector2Array, tint: Color) -> void:
 	canvas.draw_colored_polygon(points, tint)
 	var edges = points.duplicate()
@@ -78,7 +81,7 @@ func labels(field, state: Dictionary) -> Array:
 		var title = "你" if i == 0 else str(actor.name)
 		var label = title + "·" + str(supporter.name).get_slice("・", 0)
 		var width = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-		var scale_px: float = field.field_scale / 32.0
+		var scale_px = figure_scale(field)
 		var behind = seat(field.radius, i).y < 0
 		var baseline = at.y - 43 * scale_px if behind else at.y + font_size + 3 * scale_px
 		var bounds = Rect2(at.x - width / 2, baseline - font.get_ascent(font_size), width,
@@ -89,7 +92,8 @@ func labels(field, state: Dictionary) -> Array:
 		var visible = position_hint != null
 		if visible:
 			bounds.position = position_hint
-		placed.append({"index": i, "supporter": supporter, "actor": actor, "at": at, "bounds": bounds,
+		var silhouette = Rect2(at + Vector2(-13,-41) * scale_px, Vector2(30,46) * scale_px)
+		placed.append({"index": i, "supporter": supporter, "actor": actor, "at": at, "bounds": bounds, "body": silhouette,
 			"baseline": Vector2(at.x, baseline) + bounds.position - original,
 			"text": label, "fontSize": font_size, "visible": visible})
 	return placed
@@ -127,8 +131,16 @@ static func _label_position(bounds: Rect2, viewport: Rect2, placed: Array) -> Va
 			best = point
 	return best
 
-func paint(field, state: Dictionary) -> void:
-	for p in labels(field, state):
+func reserved_rects(seats: Array) -> Array[Rect2]:
+	var occupied: Array[Rect2] = []
+	for p in seats:
+		occupied.append(p.body)
+		if p.visible:
+			occupied.append(p.bounds)
+	return occupied
+
+func paint(field, seats: Array) -> void:
+	for p in seats:
 		var i: int = p.index
 		var supporter: Dictionary = p.supporter
 		var actor: Dictionary = p.actor
@@ -136,7 +148,7 @@ func paint(field, state: Dictionary) -> void:
 		var accent = Paint.color(supporter.color, GOLD) if active else Color("#827e81")
 		var light: float = player_light if i == 0 else npc_lights.get(actor.id, 0.0)
 		var at: Vector2 = p.at
-		var scale_px = field.field_scale / 32.0
+		var scale_px = figure_scale(field)
 		field.draw_set_transform(at, 0.0, Vector2.ONE * scale_px)
 		_figure(field, accent, active, light if active else 0.0)
 		field.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

@@ -46,7 +46,6 @@ var rising_duration: float = 0.35
 var sim_time: float = 0.0
 var fighters: Array = []
 var _supported_id: String = ""
-
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	_venue = Node2D.new()
@@ -263,7 +262,7 @@ func _draw() -> void:
 	Paint.flames(self)
 	if _state.is_empty():
 		return
-	_wizards.paint(self, _state)
+	var seats = _wizards.labels(self, _state)
 	Effects.traps(self, _state.get("traps", []))
 	Effects.preview(self,_engine,_card,preview,_aim)
 	var highlighted: Array = preview.get("affected",[])
@@ -289,7 +288,8 @@ func _draw() -> void:
 			Effects.item(self, thing.item)
 	for arrow: Dictionary in _state.get("arrows", []):
 		Effects.arrow(self, arrow)
-	_labels.paint(self, _supported_id)
+	_labels.paint(self, _supported_id, _wizards.reserved_rects(seats))
+	_wizards.paint(self, seats)
 	for effect: Dictionary in effects:
 		Effects.floating_effect(self, effect)
 	if not preview_message.is_empty():

@@ -100,21 +100,24 @@ func test_wizard_seats() -> void:
 		return
 	var original = match_state.duplicate(true)
 	field.present(engine, match_state, "", {})
-	for dimensions in [Vector2(240,160), Vector2(360,230), Vector2(640,420), Vector2(960,540)]:
+	for dimensions in [Vector2(240,160), Vector2(336,332), Vector2(360,230), Vector2(640,420), Vector2(960,540)]:
 		field.size = dimensions
 		field.reset_camera()
 		var labels = field._wizards.labels(field, match_state)
 		check(labels.size() == 7, "all seven named wizards")
 		var previous: Array = []
+		var reserved = field._wizards.reserved_rects(labels)
 		for label in labels:
 			var detail = "%s at %s, bounds %s" % [label.text, dimensions, label.bounds]
 			check(label.visible and Rect2(Vector2.ZERO, dimensions).encloses(label.bounds), "complete label in frame: " + detail)
 			check(not previous.any(func(r): return r.intersects(label.bounds)), "separate wizard labels: " + detail)
 			previous.append(label.bounds)
+			check(reserved.has(label.body) and reserved.has(label.bounds), "name and silhouette reserved: " + detail)
 		for i in range(7):
 			var seat = Wizards.seat(field.radius, i)
 			var foot = field.project(seat)
-			var hat = foot + Vector2.UP * 40 * field.field_scale / 32.0
+			var hat = foot + Vector2.UP * 40 * Wizards.figure_scale(field)
+			check(foot.distance_to(hat) >= 23.99, "wizard silhouette at default zoom is at least 24px")
 			check(seat.length() > field.radius and Rect2(Vector2.ZERO, dimensions).has_point(hat)
 				and Rect2(Vector2.ZERO, dimensions).has_point(foot), "default frame contains exterior wizard %d" % i)
 			field.select_at(foot)

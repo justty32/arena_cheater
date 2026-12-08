@@ -57,12 +57,12 @@ func _choose(id: String, origin: Rect2, occupied: Array[Rect2], bounds: Vector2,
 	return best
 
 
-func paint(field, support: String) -> void:
+func paint(field, support: String, reserved: Array[Rect2] = []) -> void:
 	if field.size != _last_size:
 		reset()
 		_last_size = field.size
 	var font: Font = field.get_theme_default_font()
-	var occupied: Array[Rect2] = []
+	var occupied: Array[Rect2] = reserved.duplicate()
 	var entries: Array[Dictionary] = []
 	for actor: Dictionary in field.fighters:
 		if actor.hp <= 0:
